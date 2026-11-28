@@ -169,6 +169,8 @@ footer b{color:var(--ink)}
 .sh-btn{margin-top:12px; display:inline-flex; align-items:center; gap:8px; background:#F4F6F9; color:#0D1B2A; font-weight:600; font-size:16px; text-decoration:none; padding:12px 20px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .sh-btn:hover{background:#4A90D9; color:#fff}
 .sh-btn:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.site-head::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:clamp(90px, 14vw, 170px); z-index:0; pointer-events:none; background:linear-gradient(180deg, rgba(238,246,249,0) 0%, var(--bg) 100%)}
+.site-head .sh-in{padding-bottom:clamp(90px, 12vw, 150px)}
 .sh-title{color:#DCE6F0; font-size:clamp(17px, 2.2vw, 24px); font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.5)}
 
 /* revisión */
@@ -292,6 +294,15 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .hk .tag{justify-self:start; font-family:var(--f-cond); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--sun); color:#14202B; padding:3px 8px; border-radius:5px}
 
 /* storyboard */
+/* escena a escena */
+.seq{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:34px 22px; margin-bottom:40px}
+.sc{margin:0; display:grid; gap:14px; align-content:start; min-width:0}
+.sc img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:14px; border:1px solid var(--line); background:var(--soft)}
+.sc figcaption{display:grid; gap:10px; align-content:start}
+.sc .lb{display:flex; align-items:center; gap:10px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.sc .lb b{display:inline-grid; place-items:center; min-width:32px; height:32px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:15px; letter-spacing:.02em}
+.sc blockquote{margin:0; font-size:clamp(17px, 1.7vw, 20px); font-weight:700; line-height:1.38; text-wrap:pretty}
+.sc blockquote.last{color:var(--hi)}
 .board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
 .board figure{margin:0; display:grid; gap:8px; align-content:start; min-width:0}
 .board img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
@@ -308,6 +319,7 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
   .board{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .seq{grid-template-columns:repeat(2, minmax(0,1fr))}
   .three{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 640px){
@@ -319,6 +331,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .hooks.one .hk .in{padding:14px 16px}
   .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
   .board{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .seq{grid-template-columns:minmax(0,1fr); gap:22px}
+  .sc{grid-template-columns:128px minmax(0,1fr); gap:14px; align-items:start}
+  .sc img{border-radius:10px}
+  .sc blockquote{font-size:16.5px}
 }
 </style>
 </head>
@@ -341,29 +357,6 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   </div>
 </header>
 
-<section>
-  <div class="sec-head"><p class="eyebrow">La idea en una frase</p><h2>Cuatro cosas que hago desde que tengo mis dos seguros</h2>
-  <p>Un formato de lista, muy de Reels, contado por alguien que ya tiene los dos seguros y vive con calma. Cada cosa es una situación de casa que da una media sonrisa, y detrás de cada una hay una cobertura: dos del seguro de dispositivos y dos del seguro de hogar. Al final, una pregunta para que la gente comente cuál haría primero.</p></div>
-  <div class="codes">
-    <article class="code"><span class="ic" aria-hidden="true">1</span><h3>El contador del 1 al 4</h3><p>Un número grande en el azul de los seguros abre cada situación. Engancha (la gente quiere llegar a la cuatro) y ordena el vídeo sin explicar nada.</p></article>
-    <article class="code"><span class="ic" aria-hidden="true">Aa</span><h3>Subtítulos de Yoigo</h3><p>Trade Gothic sobre pastilla blanca, texto en negro y la palabra clave en azul #00A9CE, en todo el vídeo. Debajo de la barbilla, nunca sobre la cara.</p></article>
-    <article class="code"><span class="ic" aria-hidden="true">✓</span><h3>La pastilla de la cobertura</h3><p>Después de cada situación entra una pastilla azul pequeña con el seguro y lo que cubre. Es la única información técnica del vídeo y nunca se lee como un folleto.</p></article>
-    <article class="code"><span class="ic" aria-hidden="true">☕</span><h3>La cara de tranquilidad</h3><p>Entre cosa y cosa, el mismo plano corto: sorbo de café, mirada a cámara y media sonrisa. Es el gag que se repite y lo que da nombre al vídeo.</p></article>
-  </div>
-</section>
-
-<section>
-  <div class="sec-head"><p class="eyebrow">Por qué así</p><h2>Lo que he visto en el sector</h2>
-  <p>He revisado los anuncios en vídeo de seguros de hogar y de móvil que están activos en España, con cuánto tiempo llevan encendidos, a cuánta gente llegan y a qué edades.</p></div>
-  <div class="evid">
-    <article class="ev"><span class="big">172 días</span><h3>Las aseguradoras ya apuestan por creadores en casa</h3><p>Los anuncios de hogar que más duran son de creadores contando una situación concreta en su casa (adoptar un perro, un fregadero atascado, colgar unas cortinas), con una sola cobertura detrás. Hay uno encendido desde junio.</p></article>
-    <article class="ev"><span class="big">2,5 M</span><h3>La situación de casa llega lejos</h3><p>El de una pareja de creadores hablando del servicio de bricolaje del seguro de hogar suma 2,5 millones de personas en 39 días, y más de un tercio tiene menos de 35 años.</p></article>
-    <article class="ev"><span class="big">0</span><h3>Nadie le pone cara al seguro del móvil</h3><p>En los anuncios de las operadoras, el seguro de dispositivos solo aparece como regalo dentro de la oferta de un teléfono. No he encontrado ningún vídeo con una persona que lo tenga y lo cuente.</p></article>
-    <article class="ev"><span class="big">1 + 1</span><h3>Y nadie junta casa y dispositivos</h3><p>Cada seguro se anuncia por separado. Contar los dos en la misma historia, desde el día a día de una persona, es un espacio que hoy no ocupa nadie.</p></article>
-  </div>
-  <p class="note">Fuente: Biblioteca de anuncios de Meta (España, anuncios activos en vídeo, noviembre de 2026).</p>
-</section>
-
 <section class="vid" id="v1">
   <div class="vid-head">
     <div class="num" aria-hidden="true">1</div>
@@ -376,43 +369,18 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
     <span class="pill">40 – 45 s</span>
     <span class="pill">En casa: baño, salón y rellano</span>
     <span class="pill">Subtítulos Trade Gothic</span>
-    <span class="pill">Una sola entrada</span>
-  </div>
+      </div>
   <p class="idea">Hablo desde el presente: ya tengo los dos seguros y se nota en cómo vivo. Enseño cuatro cosas que hago con total calma (el móvil en el borde del lavabo, la tablet compartida con mi perro, mi perro y el felpudo del vecino, y el cuadro que ya no cuelgo yo porque llamo al manitas). Salgo solo yo, en casa, con mi perro. Cada una tiene su cobertura en pantalla. Cierro con los dos seguros de Zurich, la oferta y una pregunta: «¿Tú cuál harías primero?».</p>
 
-  <h3 class="sub">La entrada</h3>
-  <div class="hooks one">
-    <article class="hk" data-comment-target><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Referencia de la entrada: se estira en la silla con el rótulo «Modo tranquilo: activado»" width="540" height="960" loading="lazy">
-      <div class="in"><span class="lt">Modo tranquilo</span><p class="pl">[Salón, plano medio; se estira con las manos detrás de la cabeza]</p><p class="q">«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</p><p class="w">Dice la marca en la primera frase y plantea el tono del vídeo: calma y media sonrisa, sin dramas. El «mira» da paso directo a la lista de cuatro, que es lo que hace quedarse hasta el final. Es la misma entrada para el perfil y para los anuncios.</p></div></article>
+  <h3 class="sub">El vídeo, escena a escena</h3>
+  <div class="seq">
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Se estira en la silla, relajado, con media sonrisa" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>Entrada</b>Salón</span><blockquote>«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</blockquote></figcaption></figure>
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Deja el móvil en el borde del lavabo" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>1</b>Baño</span><blockquote>«Uno: el móvil lo dejo donde me apetece.»</blockquote></figcaption></figure>
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="En el sofá, con el perro encima de la tablet" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>2</b>Salón</span><blockquote>«Dos: la tablet la comparto con mi perro.»</blockquote></figcaption></figure>
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/e3_perro_v2.jpg" alt="El perro en el felpudo de enfrente; él se encoge de hombros" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>3</b>Rellano</span><blockquote>«Tres: mi perro y el felpudo del vecino tienen su historia. Y mi seguro de hogar también protege a mi perro.»</blockquote></figcaption></figure>
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Desde el sofá, llama mientras señala la pared" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>4</b>Salón</span><blockquote>«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</blockquote></figcaption></figure>
+    <figure class="sc" data-comment-target><img src="/concepto-yoigo/img/e5_cierre.jpg" alt="Cierre a cámara, relajado" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>Cierre</b>Salón · a cámara</span><blockquote>«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</blockquote><blockquote class="last">«¿Tú cuál harías primero? Te leo.»</blockquote></figcaption></figure>
   </div>
-
-  <h3 class="sub">Storyboard de referencia</h3>
-  <div class="board">
-    <figure><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Escena 1: el móvil en la mano, contador 1 de 4 y la cobertura de daños accidentales" width="540" height="960" loading="lazy"><figcaption><b>Escena 1</b>El móvil, donde me apetece</figcaption></figure>
-    <figure><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="Escena 2: en el sofá, contador 2 de 4 y la cobertura para tablet y smartwatch" width="540" height="960" loading="lazy"><figcaption><b>Escena 2</b>La tablet, compartida con el perro</figcaption></figure>
-    <figure><img src="/concepto-yoigo/img/e3_perro_v2.jpg" alt="Escena 3: primer plano, contador 3 de 4 y la protección para mascotas del seguro de hogar" width="540" height="960" loading="lazy"><figcaption><b>Escena 3</b>El perro y el felpudo del vecino</figcaption></figure>
-    <figure><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Escena 4: en el sofá con la manta, contador 4 de 4 y el servicio de manitas" width="540" height="960" loading="lazy"><figcaption><b>Escena 4</b>Los cuadros, para el manitas</figcaption></figure>
-    <figure><img src="/concepto-yoigo/img/e5_cierre.jpg" alt="Escena 5: cierre a cámara con los dos seguros de Zurich, los precios con IVA incluido y la pregunta final" width="540" height="960" loading="lazy"><figcaption><b>Escena 5</b>Los dos seguros y la pregunta</figcaption></figure>
-  </div>
-
-  <h3 class="sub">Guion</h3>
-  <div class="tbl"><table>
-    <colgroup><col class="c1"><col class="c1b"><col class="c2"><col class="c3"><col></colgroup>
-    <thead><tr><th>Escena</th><th>Plano</th><th>Qué se ve</th><th>Qué se dice</th><th>Texto en pantalla</th></tr></thead>
-    <tbody>
-    <tr class="blk"><td colspan="5"><b>0</b>Entrada</td></tr>
-    <tr data-comment-target><td class="t">0</td><td class="pl">Salón · plano medio</td><td>Se estira en la silla con las manos detrás de la cabeza, relajado, y mira a cámara con media sonrisa.</td><td class="say">«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</td><td class="osd"><span>MODO TRANQUILO: <b>ACTIVADO</b></span></td></tr>
-    <tr class="blk"><td colspan="5"><b>1</b>Seguro de dispositivos</td></tr>
-    <tr data-comment-target><td class="t">1</td><td class="pl">Baño · plano medio</td><td>Deja el móvil en el borde del lavabo, se lava la cara con calma y ni lo mira.</td><td class="say">«Uno: el móvil lo dejo donde me apetece.»</td><td class="osd"><span><b>1</b> de 4</span><br><span class="cov">Seguro de dispositivos · golpes, caídas, rotura de pantalla y líquidos</span></td></tr>
-    <tr data-comment-target><td class="t">2</td><td class="pl">Salón · plano medio, sofá</td><td>En el sofá, con la tablet en el cojín y el perro tumbado encima, con la pata en la pantalla. Él le rasca la cabeza tan tranquilo. Corte al plano corto del sorbo de café.</td><td class="say">«Dos: la tablet la comparto con mi perro.»</td><td class="osd"><span><b>2</b> de 4</span><br><span class="cov">Seguro de dispositivos · móvil, tablet, smartwatch…</span></td></tr>
-    <tr class="blk"><td colspan="5"><b>2</b>Seguro de hogar</td></tr>
-    <tr data-comment-target><td class="t">3</td><td class="pl">Rellano · plano medio</td><td>Sale de casa con el perro, que se tumba en el felpudo de la puerta de enfrente y le mordisquea una esquina. Él mira a cámara y se encoge de hombros, sonriendo.</td><td class="say">«Tres: mi perro y el felpudo del vecino tienen su historia. Y mi seguro de hogar también protege a mi perro.»</td><td class="osd"><span><b>3</b> de 4</span><br><span class="cov">Seguro de hogar · protección para mascotas (RC)</span></td></tr>
-    <tr data-comment-target><td class="t">4</td><td class="pl">Salón · plano general</td><td>Un cuadro apoyado en el suelo, la marca de cinta en la pared y el taladro sin abrir. Él, en el sofá con la manta, llama por teléfono y señala la pared.</td><td class="say">«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</td><td class="osd"><span><b>4</b> de 4</span><br><span class="cov">Seguro de hogar · servicio de manitas incluido</span></td></tr>
-    <tr class="blk"><td colspan="5"><b>3</b>Cierre</td></tr>
-    <tr data-comment-target><td class="t">5</td><td class="pl">Salón · primer plano a cámara</td><td>A cámara, relajado. Entran las dos pastillas con la oferta y el rótulo de Zurich.</td><td class="say">«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</td><td class="osd"><span>SEGUROS DE <b>ZURICH</b> CON YOIGO</span><br><span>DISPOSITIVOS DESDE <b>1 €/MES</b> · 1.<sup>er</sup> MES GRATIS</span><small>IVA incl. · exclusivo clientes Yoigo</small><span>HOGAR: <b>60 €</b> DE DESCUENTO EN TU FACTURA</span><small>IVA incl. · el primer año, si eres de Yoigo · desde 9 €/mes inquilinos y 12 €/mes propietarios (IVA incl.)</small></td></tr>
-    <tr data-comment-target><td class="t">6</td><td class="pl">Baño · plano medio</td><td>Vuelve al lavabo, deja otra vez el móvil en el borde y mira a cámara.</td><td class="say">«¿Tú cuál harías primero? Te leo.»</td><td class="osd"><span>¿1, 2, 3 O 4? <b>TE LEO</b></span></td></tr>
-    </tbody>
-  </table></div>
 
   <div class="two">
     <div class="box"><h3 class="sub" style="margin:0">Lo que pide el briefing, dentro</h3>
@@ -449,6 +417,18 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
     </form>
     <p class="rv-msg" aria-live="polite"></p>
   </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">Por qué este concepto</p><h2>Lo que he visto en el sector</h2>
+  <p>He revisado los anuncios en vídeo de seguros de hogar y de móvil que están activos en España, con cuánto tiempo llevan encendidos, a cuánta gente llegan y a qué edades.</p></div>
+  <div class="evid">
+    <article class="ev"><span class="big">172 días</span><h3>Las aseguradoras ya apuestan por creadores en casa</h3><p>Los anuncios de hogar que más duran son de creadores contando una situación concreta en su casa (adoptar un perro, un fregadero atascado, colgar unas cortinas), con una sola cobertura detrás. Hay uno encendido desde junio.</p></article>
+    <article class="ev"><span class="big">2,5 M</span><h3>La situación de casa llega lejos</h3><p>El de una pareja de creadores hablando del servicio de bricolaje del seguro de hogar suma 2,5 millones de personas en 39 días, y más de un tercio tiene menos de 35 años.</p></article>
+    <article class="ev"><span class="big">0</span><h3>Nadie le pone cara al seguro del móvil</h3><p>En los anuncios de las operadoras, el seguro de dispositivos solo aparece como regalo dentro de la oferta de un teléfono. No he encontrado ningún vídeo con una persona que lo tenga y lo cuente.</p></article>
+    <article class="ev"><span class="big">1 + 1</span><h3>Y nadie junta casa y dispositivos</h3><p>Cada seguro se anuncia por separado. Contar los dos en la misma historia, desde el día a día de una persona, es un espacio que hoy no ocupa nadie.</p></article>
+  </div>
+  <p class="note">Fuente: Biblioteca de anuncios de Meta (España, anuncios activos en vídeo, noviembre de 2026).</p>
 </section>
 
 <section id="necesito">
