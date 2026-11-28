@@ -285,6 +285,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .hk .q{font-size:17px; font-weight:700; line-height:1.4}
 .hk .pl{font-family:var(--f-cond); font-size:14.5px; color:var(--muted)}
 .hk .w{font-size:14.5px; color:var(--muted)}
+.hooks.one{grid-template-columns:minmax(0,1fr); max-width:860px}
+.hooks.one .hk{grid-template-columns:240px minmax(0,1fr)}
+.hooks.one .hk img{border-bottom:0; border-right:1px solid var(--line)}
+.hooks.one .hk .in{align-content:center; padding:22px 24px}
 .hk .tag{justify-self:start; font-family:var(--f-cond); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--sun); color:#14202B; padding:3px 8px; border-radius:5px}
 
 /* storyboard */
@@ -311,6 +315,9 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .hooks{grid-template-columns:minmax(0,1fr)}
   .hk{grid-template-columns:120px minmax(0,1fr)}
   .hk img{border-bottom:0; border-right:1px solid var(--line); height:100%; object-fit:cover}
+  .hooks.one .hk{grid-template-columns:130px minmax(0,1fr)}
+  .hooks.one .hk .in{padding:14px 16px}
+  .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
   .board{grid-template-columns:repeat(2, minmax(0,1fr))}
 }
 </style>
@@ -369,19 +376,14 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
     <span class="pill">40 – 45 s</span>
     <span class="pill">En casa: baño, salón y rellano</span>
     <span class="pill">Subtítulos Trade Gothic</span>
-    <span class="pill">3 entradas para anuncios</span>
+    <span class="pill">Una sola entrada</span>
   </div>
   <p class="idea">Hablo desde el presente: ya tengo los dos seguros y se nota en cómo vivo. Enseño cuatro cosas que hago con total calma (el móvil en el borde del lavabo, la tablet compartida con mi perro, mi perro y el felpudo del vecino, y el cuadro que ya no cuelgo yo porque llamo al manitas). Salgo solo yo, en casa, con mi perro. Cada una tiene su cobertura en pantalla. Cierro con los dos seguros de Zurich, la oferta y una pregunta: «¿Tú cuál harías primero?».</p>
 
-  <h3 class="sub">Las tres entradas</h3>
-  <p class="idea" style="margin-bottom:16px">El cuerpo del vídeo es el mismo; cambia la primera frase. En orgánico se publica con una sola entrada y, en los tres meses de anuncios, se prueban las tres para ver cuál retiene más.</p>
-  <div class="hooks">
-    <article class="hk" data-comment-target><img src="/concepto-yoigo/img/h1_mes.jpg" alt="Referencia de la entrada A: primer plano con el móvil en la mano y el subtítulo «Llevo un mes con el móvil asegurado y todavía no he pagado nada»" width="540" height="960" loading="lazy">
-      <div class="in"><span class="lt"><b>A</b>El mes gratis</span><p class="pl">[Salón, primer plano, móvil en la mano]</p><p class="q">«Llevo un mes con el móvil asegurado y todavía no he pagado nada. Y ya hago cosas que antes no hacía.»</p><p class="w">Abre con la oferta convertida en curiosidad: es verdad (el primer mes es gratis) y obliga a quedarse para entender cómo.</p></div></article>
-    <article class="hk" data-comment-target><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Referencia de la entrada B: se estira en la silla con el rótulo «Modo tranquilo: activado»" width="540" height="960" loading="lazy">
-      <div class="in"><span class="lt"><b>B</b>Modo tranquilo</span><p class="pl">[Salón, plano medio; se estira con las manos detrás de la cabeza]</p><p class="q">«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</p><p class="w">Dice la marca en la primera frase y plantea el tono del vídeo: calma y media sonrisa, sin dramas.</p><span class="tag">Mi propuesta para el orgánico</span></div></article>
-    <article class="hk" data-comment-target><img src="/concepto-yoigo/img/h3_lavabo.jpg" alt="Referencia de la entrada C: el móvil en el borde del lavabo con el rótulo «¿Al borde? Sí»" width="540" height="960" loading="lazy">
-      <div class="in"><span class="lt"><b>C</b>A propósito</span><p class="pl">[Baño, detalle del móvil en el borde del lavabo; la cámara sube hasta la cara]</p><p class="q">«Sí, lo he dejado ahí a propósito. Y no es lo único.»</p><p class="w">Es la más visual: la imagen para el scroll antes de que se diga nada y se entiende sin sonido.</p></div></article>
+  <h3 class="sub">La entrada</h3>
+  <div class="hooks one">
+    <article class="hk" data-comment-target><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Referencia de la entrada: se estira en la silla con el rótulo «Modo tranquilo: activado»" width="540" height="960" loading="lazy">
+      <div class="in"><span class="lt">Modo tranquilo</span><p class="pl">[Salón, plano medio; se estira con las manos detrás de la cabeza]</p><p class="q">«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</p><p class="w">Dice la marca en la primera frase y plantea el tono del vídeo: calma y media sonrisa, sin dramas. El «mira» da paso directo a la lista de cuatro, que es lo que hace quedarse hasta el final. Es la misma entrada para el perfil y para los anuncios.</p></div></article>
   </div>
 
   <h3 class="sub">Storyboard de referencia</h3>
@@ -398,8 +400,8 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
     <colgroup><col class="c1"><col class="c1b"><col class="c2"><col class="c3"><col></colgroup>
     <thead><tr><th>Escena</th><th>Plano</th><th>Qué se ve</th><th>Qué se dice</th><th>Texto en pantalla</th></tr></thead>
     <tbody>
-    <tr class="blk"><td colspan="5"><b>0</b>Entrada · una de las tres (A, B o C)</td></tr>
-    <tr data-comment-target><td class="t">0</td><td class="pl">Según la entrada</td><td>Ver «Las tres entradas».</td><td class="say">A · «Llevo un mes con el móvil asegurado y todavía no he pagado nada. Y ya hago cosas que antes no hacía.»<br>B · «Desde que tengo mis seguros de Yoigo, vivo así. Mira.»<br>C · «Sí, lo he dejado ahí a propósito. Y no es lo único.»</td><td class="osd"><span>A · MI 1.<sup>er</sup> MES, <b>GRATIS</b></span><br><span>B · MODO TRANQUILO: <b>ACTIVADO</b></span><br><span>C · ¿AL BORDE? <b>SÍ.</b></span></td></tr>
+    <tr class="blk"><td colspan="5"><b>0</b>Entrada</td></tr>
+    <tr data-comment-target><td class="t">0</td><td class="pl">Salón · plano medio</td><td>Se estira en la silla con las manos detrás de la cabeza, relajado, y mira a cámara con media sonrisa.</td><td class="say">«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</td><td class="osd"><span>MODO TRANQUILO: <b>ACTIVADO</b></span></td></tr>
     <tr class="blk"><td colspan="5"><b>1</b>Seguro de dispositivos</td></tr>
     <tr data-comment-target><td class="t">1</td><td class="pl">Baño · plano medio</td><td>Deja el móvil en el borde del lavabo, se lava la cara con calma y ni lo mira.</td><td class="say">«Uno: el móvil lo dejo donde me apetece.»</td><td class="osd"><span><b>1</b> de 4</span><br><span class="cov">Seguro de dispositivos · golpes, caídas, rotura de pantalla y líquidos</span></td></tr>
     <tr data-comment-target><td class="t">2</td><td class="pl">Salón · plano medio, sofá</td><td>En el sofá, con la tablet en el cojín y el perro tumbado encima, con la pata en la pantalla. Él le rasca la cabeza tan tranquilo. Corte al plano corto del sorbo de café.</td><td class="say">«Dos: la tablet la comparto con mi perro.»</td><td class="osd"><span><b>2</b> de 4</span><br><span class="cov">Seguro de dispositivos · móvil, tablet, smartwatch…</span></td></tr>
@@ -454,8 +456,7 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   <p>Marca tu respuesta y me llega al momento.</p></div>
   <div class="needs">
     <div class="need" data-need="guiones" data-comment-target><b>OK al guion</b><span>Con los botones «Aprobar guion» o «Pedir cambios» de arriba.</span><p class="nd-sum" data-sum>0 de 1 aprobados</p><span class="bigcheck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-    <div class="need" data-need="entrada" data-comment-target><b>Entrada para el orgánico</b><span>En anuncios probamos las tres. ¿Con cuál publicamos en el perfil?</span><div class="opts"><button type="button" class="opt" data-val="A · El mes gratis" id="opt-entrada-0" aria-pressed="false" disabled>A · El mes gratis</button><button type="button" class="opt" data-val="B · Modo tranquilo" id="opt-entrada-1" aria-pressed="false" disabled>B · Modo tranquilo</button><button type="button" class="opt" data-val="C · A propósito" id="opt-entrada-2" aria-pressed="false" disabled>C · A propósito</button></div><p class="nd-who"></p></div>
-        <div class="need" data-need="vestuario" data-comment-target><b>Color del vestuario</b><span>¿Qué color os encaja más?</span><div class="opts"><button type="button" class="opt" data-val="Amarillo" id="opt-vestuario-0" aria-pressed="false" disabled>Amarillo</button><button type="button" class="opt" data-val="Azul de seguros" id="opt-vestuario-1" aria-pressed="false" disabled>Azul de seguros</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="vestuario" data-comment-target><b>Color del vestuario</b><span>¿Qué color os encaja más?</span><div class="opts"><button type="button" class="opt" data-val="Amarillo" id="opt-vestuario-0" aria-pressed="false" disabled>Amarillo</button><button type="button" class="opt" data-val="Azul de seguros" id="opt-vestuario-1" aria-pressed="false" disabled>Azul de seguros</button></div><p class="nd-who"></p></div>
     <div class="need" data-need="legal" data-comment-target><b>Textos legales</b><span>¿Hay algún texto o aviso de Zurich que tenga que salir en pantalla, además de «IVA incl.»?</span><div class="opts"><button type="button" class="opt" data-val="No, así está bien" id="opt-legal-0" aria-pressed="false" disabled>No, así está bien</button><button type="button" class="opt" data-val="Sí, os lo paso" id="opt-legal-1" aria-pressed="false" disabled>Sí, os lo paso</button></div><p class="nd-who"></p></div>
   </div>
 </section>
