@@ -295,24 +295,21 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
 /* storyboard */
 /* escena a escena */
-.seq{--arr:64px; container-type:inline-size; display:grid; grid-template-columns:minmax(0,1fr) var(--arr) minmax(0,1fr) var(--arr) minmax(0,1fr); row-gap:6px; max-width:820px; margin:0 auto 44px}
-.seq .s1{grid-area:1/1} .seq .a1{grid-area:1/2} .seq .s2{grid-area:1/3} .seq .a2{grid-area:1/4} .seq .s3{grid-area:1/5}
-.seq .a3{grid-area:2/5} .seq .s4{grid-area:3/5} .seq .a4{grid-area:3/4} .seq .s5{grid-area:3/3} .seq .a5{grid-area:3/2} .seq .s6{grid-area:3/1}
-.sc{margin:0; display:grid; gap:12px; align-content:start; min-width:0}
-.sc img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:12px; border:1px solid var(--line); background:var(--soft)}
-.sc figcaption{display:grid; gap:8px; align-content:start}
-.sc .lb{display:flex; align-items:center; gap:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
-.sc .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
-.sc blockquote{margin:0; font-size:16.5px; font-weight:700; line-height:1.38; text-wrap:pretty}
-.sc blockquote.last{color:var(--hi)}
-.arr{display:flex; justify-content:center; color:var(--hi)}
-.arr svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; overflow:visible}
-.arr .h{width:100%; height:16px}
-.arr .v{width:16px; height:56px}
-.arr.r .v, .arr.l .v{display:none}
-.arr.r, .arr.l{align-self:start; margin-top:calc((100cqw - 2 * var(--arr)) / 3 * 16 / 9 / 2 - 8px); padding-inline:8px}
-.arr.l .h{transform:scaleX(-1)}
-.arr.d{padding-block:10px 14px}
+/* escena a escena, en tabla */
+.vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
+.vtab table{min-width:0; width:100%; font-size:15.5px}
+.vtab col.c-ref{width:190px} .vtab col.c-vis{width:38%}
+.vtab th{padding:12px 18px}
+.vtab td{padding:18px; vertical-align:middle; border-bottom:1px solid var(--line)}
+.vtab tr:last-child td{border-bottom:0}
+.vtab td.ref{padding:14px 0 14px 18px}
+.vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
+.vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
+.vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
+.vtab td.vis p{color:var(--muted)}
+.vtab td.voz blockquote{margin:0; font-size:18px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.voz blockquote + blockquote{margin-top:12px}
+.vtab td.voz blockquote.last{color:var(--hi)}
 .board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
 .board figure{margin:0; display:grid; gap:8px; align-content:start; min-width:0}
 .board img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
@@ -329,14 +326,6 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
   .board{grid-template-columns:repeat(3, minmax(0,1fr))}
-  .seq{grid-template-columns:minmax(0,1fr); max-width:620px; row-gap:0}
-  .seq > *{grid-area:auto !important}
-  .sc{grid-template-columns:190px minmax(0,1fr); gap:20px; align-items:start}
-  .sc figcaption{padding-top:6px}
-  .arr.r, .arr.l, .arr.d{margin:0; padding:10px 0; width:190px}
-  .arr .h{display:none}
-  .arr.r .v, .arr.l .v{display:block; height:40px}
-  .arr .v{height:40px}
   .three{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 640px){
@@ -348,10 +337,14 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .hooks.one .hk .in{padding:14px 16px}
   .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
   .board{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .sc{grid-template-columns:120px minmax(0,1fr); gap:14px}
-  .sc img{border-radius:10px}
-  .sc blockquote{font-size:15.5px}
-  .arr.r, .arr.l, .arr.d{width:120px}
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
 }
 </style>
 </head>
@@ -390,19 +383,18 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   <p class="idea">Hablo desde el presente: ya tengo los dos seguros y se nota en cómo vivo. Enseño cuatro cosas que hago con total calma (el móvil en el borde del lavabo, la tablet compartida con mi perro, mi perro y el felpudo del vecino, y el cuadro que ya no cuelgo yo porque llamo al manitas). Salgo solo yo, en casa, con mi perro. Cada una tiene su cobertura en pantalla. Cierro con los dos seguros de Zurich, la oferta y una pregunta: «¿Tú cuál harías primero?».</p>
 
   <h3 class="sub">El vídeo, escena a escena</h3>
-  <div class="seq">
-    <figure class="sc s1" data-comment-target><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Se estira en la silla, relajado, con media sonrisa" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>Entrada</b>Salón</span><blockquote>«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</blockquote></figcaption></figure>
-    <div class="arr a1 r" aria-hidden="true"><svg class="h" viewBox="0 0 64 16"><path d="M2 8h58M53 3l7 5-7 5"/></svg><svg class="v" viewBox="0 0 16 56"><path d="M8 2v50M3 45l5 7 5-7"/></svg></div>
-    <figure class="sc s2" data-comment-target><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Deja el móvil en el borde del lavabo" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>1</b>Baño</span><blockquote>«Uno: el móvil lo dejo donde me apetece.»</blockquote></figcaption></figure>
-    <div class="arr a2 r" aria-hidden="true"><svg class="h" viewBox="0 0 64 16"><path d="M2 8h58M53 3l7 5-7 5"/></svg><svg class="v" viewBox="0 0 16 56"><path d="M8 2v50M3 45l5 7 5-7"/></svg></div>
-    <figure class="sc s3" data-comment-target><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="En el sofá, con el perro encima de la tablet" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>2</b>Salón</span><blockquote>«Dos: la tablet la comparto con mi perro.»</blockquote></figcaption></figure>
-    <div class="arr a3 d" aria-hidden="true"><svg class="v" viewBox="0 0 16 56"><path d="M8 2v50M3 45l5 7 5-7"/></svg></div>
-    <figure class="sc s4" data-comment-target><img src="/concepto-yoigo/img/e3_perro_v2.jpg" alt="El perro en el felpudo de enfrente; él se encoge de hombros" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>3</b>Rellano</span><blockquote>«Tres: mi perro y el felpudo del vecino tienen su historia. Y mi seguro de hogar también protege a mi perro.»</blockquote></figcaption></figure>
-    <div class="arr a4 l" aria-hidden="true"><svg class="h" viewBox="0 0 64 16"><path d="M2 8h58M53 3l7 5-7 5"/></svg><svg class="v" viewBox="0 0 16 56"><path d="M8 2v50M3 45l5 7 5-7"/></svg></div>
-    <figure class="sc s5" data-comment-target><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Desde el sofá, llama mientras señala la pared" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>4</b>Salón</span><blockquote>«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</blockquote></figcaption></figure>
-    <div class="arr a5 l" aria-hidden="true"><svg class="h" viewBox="0 0 64 16"><path d="M2 8h58M53 3l7 5-7 5"/></svg><svg class="v" viewBox="0 0 16 56"><path d="M8 2v50M3 45l5 7 5-7"/></svg></div>
-    <figure class="sc s6" data-comment-target><img src="/concepto-yoigo/img/e5_cierre.jpg" alt="Cierre a cámara, relajado" width="540" height="960" loading="lazy"><figcaption><span class="lb"><b>Cierre</b>Salón · a cámara</span><blockquote>«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</blockquote><blockquote class="last">«¿Tú cuál harías primero? Te leo.»</blockquote></figcaption></figure>
-  </div>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Se estira en la silla, relajado, con media sonrisa" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Entrada</b>Salón</span><p>Se estira en la silla con las manos detrás de la cabeza, relajado, y mira a cámara con media sonrisa.</p></td><td class="voz"><blockquote>«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Deja el móvil en el borde del lavabo" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Baño</span><p>Deja el móvil en el borde del lavabo, se lava la cara con calma y ni lo mira.</p></td><td class="voz"><blockquote>«Uno: el móvil lo dejo donde me apetece.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="En el sofá, con el perro encima de la tablet" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>En el sofá, con la tablet en el cojín y el perro tumbado encima, con la pata en la pantalla. Él le rasca la cabeza tan tranquilo y da un sorbo de café.</p></td><td class="voz"><blockquote>«Dos: la tablet la comparto con mi perro.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e3_perro_v2.jpg" alt="El perro en el felpudo de enfrente; él se encoge de hombros" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Rellano</span><p>Sale de casa con el perro, que se tumba en el felpudo de la puerta de enfrente y le mordisquea una esquina. Él mira a cámara y se encoge de hombros, sonriendo.</p></td><td class="voz"><blockquote>«Tres: mi perro y el felpudo del vecino tienen su historia. Y mi seguro de hogar también protege a mi perro.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Desde el sofá, llama mientras señala la pared" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>Un cuadro apoyado en el suelo, la marca de cinta en la pared y el taladro sin abrir. Él, en el sofá con la manta, llama por teléfono y señala la pared.</p></td><td class="voz"><blockquote>«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e5_cierre.jpg" alt="Cierre a cámara, relajado" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón · a cámara</span><p>A cámara, relajado, en el salón. Para terminar, vuelve al lavabo, deja otra vez el móvil en el borde y mira a cámara.</p></td><td class="voz"><blockquote>«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</blockquote><blockquote class="last">«¿Tú cuál harías primero? Te leo.»</blockquote></td></tr>
+    </tbody>
+  </table></div>
 
   <div class="two">
     <div class="box"><h3 class="sub" style="margin:0">Lo que pide el briefing, dentro</h3>
