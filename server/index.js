@@ -572,6 +572,27 @@ app.post("/api/propuestas/:slug/responder", async (req, res) => {
     // la clave es el data-need de la pregunta en la página (web, legal, claim…)
     if (typeof p_clave !== "string" || !/^[a-z0-9-]{1,30}$/.test(p_clave)) return res.status(400).json({ error: "pregunta no válida" });
     if (estado !== null && estado.length > 60) return res.status(400).json({ error: "respuesta no válida" });
+  } else if (p_tipo === "comment") {
+    // comentario suelto en una fila o bloque de la página (data-row): se acumulan, nombre y texto obligatorios
+    if (typeof p_clave !== "string" || !/^[a-z0-9-]{1,30}$/.test(p_clave)) return res.status(400).json({ error: "fila no válida" });
+    const nota = str(p_nota, 1000).trim(), autor = str(p_autor, 80).trim();
+    if (!nota || !autor) return res.status(400).json({ error: "falta el nombre o el comentario" });
+    try {
+      await propEnqueue(slug, async () => {
+        await fs.mkdir(PROPUESTAS_DIR, { recursive: true });
+        const all = await readPropuesta(slug);
+        const n = Object.keys(all).filter((k) => k.startsWith("comment:")).length;
+        if (n < 500) {
+          const cid = `comment:${p_clave}:${String(Date.now()).padStart(14, "0")}`;
+          all[cid] = { id: cid, tipo: "comment", clave: p_clave, estado: null, nota, autor, updated_at: new Date().toISOString() };
+        }
+        await fs.writeFile(path.join(PROPUESTAS_DIR, `${slug}.json`), JSON.stringify(all, null, 2), "utf8");
+      });
+      return res.status(204).end();
+    } catch (e) {
+      console.error("propuesta comment error", slug, e);
+      return res.status(500).json({ error: "write_failed" });
+    }
   } else {
     return res.status(400).json({ error: "tipo no válido" });
   }

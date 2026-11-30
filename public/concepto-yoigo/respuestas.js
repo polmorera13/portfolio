@@ -12,7 +12,7 @@
 
   function note(t) { var n = $('#rp-note'); if (n) n.textContent = t; }
   function setControls(on) {
-    $$('.review .btn[data-act="ok"], .review .btn[data-act="changes"], .need .opt').forEach(function (b) { b.disabled = !on; });
+    $$('.review .btn[data-act="ok"], .review .btn[data-act="changes"], .need .opt, .cm-btn').forEach(function (b) { b.disabled = !on; });
   }
   function fmtDate(iso) {
     try { return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); }
@@ -78,6 +78,20 @@
       $$('.btn[data-act="ok"], .btn[data-act="changes"]', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.act === st)); });
       var hc = $('.rp-chip[data-video="' + v + '"]');
       if (hc) { hc.dataset.state = st; $('.rp-st', hc).textContent = stLabel(st, true); }
+    });
+    // Comentarios por fila (tr[data-row]): quién, cuándo y qué, en orden de llegada
+    $$('[data-row]').forEach(function (row) {
+      var ul = $('.cm-list', row);
+      if (!ul) return;
+      ul.textContent = '';
+      (S.comments[row.dataset.row] || []).forEach(function (c) {
+        var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time');
+        b.textContent = c.autor || 'Alguien del equipo';
+        t.textContent = fmtDate(c.updated_at);
+        b.appendChild(t);
+        li.appendChild(b); li.appendChild(document.createTextNode(c.nota));
+        ul.appendChild(li);
+      });
     });
     var total = VIDEOS.length;
     $('#rp-status').textContent = okCount === total ? (total === 1 ? 'El vídeo está aprobado' : 'Todos los vídeos están aprobados') : (okCount + ' de ' + total + ' vídeos aprobados');
@@ -167,6 +181,39 @@
         if (!txt) { msg.textContent = 'Escribe qué cambiarías antes de enviar.'; ta.focus(); return; }
         var ok = await write('review', v, 'changes', txt, msg);
         if (ok) { form.hidden = true; ta.value = ''; }
+      });
+    });
+    $$('[data-row]').forEach(function (row) {
+      var k = row.dataset.row;
+      var btn = $('.cm-btn', row), form = $('.cm-form', row), msg = $('.cm-msg', row);
+      if (!btn || !form) return;
+      var who = form.elements.autor, ta = form.elements.nota;
+      btn.addEventListener('click', function () {
+        form.hidden = false; btn.hidden = true; msg.textContent = '';
+        if (!who.value) { var nm = ''; try { nm = localStorage.getItem('prop-nombre') || ''; } catch (e) {} who.value = getName() || nm; }
+        (who.value ? ta : who).focus();
+      });
+      $('.cm-cancel', row).addEventListener('click', function () { form.hidden = true; btn.hidden = false; });
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        if (S.readonly) return;
+        var autor = (who.value || '').trim().slice(0, 80), nota = (ta.value || '').trim().slice(0, 1000);
+        if (!autor) { msg.textContent = 'Escribe tu nombre.'; who.focus(); return; }
+        if (!nota) { msg.textContent = 'Escribe tu comentario.'; ta.focus(); return; }
+        if (pending['comment:' + k]) return;
+        pending['comment:' + k] = true;
+        try {
+          await rpc('responder', { p_key: S.key, p_tipo: 'comment', p_clave: k, p_estado: null, p_nota: nota, p_autor: autor });
+          try { localStorage.setItem('prop-nombre', autor); } catch (e) {}
+          var nameEl = $('#rv-name'); if (nameEl && !nameEl.value) nameEl.value = autor;
+          ta.value = ''; form.hidden = true; btn.hidden = false;
+          msg.textContent = 'Guardado. Pol ya lo ve.';
+          await load();
+        } catch (e) {
+          msg.textContent = (e.status === 401 || e.status === 403)
+            ? 'No se ha guardado: este enlace no permite comentar. Pide a Pol el enlace de revisión.'
+            : 'No se ha podido guardar ahora mismo. Vuelve a probar en unos segundos.';
+        } finally { pending['comment:' + k] = false; }
       });
     });
     $$('.need[data-need]').forEach(function (el) {

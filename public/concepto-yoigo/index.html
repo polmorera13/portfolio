@@ -298,16 +298,34 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 /* escena a escena, en tabla */
 .vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
 .vtab table{min-width:0; width:100%; font-size:15.5px}
-.vtab col.c-ref{width:190px} .vtab col.c-vis{width:38%}
-.vtab th{padding:12px 18px}
-.vtab td{padding:18px; vertical-align:middle; border-bottom:1px solid var(--line)}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:27%} .vtab col.c-voz{width:29%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top; border-bottom:1px solid var(--line)}
 .vtab tr:last-child td{border-bottom:0}
-.vtab td.ref{padding:14px 0 14px 18px}
+.vtab td.ref{padding:14px 0 14px 14px}
 .vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
 .vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
 .vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
-.vtab td.vis p{color:var(--muted)}
-.vtab td.voz blockquote{margin:0; font-size:18px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.vis p{color:var(--muted); font-size:14.5px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+.vtab td.voz blockquote{margin:0; font-size:16.5px; font-weight:700; line-height:1.4; text-wrap:pretty}
 .vtab td.voz blockquote + blockquote{margin-top:12px}
 .vtab td.voz blockquote.last{color:var(--hi)}
 .board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
@@ -323,6 +341,15 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .sw{width:34px; height:34px; border-radius:8px; border:1px solid var(--line)}
 
 @media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
   .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
   .board{grid-template-columns:repeat(3, minmax(0,1fr))}
@@ -337,14 +364,6 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .hooks.one .hk .in{padding:14px 16px}
   .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
   .board{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .vtab thead{display:none}
-  .vtab table, .vtab tbody{display:block}
-  .vtab tr{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
-  .vtab tr:last-child{border-bottom:0}
-  .vtab td{display:block; padding:0; border:0}
-  .vtab td.ref{grid-row:span 2; padding:0}
-  .vtab td.vis p{font-size:14px; margin-bottom:10px}
-  .vtab td.voz blockquote{font-size:15.5px}
 }
 </style>
 </head>
@@ -384,16 +403,16 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Comentarios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Se estira en la silla, relajado, con media sonrisa" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Entrada</b>Salón</span><p>Se estira en la silla con las manos detrás de la cabeza, relajado, y mira a cámara con media sonrisa.</p></td><td class="voz"><blockquote>«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Deja el móvil en el borde del lavabo" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Baño</span><p>Deja el móvil en el borde del lavabo, se lava la cara con calma y ni lo mira.</p></td><td class="voz"><blockquote>«Uno: el móvil lo dejo donde me apetece.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="En el sofá, con el perro encima de la tablet" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>En el sofá, con la tablet en el cojín y el perro tumbado encima, con la pata en la pantalla. Él le rasca la cabeza tan tranquilo y da un sorbo de café.</p></td><td class="voz"><blockquote>«Dos: la tablet la comparto con mi perro.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e3_asistencia.jpg" alt="En el sofá con la manta, sonriendo: se va la luz y ni se mueve" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Salón</span><p>Domingo por la tarde, en el sofá con la manta. Se apaga la luz del salón; él mira a cámara, se encoge de hombros con media sonrisa y sigue con su serie.</p></td><td class="voz"><blockquote>«Tres: lo que se estropee en casa un domingo, que se estropee. Tengo asistencia 24 horas.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Desde el sofá, llama mientras señala la pared" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>Un cuadro apoyado en el suelo, la marca de cinta en la pared y el taladro sin abrir. Él, en el sofá con la manta, llama por teléfono y señala la pared.</p></td><td class="voz"><blockquote>«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e5_cierre_v2.jpg" alt="Cierre a cámara en el salón con los dos seguros de Zurich" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón</span><p>A cámara, relajado, en el salón.</p></td><td class="voz"><blockquote>«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-yoigo/img/e6_pregunta.jpg" alt="En el baño, a cámara, con el móvil otra vez en el borde del lavabo" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Final</b>Baño</span><p>Vuelve al lavabo, deja otra vez el móvil en el borde y mira a cámara.</p></td><td class="voz"><blockquote class="last">«¿Tú cuál harías primero? Te leo.»</blockquote></td></tr>
+      <tr data-row="entrada"><td class="ref"><img src="/concepto-yoigo/img/h2_modo.jpg" alt="Se estira en la silla, relajado, con media sonrisa" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Entrada</b>Salón</span><p>Se estira en la silla con las manos detrás de la cabeza, relajado, y mira a cámara con media sonrisa.</p></td><td class="voz"><blockquote>«Desde que tengo mis seguros de Yoigo, vivo así. Mira.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-1"><td class="ref"><img src="/concepto-yoigo/img/e1_movil.jpg" alt="Deja el móvil en el borde del lavabo" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Baño</span><p>Deja el móvil en el borde del lavabo, se lava la cara con calma y ni lo mira.</p></td><td class="voz"><blockquote>«Uno: el móvil lo dejo donde me apetece.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-2"><td class="ref"><img src="/concepto-yoigo/img/e2_tablet_v2.jpg" alt="En el sofá, con el perro encima de la tablet" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>En el sofá, con la tablet en el cojín y el perro tumbado encima, con la pata en la pantalla. Él le rasca la cabeza tan tranquilo y da un sorbo de café.</p></td><td class="voz"><blockquote>«Dos: la tablet la comparto con mi perro.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-3"><td class="ref"><img src="/concepto-yoigo/img/e3_asistencia.jpg" alt="En el sofá con la manta, sonriendo: se va la luz y ni se mueve" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Salón</span><p>Domingo por la tarde, en el sofá con la manta. Se apaga la luz del salón; él mira a cámara, se encoge de hombros con media sonrisa y sigue con su serie.</p></td><td class="voz"><blockquote>«Tres: lo que se estropee en casa un domingo, que se estropee. Tengo asistencia 24 horas.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-4"><td class="ref"><img src="/concepto-yoigo/img/e4_manitas_v2.jpg" alt="Desde el sofá, llama mientras señala la pared" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>Un cuadro apoyado en el suelo, la marca de cinta en la pared y el taladro sin abrir. Él, en el sofá con la manta, llama por teléfono y señala la pared.</p></td><td class="voz"><blockquote>«Y cuatro: los cuadros ya no los cuelgo yo. Llamo al manitas del seguro.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="cierre"><td class="ref"><img src="/concepto-yoigo/img/e5_cierre_v2.jpg" alt="Cierre a cámara en el salón con los dos seguros de Zurich" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón</span><p>A cámara, relajado, en el salón.</p></td><td class="voz"><blockquote>«Tengo mi seguro de dispositivos desde 1 € al mes y con 1 mes de seguro gratis. Es de Zurich y exclusivo para clientes de Yoigo. El de hogar también es de Zurich, lo puede tener cualquiera, y como soy de Yoigo, me descuentan 60 € en la factura.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="final"><td class="ref"><img src="/concepto-yoigo/img/e6_pregunta.jpg" alt="En el baño, a cámara, con el móvil otra vez en el borde del lavabo" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Final</b>Baño</span><p>Vuelve al lavabo, deja otra vez el móvil en el borde y mira a cámara.</p></td><td class="voz"><blockquote class="last">«¿Tú cuál harías primero? Te leo.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Enviar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 
