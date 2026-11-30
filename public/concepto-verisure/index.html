@@ -395,6 +395,16 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
 .toc a{text-decoration:none}
 
+/* cabecera simple y botón de aprobar */
+.vid-head{grid-template-columns:auto minmax(0,1fr); align-items:center}
+.vid-head .num{grid-row:auto}
+.rv-actions{align-items:center}
+.btn.ok{background:var(--hi); color:var(--hi-ink); border-color:var(--hi); font-size:19px; font-weight:800; padding:18px 30px; border-radius:999px; box-shadow:0 8px 22px rgba(255,0,51,.28)}
+.btn.ok:hover:not(:disabled){background:#D9002B; border-color:#D9002B}
+.btn.ok:disabled{opacity:.55}
+.btn.ok[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:var(--ok-ink); box-shadow:0 8px 22px rgba(31,157,85,.28)}
+.btn.ch{border-radius:999px; padding:14px 20px}
+
 /* tabla con columna de cambios */
 .vtab table{font-size:15px}
 .vtab col.c-ref{width:128px} .vtab col.c-vis{width:23%} .vtab col.c-voz{width:27%}
@@ -445,7 +455,7 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
     <div class="brandrow"><span class="wordmark">Verisure</span><span class="eyebrow">Conceptos · 30 nov 2026</span></div>
     <span class="eyebrow">Pol Morera · polmorera.es</span>
   </div>
-  <h1>En Navidad, la casa también <span class="mark">se queda tranquila.</span><span class="serif">Cinco vídeos para las fiestas, grabados en mi casa y con mi alarma Verisure. Cada uno con tres entradas para elegir.</span></h1>
+  <h1>En Navidad, la casa también <span class="mark">se queda tranquila.</span><span class="serif">Cinco vídeos para las fiestas, grabados en mi casa y con mi alarma Verisure. Cada uno con tres entradas para elegir o testear.</span></h1>
   <div class="revpanel" id="revpanel">
     <div class="rp-top"><span class="eyebrow">Revisión</span><span class="rp-status" id="rp-status">0 de 5 vídeos aprobados</span></div>
     <div class="rp-chips">
@@ -460,28 +470,14 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   </div>
 </header>
 
-<section class="home">
-  <div class="sec-head"><p class="eyebrow">El punto de partida</p><h2>Soy cliente: esta es la alarma que tengo en casa</h2>
-  <p>Todo lo que veis en los conceptos está instalado en mi casa. No hay que montar nada: se graba tal cual, con la casa de verdad.</p></div>
-  <div class="codes">
-    <article class="code"><span class="ic">1</span><h3>Cerradura inteligente</h3><p>En la puerta de entrada. En los vídeos se ve en acción con vuestro material oficial.</p></article>
-    <article class="code"><span class="ic">2</span><h3>Sensores en puertas y ventanas</h3><p>Uno en cada puerta y en cada ventana de la casa.</p></article>
-    <article class="code"><span class="ic">3</span><h3>Detector con cámara</h3><p>En el salón: si detecta movimiento, manda imágenes a la central.</p></article>
-    <article class="code"><span class="ic">4</span><h3>Cámaras y app</h3><p>Las cámaras de casa y la app My Verisure, desde la que lo controlo todo.</p></article>
-  </div>
-</section>
-
 
 <section class="vid" id="v1">
   <div class="vid-head">
     <div class="num" aria-hidden="true">1</div>
-    <p class="eyebrow">Concepto 1 de 5 · <b>Consejo práctico</b></p>
     <div><h2>Antes de irme por Navidad</h2><p class="serif">Las cuatro cosas que hago antes de cerrar la puerta en vacaciones</p></div>
   </div>
-  <div class="facts"><span class="pill on">Que lo guarden y lo compartan</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Despacho, ventana y salón</span><span class="pill date">Antes de las vacaciones</span></div>
-  <p class="idea">Una lista de cuatro cosas que hago antes de irme por Navidad. Cada una enseña una parte de la alarma en un momento real de las fiestas: las ventanas, conectarla desde el tren, la cerradura cuando alguien tiene que entrar a regar las plantas y la cámara la noche del 24. Útil, fácil de guardar y grabado en mi casa, con mi alarma.</p>
 
-  <h3 class="sub">Tres entradas para elegir</h3>
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
   <div class="hooks">
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v1_h1.jpg" alt="Me voy diez días por Navidad y esto es lo último que hago antes de salir." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Me voy diez días por Navidad y esto es lo último que hago antes de salir.»</p><p class="pl">Primer plano, con la maleta al lado.</p></div></article>
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v1_h2.jpg" alt="Lo que hace mi casa mientras yo estoy en casa de mis padres comiendo turrón." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Lo que hace mi casa mientras yo estoy en casa de mis padres comiendo turrón.»</p><p class="pl">En el sofá con la manta; rótulo «Noche del 24».</p></div></article>
@@ -526,13 +522,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 <section class="vid" id="v2">
   <div class="vid-head">
     <div class="num" aria-hidden="true">2</div>
-    <p class="eyebrow">Concepto 2 de 5 · <b>Demostración</b></p>
     <div><h2>Mi casa, sensor a sensor</h2><p class="serif">La alarma de un cliente, enseñada por el cliente</p></div>
   </div>
-  <div class="facts"><span class="pill on">Que entiendan cómo funciona</span><span class="pill">Reel 9:16</span><span class="pill">40 – 45 s</span><span class="pill">Toda la casa</span><span class="pill date">Diciembre</span></div>
-  <p class="idea">Una visita a mi casa siguiendo el camino que haría alguien que quiere entrar: la puerta, las ventanas, el salón y el móvil. En cada parada enseño el aparato real y explico en una frase qué hace. Sin tecnicismos y con todo instalado de verdad.</p>
 
-  <h3 class="sub">Tres entradas para elegir</h3>
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
   <div class="hooks">
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v2_h1.jpg" alt="Esta es la alarma que tengo en casa. Te la enseño entera." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Esta es la alarma que tengo en casa. Te la enseño entera.»</p><p class="pl">Primer plano en el salón.</p></div></article>
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v2_h2.jpg" alt="¿Y si alguien toca esta ventana? En menos de 20 segundos ya lo saben en la central." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«¿Y si alguien toca esta ventana? En menos de 20 segundos ya lo saben en la central.»</p><p class="pl">Detalle: los nudillos golpean el cristal junto al sensor.</p></div></article>
@@ -577,13 +570,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 <section class="vid" id="v3">
   <div class="vid-head">
     <div class="num" aria-hidden="true">3</div>
-    <p class="eyebrow">Concepto 3 de 5 · <b>Humor</b></p>
     <div><h2>Este año, los Reyes llaman al timbre</h2><p class="serif">Una carta a los Reyes Magos con la alarma como protagonista</p></div>
   </div>
-  <div class="facts"><span class="pill on">Que lo compartan</span><span class="pill">Reel 9:16</span><span class="pill">30 – 35 s</span><span class="pill">Despacho y casa de noche</span><span class="pill date">Antes del 6 de enero</span></div>
-  <p class="idea">Una carta a los Reyes Magos en tono de broma: este año, en mi casa, no van a poder entrar por la ventana ni pasearse por el salón. Cada línea de la carta enseña un aparato de la alarma. Final: que llamen al timbre, que ya les abro yo desde el móvil.</p>
 
-  <h3 class="sub">Tres entradas para elegir</h3>
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
   <div class="hooks">
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v3_h1.jpg" alt="Queridos Reyes Magos: tenemos que hablar de cómo entráis en mi casa." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Queridos Reyes Magos: tenemos que hablar de cómo entráis en mi casa.»</p><p class="pl">Escribiendo la carta en el despacho; rótulo arriba.</p></div></article>
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v3_h2.jpg" alt="Los Reyes Magos este año lo tienen difícil en mi casa." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Los Reyes Magos este año lo tienen difícil en mi casa.»</p><p class="pl">Primer plano, sonriendo a cámara.</p></div></article>
@@ -627,13 +617,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 <section class="vid" id="v4">
   <div class="vid-head">
     <div class="num" aria-hidden="true">4</div>
-    <p class="eyebrow">Concepto 4 de 5 · <b>Dudas frecuentes</b></p>
     <div><h2>Lo que me preguntáis de mi alarma</h2><p class="serif">Tres preguntas, tres respuestas de una frase</p></div>
   </div>
-  <div class="facts"><span class="pill on">Resolver dudas antes de contratar</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Despacho y casa</span><span class="pill date">Diciembre</span></div>
-  <p class="idea">Las tres preguntas que hace todo el mundo cuando ve una alarma en casa de otro, respondidas en una frase cada una: qué pasa si cortan la luz, si salta con el perro y quién responde. Acaba pidiendo más preguntas en comentarios, lo que da para una segunda parte.</p>
 
-  <h3 class="sub">Tres entradas para elegir</h3>
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
   <div class="hooks">
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v4_h1.jpg" alt="«¿Y si te cortan la luz?» Es lo que más me preguntan de mi alarma." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">««¿Y si te cortan la luz?» Es lo que más me preguntan de mi alarma.»</p><p class="pl">Primer plano, directo a cámara.</p></div></article>
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v4_h2.jpg" alt="Tres preguntas que me hacen siempre cuando ven mi alarma." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Tres preguntas que me hacen siempre cuando ven mi alarma.»</p><p class="pl">Primer plano, contando con los dedos.</p></div></article>
@@ -677,13 +664,10 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 <section class="vid" id="v5">
   <div class="vid-head">
     <div class="num" aria-hidden="true">5</div>
-    <p class="eyebrow">Concepto 5 de 5 · <b>Historia</b></p>
     <div><h2>Nochevieja, de vuelta a casa</h2><p class="serif">Guardián Verisure en la noche en que más gente vuelve tarde</p></div>
   </div>
-  <div class="facts"><span class="pill on">Dar a conocer Guardián</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Calle de noche y casa</span><span class="pill date">Del 26 al 31 de diciembre</span></div>
-  <p class="idea">La madrugada de Año Nuevo vuelvo a casa andando. Activo Acompáñame, sé que tengo el botón SOS a mano, llego, abro la puerta desde el móvil y a mi madre le llega el aviso de que estoy en casa. Enseña Guardián, el servicio nuevo, en el momento del año en que más sentido tiene.</p>
 
-  <h3 class="sub">Tres entradas para elegir</h3>
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
   <div class="hooks">
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v5_h1.jpg" alt="Son las cinco de la mañana del 1 de enero y vuelvo a casa andando." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Son las cinco de la mañana del 1 de enero y vuelvo a casa andando.»</p><p class="pl">Calle de noche, plano general, de espaldas.</p></div></article>
     <article class="hk" data-comment-target><img src="/concepto-verisure/img/v5_h2.jpg" alt="Lo que hago siempre que vuelvo tarde, y más en Nochevieja." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Lo que hago siempre que vuelvo tarde, y más en Nochevieja.»</p><p class="pl">Plano medio con el móvil, aún con la ropa de fiesta.</p></div></article>
