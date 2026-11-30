@@ -33,8 +33,9 @@
     return k;
   }
   function getName() {
-    var el = $('#rv-name');
-    return el ? el.value.trim().slice(0, 80) : '';
+    var el = $('#rv-name'), v = el ? el.value.trim() : '';
+    if (!v) { try { v = (localStorage.getItem('prop-nombre') || '').trim(); } catch (e) {} }
+    return v.slice(0, 80);
   }
 
   async function rpc(fn, body) {
@@ -56,7 +57,7 @@
       var chip = $('.rv-chip', box);
       chip.dataset.state = st;
       chip.textContent = stLabel(st, false);
-      $('.rv-who', box).textContent = (r && r.estado) ? ((r.autor || 'Alguien del equipo') + ' · ' + fmtDate(r.updated_at)) : '';
+      $('.rv-who', box).textContent = (r && r.estado) ? ((r.autor ? r.autor + ' · ' : '') + fmtDate(r.updated_at)) : '';
       var nt = $('.rv-note', box);
       // Todos los comentarios del vídeo (quién y qué), en el orden en que llegaron
       var cs = S.comments[v] || [];
@@ -114,7 +115,7 @@
       var val = n && n.estado;
       $$('.opt', el).forEach(function (b) { b.setAttribute('aria-pressed', String(!!val && b.dataset.val === val)); });
       var w = $('.nd-who', el);
-      if (w) w.textContent = val ? (val + ' · ' + (n.autor || 'Alguien del equipo') + ' · ' + fmtDate(n.updated_at)) : '';
+      if (w) w.textContent = val ? (val + ' · ' + (n.autor ? n.autor + ' · ' : '') + fmtDate(n.updated_at)) : '';
       el.classList.toggle('done', !!val);
     });
   }
@@ -134,12 +135,8 @@
 
   async function write(tipo, clave, estado, nota, msgEl) {
     if (S.readonly) return false;
+    // Aprobar, pedir cambios y las preguntas no piden nombre: si lo tenemos de un comentario, se usa
     var name = getName();
-    if (!name) {
-      if (msgEl) msgEl.textContent = 'Escribe tu nombre arriba, en «Revisión», antes de responder.';
-      var inp = $('#rv-name'); if (inp) inp.focus();
-      return false;
-    }
     var id = tipo + ':' + clave;
     if (pending[id]) return false;
     pending[id] = true;
