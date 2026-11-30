@@ -30,7 +30,8 @@
       if (k) sessionStorage.setItem('prop-k-' + CFG.slug, k);
       else k = sessionStorage.getItem('prop-k-' + CFG.slug);
     } catch (e) {}
-    return k;
+    // Sin ?k= en el enlace: la clave puede venir en config.js (enlace limpio polmorera.es/<slug>)
+    return k || CFG.clave || null;
   }
   function getName() {
     var el = $('#rv-name'), v = el ? el.value.trim() : '';
