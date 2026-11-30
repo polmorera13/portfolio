@@ -84,14 +84,22 @@
       var ul = $('.cm-list', row);
       if (!ul) return;
       ul.textContent = '';
-      (S.comments[row.dataset.row] || []).forEach(function (c) {
-        var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time');
+      var list = S.comments[row.dataset.row] || [];
+      list.forEach(function (c) {
+        var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
         b.textContent = c.autor || 'Alguien del equipo';
-        t.textContent = fmtDate(c.updated_at);
+        t.textContent = fmtDate(c.updated_at) + (c.editado ? ' · editado' : '');
         b.appendChild(t);
-        li.appendChild(b); li.appendChild(document.createTextNode(c.nota));
+        p.textContent = c.nota;
+        li.appendChild(b); li.appendChild(p);
+        var ed = document.createElement('button');
+        ed.type = 'button'; ed.className = 'cm-edit'; ed.textContent = 'Editar';
+        ed.dataset.id = c.id; ed.disabled = S.readonly;
+        li.appendChild(ed);
         ul.appendChild(li);
       });
+      var btn = $('.cm-btn', row);
+      if (btn) btn.textContent = list.length ? 'Añadir otro comentario' : 'Comentar';
     });
     var total = VIDEOS.length;
     $('#rp-status').textContent = okCount === total ? (total === 1 ? 'El vídeo está aprobado' : 'Todos los vídeos están aprobados') : (okCount + ' de ' + total + ' vídeos aprobados');
@@ -187,13 +195,23 @@
       var k = row.dataset.row;
       var btn = $('.cm-btn', row), form = $('.cm-form', row), msg = $('.cm-msg', row);
       if (!btn || !form) return;
-      var who = form.elements.autor, ta = form.elements.nota;
-      btn.addEventListener('click', function () {
+      var who = form.elements.autor, ta = form.elements.nota, editId = null;
+      var send = $('.cm-send', row);
+      function open(id) {
+        editId = id || null;
+        var c = editId && (S.comments[k] || []).filter(function (x) { return x.id === editId; })[0];
         form.hidden = false; btn.hidden = true; msg.textContent = '';
-        if (!who.value) { var nm = ''; try { nm = localStorage.getItem('prop-nombre') || ''; } catch (e) {} who.value = getName() || nm; }
+        if (c) { who.value = c.autor || ''; ta.value = c.nota || ''; }
+        else { ta.value = ''; if (!who.value) { var nm = ''; try { nm = localStorage.getItem('prop-nombre') || ''; } catch (e) {} who.value = getName() || nm; } }
+        if (send) send.textContent = c ? 'Guardar cambios' : 'Guardar';
         (who.value ? ta : who).focus();
+      }
+      btn.addEventListener('click', function () { open(null); });
+      $('.cm-list', row).addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('.cm-edit');
+        if (b && !S.readonly) open(b.dataset.id);
       });
-      $('.cm-cancel', row).addEventListener('click', function () { form.hidden = true; btn.hidden = false; });
+      $('.cm-cancel', row).addEventListener('click', function () { form.hidden = true; btn.hidden = false; editId = null; ta.value = ''; });
       form.addEventListener('submit', async function (ev) {
         ev.preventDefault();
         if (S.readonly) return;
@@ -203,11 +221,13 @@
         if (pending['comment:' + k]) return;
         pending['comment:' + k] = true;
         try {
-          await rpc('responder', { p_key: S.key, p_tipo: 'comment', p_clave: k, p_estado: null, p_nota: nota, p_autor: autor });
+          var body = { p_key: S.key, p_tipo: 'comment', p_clave: k, p_estado: null, p_nota: nota, p_autor: autor };
+          if (editId) body.p_edit = editId;
+          await rpc('responder', body);
           try { localStorage.setItem('prop-nombre', autor); } catch (e) {}
           var nameEl = $('#rv-name'); if (nameEl && !nameEl.value) nameEl.value = autor;
-          ta.value = ''; form.hidden = true; btn.hidden = false;
-          msg.textContent = 'Guardado. Pol ya lo ve.';
+          msg.textContent = editId ? 'Comentario editado. Pol ya lo ve.' : 'Guardado. Pol ya lo ve.';
+          ta.value = ''; form.hidden = true; btn.hidden = false; editId = null;
           await load();
         } catch (e) {
           msg.textContent = (e.status === 401 || e.status === 403)

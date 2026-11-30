@@ -298,16 +298,34 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 /* escena a escena, en tabla */
 .vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
 .vtab table{min-width:0; width:100%; font-size:15.5px}
-.vtab col.c-ref{width:190px} .vtab col.c-vis{width:38%}
-.vtab th{padding:12px 18px}
-.vtab td{padding:18px; vertical-align:middle; border-bottom:1px solid var(--line)}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:27%} .vtab col.c-voz{width:29%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top; border-bottom:1px solid var(--line)}
 .vtab tr:last-child td{border-bottom:0}
-.vtab td.ref{padding:14px 0 14px 18px}
+.vtab td.ref{padding:14px 0 14px 14px}
 .vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
 .vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
 .vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
-.vtab td.vis p{color:var(--muted)}
-.vtab td.voz blockquote{margin:0; font-size:18px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.vis p{color:var(--muted); font-size:14.5px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+.vtab td.voz blockquote{margin:0; font-size:16.5px; font-weight:700; line-height:1.4; text-wrap:pretty}
 .vtab td.voz blockquote + blockquote{margin-top:12px}
 .vtab td.voz blockquote.last{color:var(--hi)}
 .board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
@@ -323,6 +341,15 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .sw{width:34px; height:34px; border-radius:8px; border:1px solid var(--line)}
 
 @media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
   .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
   .board{grid-template-columns:repeat(3, minmax(0,1fr))}
@@ -337,14 +364,6 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
   .hooks.one .hk .in{padding:14px 16px}
   .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
   .board{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .vtab thead{display:none}
-  .vtab table, .vtab tbody{display:block}
-  .vtab tr{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
-  .vtab tr:last-child{border-bottom:0}
-  .vtab td{display:block; padding:0; border:0}
-  .vtab td.ref{grid-row:span 2; padding:0}
-  .vtab td.vis p{font-size:14px; margin-bottom:10px}
-  .vtab td.voz blockquote{font-size:15.5px}
 }
 
 /* Verisure */
@@ -375,6 +394,47 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 .pill.date{border-color:var(--hi); color:var(--hi)}
 .toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
 .toc a{text-decoration:none}
+
+/* tabla con columna de cambios */
+.vtab table{font-size:15px}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:23%} .vtab col.c-voz{width:27%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top}
+.vtab td.ref{padding:14px 0 14px 14px}
+.vtab td.vis p{font-size:14.5px}
+.vtab td.voz blockquote{font-size:16px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-list li p{margin:2px 0 6px}
+.cm-edit{font:inherit; font-size:12.5px; font-weight:600; background:none; border:0; padding:0; color:var(--hi); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.cm-edit:disabled{display:none}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible, .cm-edit:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+@media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
+}
 </style>
 </head>
 <body>
@@ -430,14 +490,14 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e1.jpg" alt="Cierra la ventana del salón. Detalle del sensor en el marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana</span><p>Cierra la ventana del salón. Detalle del sensor en el marco.</p></td><td class="voz"><blockquote>«Uno: cierro las ventanas sabiendo que cada una tiene su sensor, que nota si se abre, pero también un golpe.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e2.jpg" alt="Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Despacho</span><p>Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app.</p></td><td class="voz"><blockquote>«Dos: si con las prisas se me olvida conectar la alarma, la conecto desde el tren.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e3.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil.</p></td><td class="voz"><blockquote>«Tres: la puerta. Tengo la cerradura inteligente: si alguien la manipula, me avisan. Y si mi hermana viene a regar las plantas, le abro yo desde el móvil.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e4.jpg" alt="En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe.</p></td><td class="voz"><blockquote>«Y cuatro: la noche del 24, entre el turrón y la sobremesa, miro la cámara un segundo. Todo en orden.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e5.jpg" alt="A cámara, tranquilo." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, tranquilo.</p></td><td class="voz"><blockquote class="last">«Yo me voy tranquilo. ¿Tú qué haces antes de irte? Te leo.»</blockquote></td></tr>
+      <tr data-row="v1-e1"><td class="ref"><img src="/concepto-verisure/img/v1_e1.jpg" alt="Cierra la ventana del salón. Detalle del sensor en el marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana</span><p>Cierra la ventana del salón. Detalle del sensor en el marco.</p></td><td class="voz"><blockquote>«Uno: cierro las ventanas sabiendo que cada una tiene su sensor, que nota si se abre, pero también un golpe.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e2"><td class="ref"><img src="/concepto-verisure/img/v1_e2.jpg" alt="Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Despacho</span><p>Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app.</p></td><td class="voz"><blockquote>«Dos: si con las prisas se me olvida conectar la alarma, la conecto desde el tren.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e3"><td class="ref"><img src="/concepto-verisure/img/v1_e3.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil.</p></td><td class="voz"><blockquote>«Tres: la puerta. Tengo la cerradura inteligente: si alguien la manipula, me avisan. Y si mi hermana viene a regar las plantas, le abro yo desde el móvil.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e4"><td class="ref"><img src="/concepto-verisure/img/v1_e4.jpg" alt="En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe.</p></td><td class="voz"><blockquote>«Y cuatro: la noche del 24, entre el turrón y la sobremesa, miro la cámara un segundo. Todo en orden.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e5"><td class="ref"><img src="/concepto-verisure/img/v1_e5.jpg" alt="A cámara, tranquilo." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, tranquilo.</p></td><td class="voz"><blockquote class="last">«Yo me voy tranquilo. ¿Tú qué haces antes de irte? Te leo.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 
@@ -481,14 +541,14 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e1.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta»." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta».</p></td><td class="voz"><blockquote>«Empiezo por la puerta: cerradura inteligente, con un cilindro de máxima seguridad. Y la abro desde el móvil.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e2.jpg" alt="Recorre las ventanas; detalle del sensor en cada marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Ventanas</span><p>Recorre las ventanas; detalle del sensor en cada marco.</p></td><td class="voz"><blockquote>«En cada puerta y ventana, un sensor. Nota si se abre, pero también si alguien la golpea.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e3.jpg" alt="Señala el detector de la esquina; la cámara sigue su campo de visión." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Salón</span><p>Señala el detector de la esquina; la cámara sigue su campo de visión.</p></td><td class="voz"><blockquote>«En el salón, un detector con cámara: si detecta movimiento, manda imágenes a la central y allí miran qué pasa.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e4.jpg" alt="Enseña el móvil a cámara con la app abierta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Despacho</span><p>Enseña el móvil a cámara con la app abierta.</p></td><td class="voz"><blockquote>«Y todo, desde aquí: conecto la alarma, miro las cámaras y abro la puerta.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e5.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«Esta Navidad me voy de casa sin pensar en ella. ¿Qué parte no te esperabas?»</blockquote></td></tr>
+      <tr data-row="v2-e1"><td class="ref"><img src="/concepto-verisure/img/v2_e1.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta»." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta».</p></td><td class="voz"><blockquote>«Empiezo por la puerta: cerradura inteligente, con un cilindro de máxima seguridad. Y la abro desde el móvil.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e2"><td class="ref"><img src="/concepto-verisure/img/v2_e2.jpg" alt="Recorre las ventanas; detalle del sensor en cada marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Ventanas</span><p>Recorre las ventanas; detalle del sensor en cada marco.</p></td><td class="voz"><blockquote>«En cada puerta y ventana, un sensor. Nota si se abre, pero también si alguien la golpea.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e3"><td class="ref"><img src="/concepto-verisure/img/v2_e3.jpg" alt="Señala el detector de la esquina; la cámara sigue su campo de visión." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Salón</span><p>Señala el detector de la esquina; la cámara sigue su campo de visión.</p></td><td class="voz"><blockquote>«En el salón, un detector con cámara: si detecta movimiento, manda imágenes a la central y allí miran qué pasa.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e4"><td class="ref"><img src="/concepto-verisure/img/v2_e4.jpg" alt="Enseña el móvil a cámara con la app abierta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Despacho</span><p>Enseña el móvil a cámara con la app abierta.</p></td><td class="voz"><blockquote>«Y todo, desde aquí: conecto la alarma, miro las cámaras y abro la puerta.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e5"><td class="ref"><img src="/concepto-verisure/img/v2_e5.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«Esta Navidad me voy de casa sin pensar en ella. ¿Qué parte no te esperabas?»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 
@@ -532,13 +592,13 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e1.jpg" alt="Detalle del sensor en el marco, con la luz de la calle." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana de noche</span><p>Detalle del sensor en el marco, con la luz de la calle.</p></td><td class="voz"><blockquote>«Por la ventana, no: hay un sensor en cada una y nota hasta un golpe.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e2.jpg" alt="El detector de la esquina, en la penumbra." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El detector de la esquina, en la penumbra.</p></td><td class="voz"><blockquote>«Por el salón tampoco: el detector os hace una foto y la ven en la central.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Así que este año, llamad al timbre. Ya os abro yo desde el móvil.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e4.jpg" alt="Dobla la carta y mira a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>Dobla la carta y mira a cámara.</p></td><td class="voz"><blockquote class="last">«Firmado: Pol. ¿Y tú qué les has pedido? Te leo.»</blockquote></td></tr>
+      <tr data-row="v3-e1"><td class="ref"><img src="/concepto-verisure/img/v3_e1.jpg" alt="Detalle del sensor en el marco, con la luz de la calle." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana de noche</span><p>Detalle del sensor en el marco, con la luz de la calle.</p></td><td class="voz"><blockquote>«Por la ventana, no: hay un sensor en cada una y nota hasta un golpe.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e2"><td class="ref"><img src="/concepto-verisure/img/v3_e2.jpg" alt="El detector de la esquina, en la penumbra." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El detector de la esquina, en la penumbra.</p></td><td class="voz"><blockquote>«Por el salón tampoco: el detector os hace una foto y la ven en la central.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e3"><td class="ref"><img src="/concepto-verisure/img/v3_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Así que este año, llamad al timbre. Ya os abro yo desde el móvil.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e4"><td class="ref"><img src="/concepto-verisure/img/v3_e4.jpg" alt="Dobla la carta y mira a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>Dobla la carta y mira a cámara.</p></td><td class="voz"><blockquote class="last">«Firmado: Pol. ¿Y tú qué les has pedido? Te leo.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 
@@ -582,13 +642,13 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e1.jpg" alt="Se apaga la luz; el panel de la alarma sigue encendido." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Pasillo</span><p>Se apaga la luz; el panel de la alarma sigue encendido.</p></td><td class="voz"><blockquote>«¿Y si cortan la luz o internet? Sigue avisando: tiene batería y su propia red, aunque corten la luz, internet y el teléfono a la vez.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e2.jpg" alt="El perro pasa por delante del detector con cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El perro pasa por delante del detector con cámara.</p></td><td class="voz"><blockquote>«¿Y con el perro? Si salta, en la central primero miran las imágenes del detector para saber qué ha pasado.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e3.jpg" alt="Con el móvil en la mano, a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Despacho</span><p>Con el móvil en la mano, a cámara.</p></td><td class="voz"><blockquote>«¿Quién responde? Una persona de la central, en menos de 20 segundos. Y si es una intrusión, avisan a la Policía.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e4.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«¿Qué más te pregunta la gente? Déjamelo aquí y hago la segunda parte.»</blockquote></td></tr>
+      <tr data-row="v4-e1"><td class="ref"><img src="/concepto-verisure/img/v4_e1.jpg" alt="Se apaga la luz; el panel de la alarma sigue encendido." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Pasillo</span><p>Se apaga la luz; el panel de la alarma sigue encendido.</p></td><td class="voz"><blockquote>«¿Y si cortan la luz o internet? Sigue avisando: tiene batería y su propia red, aunque corten la luz, internet y el teléfono a la vez.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v4-e2"><td class="ref"><img src="/concepto-verisure/img/v4_e2.jpg" alt="El perro pasa por delante del detector con cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El perro pasa por delante del detector con cámara.</p></td><td class="voz"><blockquote>«¿Y con el perro? Si salta, en la central primero miran las imágenes del detector para saber qué ha pasado.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v4-e3"><td class="ref"><img src="/concepto-verisure/img/v4_e3.jpg" alt="Con el móvil en la mano, a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Despacho</span><p>Con el móvil en la mano, a cámara.</p></td><td class="voz"><blockquote>«¿Quién responde? Una persona de la central, en menos de 20 segundos. Y si es una intrusión, avisan a la Policía.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v4-e4"><td class="ref"><img src="/concepto-verisure/img/v4_e4.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«¿Qué más te pregunta la gente? Déjamelo aquí y hago la segunda parte.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 
@@ -632,13 +692,13 @@ td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:
 
   <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
   <div class="vtab"><table>
-    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
-    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
     <tbody>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e1.jpg" alt="Detalle del móvil: activa Acompáñame en la app My Verisure." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Calle</span><p>Detalle del móvil: activa Acompáñame en la app My Verisure.</p></td><td class="voz"><blockquote>«Antes de salir, activo Acompáñame en la app: me siguen el trayecto hasta que llego.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e2.jpg" alt="Camina con el móvil en la mano, bajo una farola." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Calle</span><p>Camina con el móvil en la mano, bajo una farola.</p></td><td class="voz"><blockquote>«Si pasa algo, dejo pulsado el botón SOS dos segundos y en menos de 20 segundos me responden.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Llego, abro la puerta desde el móvil y desconecto la alarma.»</blockquote></td></tr>
-      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e4.jpg" alt="En el sofá con la manta, todavía con la camisa de fiesta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón</span><p>En el sofá con la manta, todavía con la camisa de fiesta.</p></td><td class="voz"><blockquote class="last">«Y a mi madre le llega el aviso de que ya estoy en casa. Feliz año. ¿A quién se lo pondrías tú?»</blockquote></td></tr>
+      <tr data-row="v5-e1"><td class="ref"><img src="/concepto-verisure/img/v5_e1.jpg" alt="Detalle del móvil: activa Acompáñame en la app My Verisure." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Calle</span><p>Detalle del móvil: activa Acompáñame en la app My Verisure.</p></td><td class="voz"><blockquote>«Antes de salir, activo Acompáñame en la app: me siguen el trayecto hasta que llego.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v5-e2"><td class="ref"><img src="/concepto-verisure/img/v5_e2.jpg" alt="Camina con el móvil en la mano, bajo una farola." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Calle</span><p>Camina con el móvil en la mano, bajo una farola.</p></td><td class="voz"><blockquote>«Si pasa algo, dejo pulsado el botón SOS dos segundos y en menos de 20 segundos me responden.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v5-e3"><td class="ref"><img src="/concepto-verisure/img/v5_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Llego, abro la puerta desde el móvil y desconecto la alarma.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v5-e4"><td class="ref"><img src="/concepto-verisure/img/v5_e4.jpg" alt="En el sofá con la manta, todavía con la camisa de fiesta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón</span><p>En el sofá con la manta, todavía con la camisa de fiesta.</p></td><td class="voz"><blockquote class="last">«Y a mi madre le llega el aviso de que ya estoy en casa. Feliz año. ¿A quién se lo pondrías tú?»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
     </tbody>
   </table></div>
 

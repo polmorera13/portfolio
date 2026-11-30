@@ -581,15 +581,24 @@ app.post("/api/propuestas/:slug/responder", async (req, res) => {
       await propEnqueue(slug, async () => {
         await fs.mkdir(PROPUESTAS_DIR, { recursive: true });
         const all = await readPropuesta(slug);
-        const n = Object.keys(all).filter((k) => k.startsWith("comment:")).length;
-        if (n < 500) {
-          const cid = `comment:${p_clave}:${String(Date.now()).padStart(14, "0")}`;
-          all[cid] = { id: cid, tipo: "comment", clave: p_clave, estado: null, nota, autor, updated_at: new Date().toISOString() };
+        // p_edit = id de un comentario de esta misma fila: se reescribe (texto y nombre) y queda marcado como editado
+        const edit = typeof req.body?.p_edit === "string" ? req.body.p_edit : null;
+        if (edit) {
+          const c = all[edit];
+          if (!c || c.tipo !== "comment" || c.clave !== p_clave) throw Object.assign(new Error("no existe"), { code: 404 });
+          all[edit] = { ...c, nota, autor, editado: true, updated_at: new Date().toISOString() };
+        } else {
+          const n = Object.keys(all).filter((k) => k.startsWith("comment:")).length;
+          if (n < 500) {
+            const cid = `comment:${p_clave}:${String(Date.now()).padStart(14, "0")}`;
+            all[cid] = { id: cid, tipo: "comment", clave: p_clave, estado: null, nota, autor, updated_at: new Date().toISOString() };
+          }
         }
         await fs.writeFile(path.join(PROPUESTAS_DIR, `${slug}.json`), JSON.stringify(all, null, 2), "utf8");
       });
       return res.status(204).end();
     } catch (e) {
+      if (e && e.code === 404) return res.status(404).json({ error: "comentario no encontrado" });
       console.error("propuesta comment error", slug, e);
       return res.status(500).json({ error: "write_failed" });
     }
