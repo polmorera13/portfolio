@@ -12,7 +12,7 @@
 
   function note(t) { var n = $('#rp-note'); if (n) n.textContent = t; }
   function setControls(on) {
-    $$('.review .btn[data-act="ok"], .review .btn[data-act="changes"], .need .opt, .cm-btn').forEach(function (b) { b.disabled = !on; });
+    $$('.review .btn[data-act="ok"], .review .btn[data-act="changes"], .need .opt, .cm-btn, .cm-edit').forEach(function (b) { b.disabled = !on; });
   }
   function fmtDate(iso) {
     try { return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); }
