@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Conceptos para Verisure · Navidad · Pol Morera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Fira+Sans+Condensed:wght@400;500&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --ink:#14283C; --muted:#53657A; --line:#D2DDE8;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4181B7; --blue-ink:#FFFFFF; --chip:#14283C; --chip-ink:#FFFFFF; --soft:#F5F8FB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#D64545; --warn-ink:#FFFFFF;
+  --f-display:'Ubuntu', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Ubuntu', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Ubuntu Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1B28; --paper:#152535; --ink:#EAF1F8; --muted:#9EB1C5; --line:#2A3E53;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4F8FC4; --blue-ink:#FFFFFF; --chip:#EAF1F8; --chip-ink:#0E1B28; --soft:#1A2C3F;
+  --ok:#27B263; --ok-ink:#0E1B28; --warn:#F06363; --warn-ink:#0E1B28; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0E1B28; --paper:#152535; --ink:#EAF1F8; --muted:#9EB1C5; --line:#2A3E53;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4F8FC4; --blue-ink:#FFFFFF; --chip:#EAF1F8; --chip-ink:#0E1B28; --soft:#1A2C3F;
+  --ok:#27B263; --ok-ink:#0E1B28; --warn:#F06363; --warn-ink:#0E1B28; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 64px}
+.wrap{max-width:1120px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+p{margin:0}
+a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.mark{background:var(--hi); color:var(--hi-ink); padding:0 .18em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.serif{font-family:var(--f-serif); font-style:italic; font-weight:500}
+.eyebrow{font-family:var(--f-cond); font-weight:400; letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+
+/* portada */
+.hero{padding-block:48px 40px; display:grid; gap:28px}
+.hero-top{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.brandrow{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.brandrow img{width:190px; height:auto}
+.sym-dark{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sym-light{display:none} :root:not([data-theme="light"]) .sym-dark{display:block} }
+:root[data-theme="dark"] .sym-light{display:none} :root[data-theme="dark"] .sym-dark{display:block}
+.hero h1{font-weight:700; font-size:clamp(40px, 7.4vw, 92px); line-height:.98; letter-spacing:-.02em}
+.hero h1 .serif{display:block; font-size:.4em; letter-spacing:0; margin-top:.4em; line-height:1.2; color:var(--muted)}
+.pill{font-family:var(--f-cond); font-size:16px; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--line); background:var(--paper); padding:6px 12px; border-radius:999px; white-space:nowrap}
+.pill.on{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+
+section{padding-block:40px; border-top:1px solid var(--line)}
+.sec-head{display:grid; gap:8px; margin-bottom:24px}
+.sec-head h2{font-weight:700; font-size:clamp(28px, 4.4vw, 44px); line-height:1.05}
+.sec-head p{color:var(--muted); max-width:66ch}
+
+/* códigos */
+.codes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.code{background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--blue); padding:16px 18px 20px; display:grid; gap:8px; align-content:start; border-radius:10px}
+.code .ic{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-weight:700}
+.code h3{font-size:17px; font-weight:700}
+.code p{font-size:14.5px; color:var(--muted)}
+
+/* ficha de vídeo */
+.vid{padding-block:48px}
+.vid-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 22px; align-items:end; margin-bottom:22px}
+.num{font-family:var(--f-display); font-weight:700; font-size:clamp(72px, 12vw, 140px); line-height:.8; border-radius:10px;
+  color:var(--blue-ink); background:var(--blue); padding:14px 18px 8px; grid-row:span 2; align-self:stretch; display:flex; align-items:flex-end}
+.num.sm{font-size:clamp(46px, 7vw, 84px)}
+.vid-head h2{font-weight:700; font-size:clamp(30px, 5vw, 54px); line-height:1}
+.vid-head .serif{font-size:clamp(19px, 2.4vw, 26px); color:var(--muted); margin-top:6px}
+.facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+.idea{font-size:18px; max-width:70ch; margin-bottom:28px}
+
+h3.sub{font-size:15px; font-family:var(--f-cond); font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:12px}
+
+/* referencias del VSL: 16:9 · 16:9 · 1:1, a la misma altura */
+.frames{display:grid; grid-template-columns:16fr 16fr 9fr; gap:14px; margin-bottom:34px}
+.frames figure{margin:0; display:grid; gap:8px; min-width:0; align-content:start}
+.frames img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.frames figcaption, .board figcaption{font-size:13.5px; line-height:1.35; color:var(--muted)}
+.frames figcaption b, .board figcaption b{font-family:var(--f-cond); font-weight:400; letter-spacing:.06em; color:var(--ink); margin-right:6px; font-size:15px; text-transform:uppercase}
+
+/* estructura con redonditas */
+.tl{list-style:none; margin:0 0 18px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0}
+.tl li{position:relative; padding:0 14px 0 0; display:grid; gap:6px; align-content:start; min-width:0}
+.tl li::after{content:""; position:absolute; top:27px; left:58px; right:6px; height:3px; background:var(--line)}
+.tl li:last-child::after{display:none}
+.dot{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:24px;
+  background:var(--paper); border:3px solid var(--blue); color:var(--blue); position:relative; z-index:1; margin-bottom:6px}
+.tl li.warn .dot{background:var(--hi); border-color:var(--hi); color:var(--hi-ink)}
+.tl li.core .dot{background:var(--blue); color:var(--blue-ink)}
+.tl .tm{font-family:var(--f-cond); letter-spacing:.06em; font-size:15px; color:var(--muted)}
+.tl h4{margin:0; font-family:var(--f-display); font-size:19px; line-height:1.2}
+.tl p{font-size:14.5px; color:var(--muted)}
+.steps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:34px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px}
+.steps-t{grid-column:1/-1; font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+.step{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:6px; align-content:start; min-width:0}
+.step .sd{width:32px; height:32px; border-radius:50%; background:var(--blue); color:var(--blue-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700}
+.step h4{margin:0; font-family:var(--f-display); font-size:17px}
+.step p, .step li{font-size:14.5px; color:var(--muted)}
+.step ul{margin:0; padding-left:18px; display:grid; gap:2px}
+
+/* anuncios verticales */
+.angles{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px}
+.angle{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; gap:8px; align-content:start}
+.angle .lt{width:44px; height:44px; border-radius:10px; background:var(--hi); color:var(--hi-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:22px}
+.angle h3{font-size:19px}
+.angle p{font-size:15px; color:var(--muted)}
+.angle .vs{font-family:var(--f-cond); letter-spacing:.06em; text-transform:uppercase; font-size:15px; color:var(--ink)}
+.vrow{display:grid; grid-template-columns:240px minmax(0,1fr); gap:24px; align-items:start; margin-bottom:28px}
+.vrow figure{margin:0; display:grid; gap:8px}
+.vrow img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.vrow .idea{margin-bottom:20px}
+
+.hook1{background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:18px 20px; display:grid; gap:8px; margin-bottom:30px; max-width:860px}
+.vrow .hook1{margin-bottom:0}
+.hook1 .q{font-size:19px; font-weight:700; line-height:1.4}
+.hook1 .w{font-size:14.5px; color:var(--muted)}
+
+.tbl{overflow-x:auto; border:1px solid var(--line); background:var(--paper); margin-bottom:26px; border-radius:10px}
+table{border-collapse:collapse; width:100%; min-width:900px; font-size:14.5px}
+th,td{text-align:left; vertical-align:top; padding:11px 14px; border-bottom:1px solid var(--line)}
+th{font-family:var(--f-cond); font-weight:400; letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted); background:var(--soft)}
+tr:last-child td{border-bottom:0}
+tr.blk td{background:var(--soft); font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14.5px; color:var(--ink); padding-block:8px}
+tr.blk td b{color:var(--blue); font-family:var(--f-display); margin-right:6px}
+td.t{font-family:var(--f-cond); font-size:15.5px; white-space:nowrap; font-variant-numeric:tabular-nums}
+td.say{font-weight:600}
+td.pl{font-family:var(--f-cond); font-size:15px; letter-spacing:.02em}
+td.osd{font-family:var(--f-cond); letter-spacing:.03em; font-size:15px}
+td.osd span{background:var(--hi); color:var(--hi-ink); padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+col.c1{width:76px} col.c1b{width:16%} col.c2{width:24%} col.c3{width:33%}
+
+.two{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
+.box{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 20px; display:grid; gap:10px; align-content:start; min-width:0}
+.box ul{margin:0; padding-left:18px; display:grid; gap:6px; font-size:15px}
+.box p{font-size:15px}
+
+.needs{counter-reset:n; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.need{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 16px 60px; position:relative; min-width:0}
+.need::before{counter-increment:n; content:counter(n); position:absolute; left:16px; top:14px; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-family:var(--f-display); font-weight:700; background:var(--chip); color:var(--chip-ink); font-size:15px}
+.need b{display:block; font-weight:800; margin-bottom:4px}
+.need span{font-size:14.5px; color:var(--muted)}
+
+footer{border-top:1px solid var(--line); padding-block:28px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+footer b{color:var(--ink)}
+
+/* cabecera polmorera.es */
+.site-head{position:relative; overflow:hidden; background:#0D1B2A; color:#F4F6F9; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.sh-in{position:relative; z-index:1; max-width:1120px; margin:0 auto; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px; padding-block:40px; min-height:clamp(240px, 34vw, 380px)}
+.sh-brand{color:#F4F6F9; font-weight:700; font-size:clamp(40px, 7vw, 84px); line-height:1.1; text-decoration:none; letter-spacing:-.01em; text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.sh-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+.sh-shade{position:absolute; inset:0; z-index:0; background:linear-gradient(90deg, rgba(13,27,42,.78) 0%, rgba(13,27,42,.45) 50%, rgba(13,27,42,.25) 100%)}
+.sh-brand:hover{color:#4A90D9}
+.sh-brand:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.sh-btn{margin-top:12px; display:inline-flex; align-items:center; gap:8px; background:#F4F6F9; color:#0D1B2A; font-weight:600; font-size:16px; text-decoration:none; padding:12px 20px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.sh-btn:hover{background:#4A90D9; color:#fff}
+.sh-btn:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.site-head::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:clamp(90px, 14vw, 170px); z-index:0; pointer-events:none; background:linear-gradient(180deg, rgba(238,246,249,0) 0%, var(--bg) 100%)}
+.site-head .sh-in{padding-bottom:clamp(90px, 12vw, 150px)}
+.sh-title{color:#DCE6F0; font-size:clamp(17px, 2.2vw, 24px); font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* revisión */
+.rp-name{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
+.rp-name label{font-weight:700; font-size:14.5px}
+.rp-name input{font:15px/1.4 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:9px 12px; min-width:0; flex:1 1 220px; max-width:360px}
+.rp-name input:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.revpanel{border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:16px 18px; display:grid; gap:10px; max-width:860px}
+.rp-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px}
+.rp-status{font-weight:800; font-size:18px}
+.rp-chips{display:flex; flex-wrap:wrap; gap:8px}
+.rp-chip{text-decoration:none; font-family:var(--f-cond); font-size:16px; letter-spacing:.05em; text-transform:uppercase; border-radius:6px;
+  padding:6px 12px; border:1px solid var(--line); background:var(--soft); color:var(--ink)}
+.rp-chip[data-state="ok"], .rv-chip[data-state="ok"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
+.rp-chip[data-state="changes"], .rv-chip[data-state="changes"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
+.rp-note, .rv-msg{font-size:13.5px; color:var(--muted)}
+.review{margin-top:22px; border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:18px 20px; display:grid; gap:12px}
+.rv-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center}
+.rv-chip{font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.08em; font-size:15px; padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--soft)}
+.rv-who{font-size:13.5px; color:var(--muted)}
+.rv-note{font-size:15px; font-style:italic}
+.rv-comments{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:grid; gap:8px}
+.rv-c-title{font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.rv-comments ul{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.rv-comments li{font-size:15px; line-height:1.5; overflow-wrap:anywhere}
+.rv-comments li b{font-weight:800; margin-right:6px}
+.rv-actions{display:flex; flex-wrap:wrap; gap:10px}
+.btn{font:700 15px/1 var(--f-body); padding:12px 16px; border:2px solid var(--ink); border-radius:8px; background:var(--paper); color:var(--ink); cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.ok[aria-pressed="true"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
+.btn.ch[aria-pressed="true"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
+.btn.ghost{border-color:var(--line); font-weight:600}
+.btn:disabled, .opt:disabled{opacity:.45; cursor:not-allowed}
+.btn:focus-visible, .opt:focus-visible, textarea:focus-visible, .rp-chip:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.rv-form{display:grid; gap:8px}
+.rv-form label{font-weight:700; font-size:14.5px}
+.rv-form textarea{font:15px/1.5 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:10px 12px; width:100%; resize:vertical}
+.rv-form div{display:flex; flex-wrap:wrap; gap:10px}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.opt{font:600 14px/1.2 var(--f-body); padding:9px 12px; border:1px solid var(--ink); border-radius:6px; background:var(--paper); color:var(--ink); cursor:pointer; text-align:left}
+.opt[aria-pressed="true"]{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+.nd-who{font-size:13px; color:var(--muted); margin-top:8px}
+.need.done::before{background:var(--hi); color:var(--hi-ink)}
+.nd-sum{font-weight:800; margin-top:10px}
+.need[data-need="guiones"]{display:flex; flex-direction:column}
+.bigcheck{display:none; width:76px; height:76px; border-radius:50%; background:#1F9D55; margin:18px auto 4px; place-items:center; box-shadow:0 10px 24px rgba(31,157,85,.3)}
+.bigcheck svg{width:44px; height:44px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.need[data-need="guiones"].done .bigcheck{display:grid}
+.need[data-need="guiones"].done .nd-sum{color:#1F9D55}
+
+@media (max-width: 900px){
+  .codes{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames figure:last-child{grid-column:1/-1; max-width:360px}
+  .steps{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .angles, .needs{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:200px minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .two, .needs, .codes, .frames, .steps{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr); gap:18px}
+  .tl li{grid-template-columns:56px minmax(0,1fr); column-gap:14px; padding:0}
+  .tl li .dot{grid-row:span 3; margin:0}
+  .tl li::after{top:58px; left:27px; right:auto; width:3px; height:calc(100% - 40px)}
+  .vrow{grid-template-columns:minmax(0,1fr)}
+  .vrow figure{max-width:260px}
+}
+
+/* Yoigo seguros */
+:root{
+  --bg:#EEF6F9; --paper:#FFFFFF; --ink:#14202B; --muted:#4F6170; --line:#CFE0E8;
+  --hi:#00A9CE; --hi-ink:#FFFFFF; --blue:#1776B2; --blue-ink:#FFFFFF; --chip:#35348A; --chip-ink:#FFFFFF; --soft:#F4F9FB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#E96800; --warn-ink:#FFFFFF; --sun:#FFDE0B;
+  --f-display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C1820; --paper:#13232E; --ink:#EAF3F7; --muted:#9DB4C2; --line:#264050;
+  --hi:#00A9CE; --hi-ink:#06141B; --blue:#3E9AD6; --blue-ink:#06141B; --chip:#8E8DE0; --chip-ink:#0C1820; --soft:#182C39;
+  --ok:#27B263; --ok-ink:#0C1820; --warn:#FF8A2B; --warn-ink:#0C1820; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0C1820; --paper:#13232E; --ink:#EAF3F7; --muted:#9DB4C2; --line:#264050;
+  --hi:#00A9CE; --hi-ink:#06141B; --blue:#3E9AD6; --blue-ink:#06141B; --chip:#8E8DE0; --chip-ink:#0C1820; --soft:#182C39;
+  --ok:#27B263; --ok-ink:#0C1820; --warn:#FF8A2B; --warn-ink:#0C1820; color-scheme:dark }
+
+.hero h1{font-weight:800; letter-spacing:-.03em}
+.hero h1 .serif{font-weight:500}
+.wordmark{font-family:var(--f-display); font-weight:800; font-size:26px; letter-spacing:-.02em; color:var(--ink)}
+.wordmark span{color:var(--hi)}
+.code .ic{background:var(--hi); color:var(--hi-ink)}
+.code{border-top-color:var(--hi)}
+td.osd span{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:1px 6px}
+td.osd span b{color:var(--hi)}
+td.osd small{display:block; margin-top:6px; font-size:13px; color:var(--muted); letter-spacing:.02em}
+td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:var(--blue-ink); border:0}
+
+/* lo que he visto */
+.evid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.ev{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 20px; display:grid; gap:8px; align-content:start}
+.ev .big{font-family:var(--f-display); font-weight:800; font-size:34px; line-height:1; color:var(--hi)}
+.ev h3{font-size:17px; font-weight:700}
+.ev p{font-size:14.5px; color:var(--muted)}
+.note{margin-top:14px; font-size:13.5px; color:var(--muted)}
+
+/* entradas */
+.hooks{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-bottom:34px}
+.hk{background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:grid; align-content:start}
+.hk img{display:block; width:100%; height:auto; aspect-ratio:9/16; background:var(--soft); border-bottom:1px solid var(--line)}
+.hk .in{padding:16px 18px 18px; display:grid; gap:8px}
+.hk .lt{font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.hk .lt b{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:7px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); margin-right:8px; letter-spacing:0}
+.hk .q{font-size:17px; font-weight:700; line-height:1.4}
+.hk .pl{font-family:var(--f-cond); font-size:14.5px; color:var(--muted)}
+.hk .w{font-size:14.5px; color:var(--muted)}
+.hooks.one{grid-template-columns:minmax(0,1fr); max-width:860px}
+.hooks.one .hk{grid-template-columns:240px minmax(0,1fr)}
+.hooks.one .hk img{border-bottom:0; border-right:1px solid var(--line)}
+.hooks.one .hk .in{align-content:center; padding:22px 24px}
+.hk .tag{justify-self:start; font-family:var(--f-cond); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--sun); color:#14202B; padding:3px 8px; border-radius:5px}
+
+/* storyboard */
+/* escena a escena */
+/* escena a escena, en tabla */
+.vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
+.vtab table{min-width:0; width:100%; font-size:15.5px}
+.vtab col.c-ref{width:190px} .vtab col.c-vis{width:38%}
+.vtab th{padding:12px 18px}
+.vtab td{padding:18px; vertical-align:middle; border-bottom:1px solid var(--line)}
+.vtab tr:last-child td{border-bottom:0}
+.vtab td.ref{padding:14px 0 14px 18px}
+.vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
+.vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
+.vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
+.vtab td.vis p{color:var(--muted)}
+.vtab td.voz blockquote{margin:0; font-size:18px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.voz blockquote + blockquote{margin-top:12px}
+.vtab td.voz blockquote.last{color:var(--hi)}
+.board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
+.board figure{margin:0; display:grid; gap:8px; align-content:start; min-width:0}
+.board img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+
+.must{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.must li{font-size:15px; padding-left:28px; position:relative}
+.must li::before{content:""; position:absolute; left:2px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--ok)}
+.must li::after{content:""; position:absolute; left:7px; top:7px; width:5px; height:8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+.three{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:16px}
+.swatches{display:flex; gap:8px; flex-wrap:wrap}
+.sw{width:34px; height:34px; border-radius:8px; border:1px solid var(--line)}
+
+@media (max-width: 900px){
+  .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+  .board{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .evid{grid-template-columns:minmax(0,1fr)}
+  .hooks{grid-template-columns:minmax(0,1fr)}
+  .hk{grid-template-columns:120px minmax(0,1fr)}
+  .hk img{border-bottom:0; border-right:1px solid var(--line); height:100%; object-fit:cover}
+  .hooks.one .hk{grid-template-columns:130px minmax(0,1fr)}
+  .hooks.one .hk .in{padding:14px 16px}
+  .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .board{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+}
+
+/* Verisure */
+:root{
+  --bg:#F6F3F0; --paper:#FFFFFF; --ink:#262626; --muted:#5E5A57; --line:#E2DBD4;
+  --hi:#FF0033; --hi-ink:#FFFFFF; --blue:#262626; --blue-ink:#FFFFFF; --chip:#AB192D; --chip-ink:#FFFFFF; --soft:#F1EEEB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#E96800; --warn-ink:#FFFFFF; --sun:#F1EEEB;
+  --f-display:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Fira Sans Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141212; --paper:#1D1A1A; --ink:#F3EFEC; --muted:#B3ABA5; --line:#38312F;
+  --hi:#FF3355; --hi-ink:#FFFFFF; --blue:#F3EFEC; --blue-ink:#141212; --chip:#FF6B83; --chip-ink:#141212; --soft:#241F1F;
+  --ok:#27B263; --ok-ink:#141212; --warn:#FF8A2B; --warn-ink:#141212; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141212; --paper:#1D1A1A; --ink:#F3EFEC; --muted:#B3ABA5; --line:#38312F;
+  --hi:#FF3355; --hi-ink:#FFFFFF; --blue:#F3EFEC; --blue-ink:#141212; --chip:#FF6B83; --chip-ink:#141212; --soft:#241F1F;
+  --ok:#27B263; --ok-ink:#141212; --warn:#FF8A2B; --warn-ink:#141212; color-scheme:dark }
+.site-head::after{background:linear-gradient(180deg, rgba(246,243,240,0) 0%, var(--bg) 100%)}
+.wordmark{color:var(--hi); font-weight:800; letter-spacing:-.01em}
+.hk .lt b{background:var(--hi); color:var(--hi-ink)}
+.hk .pl{font-family:var(--f-body)}
+.vid .eyebrow b{color:var(--hi); font-weight:600}
+.backing{margin-top:16px}
+.home .code .ic{font-size:18px}
+.pill.date{border-color:var(--hi); color:var(--hi)}
+.toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.toc a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-head"><video class="sh-bg" autoplay muted loop playsinline preload="metadata" poster="https://media.polmorera.es/hero-bg-v3.webp" aria-hidden="true"><source src="https://media.polmorera.es/hero-bg-1080-v3.mp4" type="video/mp4"></video><div class="sh-shade" aria-hidden="true"></div><div class="sh-in"><a class="sh-brand" href="https://polmorera.es/">Pol Morera</a><span class="sh-title">Conceptos para Verisure · Navidad</span><a class="sh-btn" href="https://polmorera.es/">Ver mi trabajo <span aria-hidden="true">→</span></a></div></header>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-top">
+    <div class="brandrow"><span class="wordmark">Verisure</span><span class="eyebrow">Conceptos · 30 nov 2026</span></div>
+    <span class="eyebrow">Pol Morera · polmorera.es</span>
+  </div>
+  <h1>En Navidad, la casa también <span class="mark">se queda tranquila.</span><span class="serif">Cinco vídeos para las fiestas, grabados en mi casa y con mi alarma Verisure. Cada uno con tres entradas para elegir.</span></h1>
+  <div class="revpanel" id="revpanel">
+    <div class="rp-top"><span class="eyebrow">Revisión</span><span class="rp-status" id="rp-status">0 de 5 vídeos aprobados</span></div>
+    <div class="rp-chips">
+      <a href="#v1" class="rp-chip" data-video="v1">1 · Antes de irme por Navidad · <span class="rp-st">Pendiente</span></a>
+      <a href="#v2" class="rp-chip" data-video="v2">2 · Mi casa, sensor a sensor · <span class="rp-st">Pendiente</span></a>
+      <a href="#v3" class="rp-chip" data-video="v3">3 · Este año, los Reyes llaman al timbre · <span class="rp-st">Pendiente</span></a>
+      <a href="#v4" class="rp-chip" data-video="v4">4 · Lo que me preguntáis de mi alarma · <span class="rp-st">Pendiente</span></a>
+      <a href="#v5" class="rp-chip" data-video="v5">5 · Nochevieja, de vuelta a casa · <span class="rp-st">Pendiente</span></a>
+    </div>
+    <div class="rp-name"><label for="rv-name">Tu nombre</label><input id="rv-name" type="text" maxlength="80" autocomplete="name" placeholder="Para que Pol sepa quién responde"></div>
+    <p class="rp-note" id="rp-note">Cargando la revisión…</p>
+  </div>
+</header>
+
+<section class="home">
+  <div class="sec-head"><p class="eyebrow">El punto de partida</p><h2>Soy cliente: esta es la alarma que tengo en casa</h2>
+  <p>Todo lo que veis en los conceptos está instalado en mi casa. No hay que montar nada: se graba tal cual, con la casa de verdad.</p></div>
+  <div class="codes">
+    <article class="code"><span class="ic">1</span><h3>Cerradura inteligente</h3><p>En la puerta de entrada. En los vídeos se ve en acción con vuestro material oficial.</p></article>
+    <article class="code"><span class="ic">2</span><h3>Sensores en puertas y ventanas</h3><p>Uno en cada puerta y en cada ventana de la casa.</p></article>
+    <article class="code"><span class="ic">3</span><h3>Detector con cámara</h3><p>En el salón: si detecta movimiento, manda imágenes a la central.</p></article>
+    <article class="code"><span class="ic">4</span><h3>Cámaras y app</h3><p>Las cámaras de casa y la app My Verisure, desde la que lo controlo todo.</p></article>
+  </div>
+</section>
+
+
+<section class="vid" id="v1">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">1</div>
+    <p class="eyebrow">Concepto 1 de 5 · <b>Consejo práctico</b></p>
+    <div><h2>Antes de irme por Navidad</h2><p class="serif">Las cuatro cosas que hago antes de cerrar la puerta en vacaciones</p></div>
+  </div>
+  <div class="facts"><span class="pill on">Que lo guarden y lo compartan</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Despacho, ventana y salón</span><span class="pill date">Antes de las vacaciones</span></div>
+  <p class="idea">Una lista de cuatro cosas que hago antes de irme por Navidad. Cada una enseña una parte de la alarma en un momento real de las fiestas: las ventanas, conectarla desde el tren, la cerradura cuando alguien tiene que entrar a regar las plantas y la cámara la noche del 24. Útil, fácil de guardar y grabado en mi casa, con mi alarma.</p>
+
+  <h3 class="sub">Tres entradas para elegir</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v1_h1.jpg" alt="Me voy diez días por Navidad y esto es lo último que hago antes de salir." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Me voy diez días por Navidad y esto es lo último que hago antes de salir.»</p><p class="pl">Primer plano, con la maleta al lado.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v1_h2.jpg" alt="Lo que hace mi casa mientras yo estoy en casa de mis padres comiendo turrón." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Lo que hace mi casa mientras yo estoy en casa de mis padres comiendo turrón.»</p><p class="pl">En el sofá con la manta; rótulo «Noche del 24».</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v1_h3.jpg" alt="Si este año te vas por Navidad, apúntate esto." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Si este año te vas por Navidad, apúntate esto.»</p><p class="pl">Primer plano, directo a cámara.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e1.jpg" alt="Cierra la ventana del salón. Detalle del sensor en el marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana</span><p>Cierra la ventana del salón. Detalle del sensor en el marco.</p></td><td class="voz"><blockquote>«Uno: cierro las ventanas sabiendo que cada una tiene su sensor, que nota si se abre, pero también un golpe.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e2.jpg" alt="Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Despacho</span><p>Con la chaqueta puesta, móvil en mano, conecta la alarma desde la app.</p></td><td class="voz"><blockquote>«Dos: si con las prisas se me olvida conectar la alarma, la conecto desde el tren.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e3.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente. Vuelve a él, con el móvil.</p></td><td class="voz"><blockquote>«Tres: la puerta. Tengo la cerradura inteligente: si alguien la manipula, me avisan. Y si mi hermana viene a regar las plantas, le abro yo desde el móvil.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e4.jpg" alt="En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Salón</span><p>En el sofá con la manta, la noche del 24. Mira el móvil un segundo y sonríe.</p></td><td class="voz"><blockquote>«Y cuatro: la noche del 24, entre el turrón y la sobremesa, miro la cámara un segundo. Todo en orden.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v1_e5.jpg" alt="A cámara, tranquilo." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, tranquilo.</p></td><td class="voz"><blockquote class="last">«Yo me voy tranquilo. ¿Tú qué haces antes de irte? Te leo.»</blockquote></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>La lista numerada hace que la gente se quede hasta el cuatro y se guarda para el día de hacer la maleta. Cada punto es un gesto real de las fiestas, y la alarma aparece como parte del plan, no como un anuncio.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Los anuncios de alarmas con una persona en su casa hablando a cámara son los que el sector está multiplicando este mes: un mismo anunciante ya tiene a cuatro creadores, con varias versiones cada uno.</p></div>
+  </div>
+
+  <div class="review" id="review-v1" data-video="v1">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v1" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v1" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v1" hidden>
+      <label for="note-v1">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v1" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v1">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v1">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="vid" id="v2">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">2</div>
+    <p class="eyebrow">Concepto 2 de 5 · <b>Demostración</b></p>
+    <div><h2>Mi casa, sensor a sensor</h2><p class="serif">La alarma de un cliente, enseñada por el cliente</p></div>
+  </div>
+  <div class="facts"><span class="pill on">Que entiendan cómo funciona</span><span class="pill">Reel 9:16</span><span class="pill">40 – 45 s</span><span class="pill">Toda la casa</span><span class="pill date">Diciembre</span></div>
+  <p class="idea">Una visita a mi casa siguiendo el camino que haría alguien que quiere entrar: la puerta, las ventanas, el salón y el móvil. En cada parada enseño el aparato real y explico en una frase qué hace. Sin tecnicismos y con todo instalado de verdad.</p>
+
+  <h3 class="sub">Tres entradas para elegir</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v2_h1.jpg" alt="Esta es la alarma que tengo en casa. Te la enseño entera." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Esta es la alarma que tengo en casa. Te la enseño entera.»</p><p class="pl">Primer plano en el salón.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v2_h2.jpg" alt="¿Y si alguien toca esta ventana? En menos de 20 segundos ya lo saben en la central." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«¿Y si alguien toca esta ventana? En menos de 20 segundos ya lo saben en la central.»</p><p class="pl">Detalle: los nudillos golpean el cristal junto al sensor.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v2_h3.jpg" alt="Me preguntáis mucho qué alarma tengo. Vamos por partes." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Me preguntáis mucho qué alarma tengo. Vamos por partes.»</p><p class="pl">Plano medio, con el móvil en la mano.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e1.jpg" alt="Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta»." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura inteligente, con un rótulo «La puerta».</p></td><td class="voz"><blockquote>«Empiezo por la puerta: cerradura inteligente, con un cilindro de máxima seguridad. Y la abro desde el móvil.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e2.jpg" alt="Recorre las ventanas; detalle del sensor en cada marco." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Ventanas</span><p>Recorre las ventanas; detalle del sensor en cada marco.</p></td><td class="voz"><blockquote>«En cada puerta y ventana, un sensor. Nota si se abre, pero también si alguien la golpea.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e3.jpg" alt="Señala el detector de la esquina; la cámara sigue su campo de visión." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Salón</span><p>Señala el detector de la esquina; la cámara sigue su campo de visión.</p></td><td class="voz"><blockquote>«En el salón, un detector con cámara: si detecta movimiento, manda imágenes a la central y allí miran qué pasa.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e4.jpg" alt="Enseña el móvil a cámara con la app abierta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Despacho</span><p>Enseña el móvil a cámara con la app abierta.</p></td><td class="voz"><blockquote>«Y todo, desde aquí: conecto la alarma, miro las cámaras y abro la puerta.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v2_e5.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«Esta Navidad me voy de casa sin pensar en ella. ¿Qué parte no te esperabas?»</blockquote></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Responde a la pregunta que se hace todo el que mira alarmas: qué me ponen y para qué sirve cada cosa. Verlo en una casa de verdad, montado y funcionando, da más confianza que cualquier explicación técnica.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Los vídeos de alarma en la biblioteca de anuncios enseñan el producto en un estudio o en una casa de catálogo. Ninguno recorre una casa real, aparato por aparato, con quien la vive.</p></div>
+  </div>
+
+  <div class="review" id="review-v2" data-video="v2">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v2" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v2" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v2" hidden>
+      <label for="note-v2">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v2" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v2">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v2">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="vid" id="v3">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">3</div>
+    <p class="eyebrow">Concepto 3 de 5 · <b>Humor</b></p>
+    <div><h2>Este año, los Reyes llaman al timbre</h2><p class="serif">Una carta a los Reyes Magos con la alarma como protagonista</p></div>
+  </div>
+  <div class="facts"><span class="pill on">Que lo compartan</span><span class="pill">Reel 9:16</span><span class="pill">30 – 35 s</span><span class="pill">Despacho y casa de noche</span><span class="pill date">Antes del 6 de enero</span></div>
+  <p class="idea">Una carta a los Reyes Magos en tono de broma: este año, en mi casa, no van a poder entrar por la ventana ni pasearse por el salón. Cada línea de la carta enseña un aparato de la alarma. Final: que llamen al timbre, que ya les abro yo desde el móvil.</p>
+
+  <h3 class="sub">Tres entradas para elegir</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v3_h1.jpg" alt="Queridos Reyes Magos: tenemos que hablar de cómo entráis en mi casa." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Queridos Reyes Magos: tenemos que hablar de cómo entráis en mi casa.»</p><p class="pl">Escribiendo la carta en el despacho; rótulo arriba.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v3_h2.jpg" alt="Los Reyes Magos este año lo tienen difícil en mi casa." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Los Reyes Magos este año lo tienen difícil en mi casa.»</p><p class="pl">Primer plano, sonriendo a cámara.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v3_h3.jpg" alt="Lo siento, Melchor, pero por la ventana, no." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Lo siento, Melchor, pero por la ventana, no.»</p><p class="pl">Ventana de noche, detalle del sensor; la voz, en off.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e1.jpg" alt="Detalle del sensor en el marco, con la luz de la calle." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Ventana de noche</span><p>Detalle del sensor en el marco, con la luz de la calle.</p></td><td class="voz"><blockquote>«Por la ventana, no: hay un sensor en cada una y nota hasta un golpe.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e2.jpg" alt="El detector de la esquina, en la penumbra." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El detector de la esquina, en la penumbra.</p></td><td class="voz"><blockquote>«Por el salón tampoco: el detector os hace una foto y la ven en la central.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Así que este año, llamad al timbre. Ya os abro yo desde el móvil.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v3_e4.jpg" alt="Dobla la carta y mira a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>Dobla la carta y mira a cámara.</p></td><td class="voz"><blockquote class="last">«Firmado: Pol. ¿Y tú qué les has pedido? Te leo.»</blockquote></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Habla de seguridad sin meter miedo, en la fecha más esperada de las fiestas. La gente comparte lo que le hace gracia, y cada broma deja claro qué hace un aparato de la alarma.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>El anuncio que más tiempo lleva encendido en el sector (180 días) cuenta el robo con un ladrón encapuchado. Este concepto cuenta lo mismo, que en esta casa no se entra, con una sonrisa.</p></div>
+  </div>
+
+  <div class="review" id="review-v3" data-video="v3">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v3" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v3" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v3" hidden>
+      <label for="note-v3">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v3" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v3">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v3">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="vid" id="v4">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">4</div>
+    <p class="eyebrow">Concepto 4 de 5 · <b>Dudas frecuentes</b></p>
+    <div><h2>Lo que me preguntáis de mi alarma</h2><p class="serif">Tres preguntas, tres respuestas de una frase</p></div>
+  </div>
+  <div class="facts"><span class="pill on">Resolver dudas antes de contratar</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Despacho y casa</span><span class="pill date">Diciembre</span></div>
+  <p class="idea">Las tres preguntas que hace todo el mundo cuando ve una alarma en casa de otro, respondidas en una frase cada una: qué pasa si cortan la luz, si salta con el perro y quién responde. Acaba pidiendo más preguntas en comentarios, lo que da para una segunda parte.</p>
+
+  <h3 class="sub">Tres entradas para elegir</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v4_h1.jpg" alt="«¿Y si te cortan la luz?» Es lo que más me preguntan de mi alarma." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">««¿Y si te cortan la luz?» Es lo que más me preguntan de mi alarma.»</p><p class="pl">Primer plano, directo a cámara.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v4_h2.jpg" alt="Tres preguntas que me hacen siempre cuando ven mi alarma." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Tres preguntas que me hacen siempre cuando ven mi alarma.»</p><p class="pl">Primer plano, contando con los dedos.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v4_h3.jpg" alt="«¿Y no salta cada vez que se mueve el perro?»" width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">««¿Y no salta cada vez que se mueve el perro?»»</p><p class="pl">En el sofá; el perro pasa por delante.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e1.jpg" alt="Se apaga la luz; el panel de la alarma sigue encendido." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Pasillo</span><p>Se apaga la luz; el panel de la alarma sigue encendido.</p></td><td class="voz"><blockquote>«¿Y si cortan la luz o internet? Sigue avisando: tiene batería y su propia red, aunque corten la luz, internet y el teléfono a la vez.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e2.jpg" alt="El perro pasa por delante del detector con cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Salón</span><p>El perro pasa por delante del detector con cámara.</p></td><td class="voz"><blockquote>«¿Y con el perro? Si salta, en la central primero miran las imágenes del detector para saber qué ha pasado.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e3.jpg" alt="Con el móvil en la mano, a cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Despacho</span><p>Con el móvil en la mano, a cámara.</p></td><td class="voz"><blockquote>«¿Quién responde? Una persona de la central, en menos de 20 segundos. Y si es una intrusión, avisan a la Policía.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v4_e4.jpg" alt="A cámara, con media sonrisa." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Despacho</span><p>A cámara, con media sonrisa.</p></td><td class="voz"><blockquote class="last">«¿Qué más te pregunta la gente? Déjamelo aquí y hago la segunda parte.»</blockquote></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Quien está pensando en poner alarma tiene siempre las mismas dudas, y una respuesta corta de alguien que la usa vale más que una ficha técnica. La pregunta final trae comentarios y temas para los siguientes vídeos.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Un anuncio de una persona a cámara explicando opciones de alarma, con números en pantalla, lleva 109 días encendido. Y en las opiniones de clientes se repiten las mismas dudas: las falsas alarmas, las mascotas y qué pasa si falla la conexión.</p></div>
+  </div>
+
+  <div class="review" id="review-v4" data-video="v4">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v4" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v4" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v4" hidden>
+      <label for="note-v4">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v4" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v4">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v4">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="vid" id="v5">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">5</div>
+    <p class="eyebrow">Concepto 5 de 5 · <b>Historia</b></p>
+    <div><h2>Nochevieja, de vuelta a casa</h2><p class="serif">Guardián Verisure en la noche en que más gente vuelve tarde</p></div>
+  </div>
+  <div class="facts"><span class="pill on">Dar a conocer Guardián</span><span class="pill">Reel 9:16</span><span class="pill">35 – 40 s</span><span class="pill">Calle de noche y casa</span><span class="pill date">Del 26 al 31 de diciembre</span></div>
+  <p class="idea">La madrugada de Año Nuevo vuelvo a casa andando. Activo Acompáñame, sé que tengo el botón SOS a mano, llego, abro la puerta desde el móvil y a mi madre le llega el aviso de que estoy en casa. Enseña Guardián, el servicio nuevo, en el momento del año en que más sentido tiene.</p>
+
+  <h3 class="sub">Tres entradas para elegir</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v5_h1.jpg" alt="Son las cinco de la mañana del 1 de enero y vuelvo a casa andando." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Son las cinco de la mañana del 1 de enero y vuelvo a casa andando.»</p><p class="pl">Calle de noche, plano general, de espaldas.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v5_h2.jpg" alt="Lo que hago siempre que vuelvo tarde, y más en Nochevieja." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Lo que hago siempre que vuelvo tarde, y más en Nochevieja.»</p><p class="pl">Plano medio con el móvil, aún con la ropa de fiesta.</p></div></article>
+    <article class="hk" data-comment-target><img src="/concepto-verisure/img/v5_h3.jpg" alt="Mi madre ya no me pide que le escriba al llegar. Te cuento por qué." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Mi madre ya no me pide que le escriba al llegar. Te cuento por qué.»</p><p class="pl">Primer plano, sonriendo a cámara.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th></tr></thead>
+    <tbody>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e1.jpg" alt="Detalle del móvil: activa Acompáñame en la app My Verisure." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Calle</span><p>Detalle del móvil: activa Acompáñame en la app My Verisure.</p></td><td class="voz"><blockquote>«Antes de salir, activo Acompáñame en la app: me siguen el trayecto hasta que llego.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e2.jpg" alt="Camina con el móvil en la mano, bajo una farola." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Calle</span><p>Camina con el móvil en la mano, bajo una farola.</p></td><td class="voz"><blockquote>«Si pasa algo, dejo pulsado el botón SOS dos segundos y en menos de 20 segundos me responden.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e3.jpg" alt="Inserto del vídeo oficial de la cerradura abriéndose desde el móvil." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Puerta</span><p>Inserto del vídeo oficial de la cerradura abriéndose desde el móvil.</p></td><td class="voz"><blockquote>«Llego, abro la puerta desde el móvil y desconecto la alarma.»</blockquote></td></tr>
+      <tr data-comment-target><td class="ref"><img src="/concepto-verisure/img/v5_e4.jpg" alt="En el sofá con la manta, todavía con la camisa de fiesta." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Salón</span><p>En el sofá con la manta, todavía con la camisa de fiesta.</p></td><td class="voz"><blockquote class="last">«Y a mi madre le llega el aviso de que ya estoy en casa. Feliz año. ¿A quién se lo pondrías tú?»</blockquote></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Le da a Guardián un momento concreto que todo el mundo ha vivido: volver de madrugada y que alguien espere el «ya he llegado». La historia se cuenta en primera persona, con la casa como final del trayecto.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Los anuncios de Guardián que tenéis activos desde el 5 de noviembre están hechos con actores. Contado por una persona real que lo usa, en una noche concreta, es un ángulo que hoy no ocupa nadie.</p></div>
+  </div>
+
+  <div class="review" id="review-v5" data-video="v5">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v5" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v5" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v5" hidden>
+      <label for="note-v5">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v5" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v5">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v5">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">Por qué estos conceptos</p><h2>Lo que he visto en el sector</h2>
+  <p>He revisado los anuncios en vídeo de alarmas que están activos ahora mismo en España: cuánto tiempo llevan encendidos, a cuánta gente llegan y quién sale en ellos.</p></div>
+  <div class="evid">
+    <article class="ev"><span class="big">28</span><h3>Vuestros vídeos, sin cara de cliente</h3><p>Tenéis 28 anuncios en vídeo activos en España: spots con actores, producto y ofertas. En ninguno sale un cliente contando su alarma.</p></article>
+    <article class="ev"><span class="big">4</span><h3>Un competidor ya lo está haciendo</h3><p>Desde mediados de noviembre, una marca de alarmas tiene a cuatro creadores en su casa hablando de su cerradura y de ver la casa desde el móvil, con varias versiones de cada uno.</p></article>
+    <article class="ev"><span class="big">109 días</span><h3>La persona a cámara aguanta</h3><p>Un anuncio de una persona explicando opciones de alarma, a cámara y con números en pantalla, lleva 109 días encendido.</p></article>
+    <article class="ev"><span class="big">3,1 M</span><h3>El público está; falta la cara</h3><p>Vuestro anuncio del cambio de nombre llega a 3,1 millones de personas en 82 días, y el 40 % tiene entre 25 y 44 años: la edad a la que mejor llegan los vídeos de creador.</p></article>
+  </div>
+  <p class="note">Fuente: Biblioteca de anuncios de Meta (España, anuncios activos en vídeo, 30 de noviembre de 2026).</p>
+</section>
+
+<section id="necesito">
+  <div class="sec-head"><h2>Lo que necesito de vosotros</h2>
+  <p>Marca tu respuesta y me llega al momento.</p></div>
+  <div class="needs">
+    <div class="need" data-need="guiones" data-comment-target><b>OK a los conceptos</b><span>Con los botones «Aprobar concepto» o «Pedir cambios» de cada vídeo. Si os gusta una entrada en concreto, decídmelo en el comentario.</span><p class="nd-sum" data-sum>0 de 5 aprobados</p><span class="bigcheck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+    <div class="need" data-need="cuantos" data-comment-target><b>¿Cuántos vídeos para estas fiestas?</b><span>Para saber cuántos preparar antes de Navidad.</span><div class="opts"><button type="button" class="opt" data-val="Uno" id="opt-cuantos-0" aria-pressed="false" disabled>Uno</button><button type="button" class="opt" data-val="Dos o tres" id="opt-cuantos-1" aria-pressed="false" disabled>Dos o tres</button><button type="button" class="opt" data-val="Los cinco" id="opt-cuantos-2" aria-pressed="false" disabled>Los cinco</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="uso" data-comment-target><b>¿Dónde los usaríais?</b><span>Cambia el formato de la entrada y de los subtítulos.</span><div class="opts"><button type="button" class="opt" data-val="Anuncios" id="opt-uso-0" aria-pressed="false" disabled>Anuncios</button><button type="button" class="opt" data-val="Vuestras redes" id="opt-uso-1" aria-pressed="false" disabled>Vuestras redes</button><button type="button" class="opt" data-val="Las dos" id="opt-uso-2" aria-pressed="false" disabled>Las dos</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="app" data-comment-target><b>¿Puedo enseñar la app My Verisure en pantalla?</b><span>Con mi cuenta real, sin datos personales a la vista.</span><div class="opts"><button type="button" class="opt" data-val="Sí" id="opt-app-0" aria-pressed="false" disabled>Sí</button><button type="button" class="opt" data-val="Mejor no" id="opt-app-1" aria-pressed="false" disabled>Mejor no</button></div><p class="nd-who"></p></div>
+  </div>
+</section>
+
+<footer>
+  <span><b>Pol Morera</b> · +1.000 vídeos para +300 marcas · polmorera.es</span>
+  <span>Referencias visuales: montajes con fotos de Pol de otros rodajes e ilustraciones de los aparatos. La cerradura se ve con el vídeo oficial de Verisure. Los textos y grafismos de pantalla son una guía.</span>
+</footer>
+</div>
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.querySelector('.sh-bg');v.removeAttribute('autoplay');v.pause();}}catch(e){}</script>
+<script src="/concepto-verisure/config.js"></script>
+<script src="/concepto-verisure/respuestas.js"></script>
+</body>
+</html>
