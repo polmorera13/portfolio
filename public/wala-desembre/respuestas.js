@@ -30,7 +30,7 @@
       if (k) sessionStorage.setItem('prop-k-' + CFG.slug, k);
       else k = sessionStorage.getItem('prop-k-' + CFG.slug);
     } catch (e) {}
-    return k;
+    return k || CFG.key || null;
   }
   function getName() {
     var el = $('#rv-name'), v = el ? el.value.trim() : '';
