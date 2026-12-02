@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Propuesta para Vestadium · Pol Morera</title>
+<title>Conceptos orgánicos para Vestadium · Pol Morera</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light}
 html{-webkit-text-size-adjust:100%}
@@ -16,29 +16,146 @@ img{max-width:100%}
 [hidden]{display:none!important}
 
 :root{
-  /* Vestadium: amarillo de marca #CCFF03, negro #1C1C1B, claro #ECECE9 */
-  --bg:#ECECE9; --paper:#FFFFFF; --ink:#1C1C1B; --muted:#55554F; --line:#D6D6D0; --soft:#F5F5F2;
-  --hi:#CCFF03; --hi-ink:#1C1C1B; --block:#1C1C1B; --warn:#FE5100; --warn-ink:#FFFFFF; --ok-btn:#1C1C1B; --ok-ink:#CCFF03;
+  --bg:#ECECE9; --paper:#FFFFFF; --ink:#1C1C1B; --muted:#55554F; --line:#D6D6D0;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#1C1C1B; --blue-ink:#CCFF03; --chip:#1C1C1B; --chip-ink:#FFFFFF; --soft:#F5F5F2;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#FE5100; --warn-ink:#FFFFFF;
   --f-display:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --f-body:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --f-cond:'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F; --soft:#191918; --block:#2A2A28;
-  --ok-btn:#CCFF03; --ok-ink:#1C1C1B; color-scheme:dark } }
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F; --soft:#191918; --block:#2A2A28;
-  --ok-btn:#CCFF03; --ok-ink:#1C1C1B; color-scheme:dark }
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark }
 
 *{box-sizing:border-box}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
   padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 64px}
 .wrap{max-width:1120px; margin:0 auto}
 h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
 p{margin:0}
 a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
-.mark{background:var(--hi); color:var(--hi-ink); padding:0 .14em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
-.eyebrow{font-family:var(--f-cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+a:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.mark{background:var(--hi); color:var(--hi-ink); padding:0 .18em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.serif{font-family:var(--f-serif); font-style:italic; font-weight:500}
+.eyebrow{font-family:var(--f-cond); font-weight:400; letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+
+/* portada */
+.hero{padding-block:48px 40px; display:grid; gap:28px}
+.hero-top{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.brandrow{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.brandrow img{width:40px; height:auto}
+.sym-dark{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sym-light{display:none} :root:not([data-theme="light"]) .sym-dark{display:block} }
+:root[data-theme="dark"] .sym-light{display:none} :root[data-theme="dark"] .sym-dark{display:block}
+.hero h1{font-weight:700; font-size:clamp(40px, 7.4vw, 92px); line-height:.98; letter-spacing:-.02em}
+.hero h1 .serif{display:block; font-size:.4em; letter-spacing:0; margin-top:.4em; line-height:1.2; color:var(--muted)}
+.pill{font-family:var(--f-cond); font-size:16px; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--line); background:var(--paper); padding:6px 12px; border-radius:999px; white-space:nowrap}
+.pill.on{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+
+section{padding-block:40px; border-top:1px solid var(--line)}
+.sec-head{display:grid; gap:8px; margin-bottom:24px}
+.sec-head h2{font-weight:700; font-size:clamp(28px, 4.4vw, 44px); line-height:1.05}
+.sec-head p{color:var(--muted); max-width:66ch}
+
+/* códigos */
+.codes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.code{background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--blue); padding:16px 18px 20px; display:grid; gap:8px; align-content:start; border-radius:10px}
+.code .ic{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-weight:700}
+.code h3{font-size:17px; font-weight:700}
+.code p{font-size:14.5px; color:var(--muted)}
+
+/* ficha de vídeo */
+.vid{padding-block:48px}
+.vid-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 22px; align-items:end; margin-bottom:22px}
+.num{font-family:var(--f-display); font-weight:700; font-size:clamp(72px, 12vw, 140px); line-height:.8; border-radius:10px;
+  color:var(--blue-ink); background:var(--blue); padding:14px 18px 8px; grid-row:span 2; align-self:stretch; display:flex; align-items:flex-end}
+.num.sm{font-size:clamp(46px, 7vw, 84px)}
+.vid-head h2{font-weight:700; font-size:clamp(30px, 5vw, 54px); line-height:1}
+.vid-head .serif{font-size:clamp(19px, 2.4vw, 26px); color:var(--muted); margin-top:6px}
+.facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+.idea{font-size:18px; max-width:70ch; margin-bottom:28px}
+
+h3.sub{font-size:15px; font-family:var(--f-cond); font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:12px}
+
+/* referencias del VSL: 16:9 · 16:9 · 1:1, a la misma altura */
+.frames{display:grid; grid-template-columns:16fr 16fr 9fr; gap:14px; margin-bottom:34px}
+.frames figure{margin:0; display:grid; gap:8px; min-width:0; align-content:start}
+.frames img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.frames figcaption, .board figcaption{font-size:13.5px; line-height:1.35; color:var(--muted)}
+.frames figcaption b, .board figcaption b{font-family:var(--f-cond); font-weight:400; letter-spacing:.06em; color:var(--ink); margin-right:6px; font-size:15px; text-transform:uppercase}
+
+/* estructura con redonditas */
+.tl{list-style:none; margin:0 0 18px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0}
+.tl li{position:relative; padding:0 14px 0 0; display:grid; gap:6px; align-content:start; min-width:0}
+.tl li::after{content:""; position:absolute; top:27px; left:58px; right:6px; height:3px; background:var(--line)}
+.tl li:last-child::after{display:none}
+.dot{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:24px;
+  background:var(--paper); border:3px solid var(--blue); color:var(--blue); position:relative; z-index:1; margin-bottom:6px}
+.tl li.warn .dot{background:var(--hi); border-color:var(--hi); color:var(--hi-ink)}
+.tl li.core .dot{background:var(--blue); color:var(--blue-ink)}
+.tl .tm{font-family:var(--f-cond); letter-spacing:.06em; font-size:15px; color:var(--muted)}
+.tl h4{margin:0; font-family:var(--f-display); font-size:19px; line-height:1.2}
+.tl p{font-size:14.5px; color:var(--muted)}
+.steps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:34px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px}
+.steps-t{grid-column:1/-1; font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+.step{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:6px; align-content:start; min-width:0}
+.step .sd{width:32px; height:32px; border-radius:50%; background:var(--blue); color:var(--blue-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700}
+.step h4{margin:0; font-family:var(--f-display); font-size:17px}
+.step p, .step li{font-size:14.5px; color:var(--muted)}
+.step ul{margin:0; padding-left:18px; display:grid; gap:2px}
+
+/* anuncios verticales */
+.angles{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px}
+.angle{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; gap:8px; align-content:start}
+.angle .lt{width:44px; height:44px; border-radius:10px; background:var(--hi); color:var(--hi-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:22px}
+.angle h3{font-size:19px}
+.angle p{font-size:15px; color:var(--muted)}
+.angle .vs{font-family:var(--f-cond); letter-spacing:.06em; text-transform:uppercase; font-size:15px; color:var(--ink)}
+.vrow{display:grid; grid-template-columns:240px minmax(0,1fr); gap:24px; align-items:start; margin-bottom:28px}
+.vrow figure{margin:0; display:grid; gap:8px}
+.vrow img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.vrow .idea{margin-bottom:20px}
+
+.hook1{background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:18px 20px; display:grid; gap:8px; margin-bottom:30px; max-width:860px}
+.vrow .hook1{margin-bottom:0}
+.hook1 .q{font-size:19px; font-weight:700; line-height:1.4}
+.hook1 .w{font-size:14.5px; color:var(--muted)}
+
+.tbl{overflow-x:auto; border:1px solid var(--line); background:var(--paper); margin-bottom:26px; border-radius:10px}
+table{border-collapse:collapse; width:100%; min-width:900px; font-size:14.5px}
+th,td{text-align:left; vertical-align:top; padding:11px 14px; border-bottom:1px solid var(--line)}
+th{font-family:var(--f-cond); font-weight:400; letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted); background:var(--soft)}
+tr:last-child td{border-bottom:0}
+tr.blk td{background:var(--soft); font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14.5px; color:var(--ink); padding-block:8px}
+tr.blk td b{color:var(--blue); font-family:var(--f-display); margin-right:6px}
+td.t{font-family:var(--f-cond); font-size:15.5px; white-space:nowrap; font-variant-numeric:tabular-nums}
+td.say{font-weight:600}
+td.pl{font-family:var(--f-cond); font-size:15px; letter-spacing:.02em}
+td.osd{font-family:var(--f-cond); letter-spacing:.03em; font-size:15px}
+td.osd span{background:var(--hi); color:var(--hi-ink); padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+col.c1{width:76px} col.c1b{width:16%} col.c2{width:24%} col.c3{width:33%}
+
+.two{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
+.box{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 20px; display:grid; gap:10px; align-content:start; min-width:0}
+.box ul{margin:0; padding-left:18px; display:grid; gap:6px; font-size:15px}
+.box p{font-size:15px}
+
+.needs{counter-reset:n; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.need{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 16px 60px; position:relative; min-width:0}
+.need::before{counter-increment:n; content:counter(n); position:absolute; left:16px; top:14px; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-family:var(--f-display); font-weight:700; background:var(--chip); color:var(--chip-ink); font-size:15px}
+.need b{display:block; font-weight:800; margin-bottom:4px}
+.need span{font-size:14.5px; color:var(--muted)}
+
+footer{border-top:1px solid var(--line); padding-block:28px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+footer b{color:var(--ink)}
 
 /* cabecera polmorera.es */
 .site-head{position:relative; overflow:hidden; background:#0D1B2A; color:#F4F6F9; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
@@ -50,102 +167,51 @@ a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
 .sh-shade{position:absolute; inset:0; z-index:0; background:linear-gradient(90deg, rgba(13,27,42,.78) 0%, rgba(13,27,42,.45) 50%, rgba(13,27,42,.25) 100%)}
 .sh-brand:hover{color:#4A90D9}
 .sh-brand:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.sh-btn{margin-top:12px; display:inline-flex; align-items:center; gap:8px; background:#F4F6F9; color:#0D1B2A; font-weight:600; font-size:16px; text-decoration:none; padding:12px 20px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.sh-btn:hover{background:#4A90D9; color:#fff}
+.sh-btn:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.site-head::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:clamp(90px, 14vw, 170px); z-index:0; pointer-events:none; background:linear-gradient(180deg, rgba(238,246,249,0) 0%, var(--bg) 100%)}
+.site-head .sh-in{padding-bottom:clamp(90px, 12vw, 150px)}
 .sh-title{color:#DCE6F0; font-size:clamp(17px, 2.2vw, 24px); font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.5)}
 
-/* portada */
-.hero{padding-block:44px 36px; display:grid; gap:26px}
-.hero-top{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
-.brandrow{display:flex; align-items:center; gap:12px}
-.brandrow img{width:40px; height:auto}
-.sym-dark{display:none}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sym-light{display:none} :root:not([data-theme="light"]) .sym-dark{display:inline} }
-.hero h1{font-weight:900; font-size:clamp(44px, 8.4vw, 104px); line-height:.95; letter-spacing:-.025em; text-transform:uppercase}
-.hero h1 .sub{display:block; font-weight:500; text-transform:none; font-size:clamp(18px, 2.3vw, 24px); letter-spacing:0; line-height:1.35; margin-top:.7em; color:var(--muted); max-width:760px}
-.revpanel{border:2px solid var(--ink); background:var(--paper); padding:16px 18px; display:grid; gap:12px; max-width:880px; border-radius:16px}
+/* revisión */
+.rp-name{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
+.rp-name label{font-weight:700; font-size:14.5px}
+.rp-name input{font:15px/1.4 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:9px 12px; min-width:0; flex:1 1 220px; max-width:360px}
+.rp-name input:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.revpanel{border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:16px 18px; display:grid; gap:10px; max-width:860px}
 .rp-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px}
 .rp-status{font-weight:800; font-size:18px}
 .rp-chips{display:flex; flex-wrap:wrap; gap:8px}
-.rp-chip{text-decoration:none; font-family:var(--f-cond); font-weight:700; font-size:15px; letter-spacing:.05em; text-transform:uppercase;
-  padding:6px 12px; border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:999px}
-.rp-chip[data-state="ok"], .rv-chip[data-state="ok"]{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+.rp-chip{text-decoration:none; font-family:var(--f-cond); font-size:16px; letter-spacing:.05em; text-transform:uppercase; border-radius:6px;
+  padding:6px 12px; border:1px solid var(--line); background:var(--soft); color:var(--ink)}
+.rp-chip[data-state="ok"], .rv-chip[data-state="ok"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
 .rp-chip[data-state="changes"], .rv-chip[data-state="changes"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
-.rp-name{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
-.rp-name label{font-weight:700; font-size:15px}
-.rp-name input{font:16px/1.4 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:0; flex:1 1 220px; max-width:360px}
-.rp-name input:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
-.rp-note, .rv-msg{font-size:14px; color:var(--muted)}
-
-/* secciones */
-.sec{padding-block:clamp(28px, 4vw, 44px) 8px; display:grid; gap:18px}
-.sec-head{display:grid; gap:8px; max-width:780px}
-.sec-head h2{font-weight:900; font-size:clamp(28px, 3.8vw, 44px); line-height:1.02; letter-spacing:-.02em; text-transform:uppercase}
-.sec-head p{color:var(--muted)}
-.evid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
-.ev{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:18px 20px; display:grid; gap:6px; align-content:start}
-.ev b{font-weight:800; font-size:17.5px; line-height:1.3}
-.ev b::before{content:""; display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--hi); box-shadow:0 0 0 2px var(--ink); margin-right:10px; vertical-align:.05em}
-.ev p{color:var(--muted); font-size:15.5px}
-.ev q{font-style:italic; color:var(--ink)}
-.bridge{background:var(--block); color:#ECECE9; border-radius:18px; padding:20px 22px; font-size:16.5px; max-width:none}
-.bridge b{color:var(--hi)}
-
-/* conceptos */
-.vids{display:grid; gap:clamp(26px, 3.6vw, 44px); padding-top:24px}
-.vid{background:var(--paper); border-radius:26px; padding:clamp(20px, 3.4vw, 40px); display:grid; gap:clamp(16px, 2.2vw, 22px);
-  box-shadow:0 1px 0 var(--line), 0 18px 40px rgba(28,28,27,.08); scroll-margin-top:16px; min-width:0}
-.vhead{display:flex; align-items:center; gap:clamp(14px, 2vw, 22px)}
-.vnum{flex:none; display:grid; place-items:center; width:clamp(64px, 8vw, 92px); aspect-ratio:1; border-radius:20px; background:var(--block); color:var(--hi);
-  font-family:var(--f-display); font-weight:900; font-size:clamp(40px, 5.6vw, 60px); line-height:1}
-.vhead .eyebrow{display:block; margin-bottom:4px}
-.vhead h2{font-weight:900; font-size:clamp(24px, 3.4vw, 40px); line-height:1.04; letter-spacing:-.015em; text-transform:uppercase}
-.tipo{justify-self:start; font-family:var(--f-cond); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:15px;
-  background:var(--hi); color:var(--hi-ink); padding:6px 12px; border-radius:12px}
-.sub-h{font-family:var(--f-cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--muted); margin-bottom:6px}
-.idea p{max-width:820px}
-.hook{border-left:6px solid var(--hi); background:var(--soft); border-radius:0 16px 16px 0; padding:16px 20px; display:grid; gap:8px}
-.hook .q{font-weight:800; font-size:clamp(19px, 2.2vw, 23px); line-height:1.35}
-.hook .plano{color:var(--muted); font-size:15px}
-.two{display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr); gap:12px}
-.box{background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:14px 18px}
-.box p{font-size:15.5px}
-.box ul{margin:0; padding-left:18px; font-size:15.5px; font-weight:600}
-
-.review{margin-top:6px; border-top:2px solid var(--line); padding-top:16px; display:grid; gap:12px}
-.rv-head{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
-.rv-chip{font-family:var(--f-cond); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:14px; padding:4px 10px; border:1px solid var(--line); background:var(--soft); border-radius:999px}
-.rv-who{font-size:14px; color:var(--muted)}
-.rv-note{font-size:15.5px; font-style:italic}
-.rv-comments{background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:8px}
-.rv-c-title{font-family:var(--f-cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13px; color:var(--muted)}
+.rp-note, .rv-msg{font-size:13.5px; color:var(--muted)}
+.review{margin-top:22px; border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:18px 20px; display:grid; gap:12px}
+.rv-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center}
+.rv-chip{font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.08em; font-size:15px; padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--soft)}
+.rv-who{font-size:13.5px; color:var(--muted)}
+.rv-note{font-size:15px; font-style:italic}
+.rv-comments{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:grid; gap:8px}
+.rv-c-title{font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--muted)}
 .rv-comments ul{margin:0; padding:0; list-style:none; display:grid; gap:8px}
-.rv-comments li{font-size:15.5px; line-height:1.5; overflow-wrap:anywhere}
-.rv-comments li b{font-weight:700; margin-right:6px}
+.rv-comments li{font-size:15px; line-height:1.5; overflow-wrap:anywhere}
+.rv-comments li b{font-weight:800; margin-right:6px}
 .rv-actions{display:flex; flex-wrap:wrap; gap:10px}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font:700 16px/1 var(--f-body); padding:15px 22px; border-radius:999px;
-  border:2px solid var(--ink); background:var(--paper); color:var(--ink); cursor:pointer; min-height:52px; transition:background .15s, color .15s, border-color .15s}
-.btn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; flex:none}
-.btn.ok{background:var(--ok-btn); color:var(--ok-ink); border-color:var(--ok-btn)}
-.btn.ok:hover:not(:disabled){filter:brightness(1.15)}
-.btn.ch:hover:not(:disabled){background:var(--soft)}
-.btn.ok[aria-pressed="true"]{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+.btn{font:700 15px/1 var(--f-body); padding:12px 16px; border:2px solid var(--ink); border-radius:8px; background:var(--paper); color:var(--ink); cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.ok[aria-pressed="true"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
 .btn.ch[aria-pressed="true"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
 .btn.ghost{border-color:var(--line); font-weight:600}
-.btn:disabled, .opt:disabled{opacity:.5; cursor:not-allowed}
-.btn:focus-visible, .opt:focus-visible, textarea:focus-visible, .rp-chip:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.btn:disabled, .opt:disabled{opacity:.45; cursor:not-allowed}
+.btn:focus-visible, .opt:focus-visible, textarea:focus-visible, .rp-chip:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
 .rv-form{display:grid; gap:8px}
-.rv-form label{font-weight:700; font-size:15px}
-.rv-form textarea{font:16px/1.5 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; width:100%; resize:vertical}
+.rv-form label{font-weight:700; font-size:14.5px}
+.rv-form textarea{font:15px/1.5 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:10px 12px; width:100%; resize:vertical}
 .rv-form div{display:flex; flex-wrap:wrap; gap:10px}
-
-/* lo que necesito */
-.needs{counter-reset:n; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
-.need{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px 18px 16px 60px; position:relative; min-width:0}
-.need::before{counter-increment:n; content:counter(n); position:absolute; left:16px; top:14px; width:30px; height:30px; border-radius:50%;
-  display:grid; place-items:center; background:var(--block); color:var(--hi); font-weight:800; font-size:15px}
-.need b{display:block; font-weight:800; margin-bottom:4px}
-.need span{font-size:14.5px; color:var(--muted)}
 .opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
-.opt{font:600 14px/1.2 var(--f-body); padding:9px 12px; border:1px solid var(--ink); background:var(--paper); color:var(--ink); cursor:pointer; border-radius:999px}
+.opt{font:600 14px/1.2 var(--f-body); padding:9px 12px; border:1px solid var(--ink); border-radius:6px; background:var(--paper); color:var(--ink); cursor:pointer; text-align:left}
 .opt[aria-pressed="true"]{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
 .nd-who{font-size:13px; color:var(--muted); margin-top:8px}
 .need.done::before{background:var(--hi); color:var(--hi-ink)}
@@ -156,152 +222,454 @@ a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
 .need[data-need="guiones"].done .bigcheck{display:grid}
 .need[data-need="guiones"].done .nd-sum{color:#1F9D55}
 
-footer{border-top:1px solid var(--line); margin-top:48px; padding-block:26px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
-footer b{color:var(--ink)}
+@media (max-width: 900px){
+  .codes{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames figure:last-child{grid-column:1/-1; max-width:360px}
+  .steps{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .angles, .needs{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:200px minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .two, .needs, .codes, .frames, .steps{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr); gap:18px}
+  .tl li{grid-template-columns:56px minmax(0,1fr); column-gap:14px; padding:0}
+  .tl li .dot{grid-row:span 3; margin:0}
+  .tl li::after{top:58px; left:27px; right:auto; width:3px; height:calc(100% - 40px)}
+  .vrow{grid-template-columns:minmax(0,1fr)}
+  .vrow figure{max-width:260px}
+}
 
-@media (max-width: 860px){ .needs, .two{grid-template-columns:minmax(0,1fr)} }
-@media (max-width: 640px){ .evid{grid-template-columns:minmax(0,1fr)} .btn{flex:1 1 auto} .vhead{align-items:flex-start} }
-@media (prefers-reduced-motion: reduce){ .btn{transition:none} }
+/* Yoigo seguros */
+:root{
+  --bg:#EEF6F9; --paper:#FFFFFF; --ink:#14202B; --muted:#4F6170; --line:#CFE0E8;
+  --hi:#00A9CE; --hi-ink:#FFFFFF; --blue:#1776B2; --blue-ink:#FFFFFF; --chip:#35348A; --chip-ink:#FFFFFF; --soft:#F4F9FB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#E96800; --warn-ink:#FFFFFF; --sun:#FFDE0B;
+  --f-display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark }
+
+.hero h1{font-weight:800; letter-spacing:-.03em}
+.hero h1 .serif{font-weight:500}
+.wordmark{font-family:var(--f-display); font-weight:800; font-size:26px; letter-spacing:-.02em; color:var(--ink)}
+.wordmark span{color:var(--hi)}
+.code .ic{background:var(--hi); color:var(--hi-ink)}
+.code{border-top-color:var(--hi)}
+td.osd span{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:1px 6px}
+td.osd span b{color:var(--hi)}
+td.osd small{display:block; margin-top:6px; font-size:13px; color:var(--muted); letter-spacing:.02em}
+td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:var(--blue-ink); border:0}
+
+/* lo que he visto */
+.evid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.ev{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 20px; display:grid; gap:8px; align-content:start}
+.ev .big{font-family:var(--f-display); font-weight:800; font-size:34px; line-height:1; color:var(--hi)}
+.ev h3{font-size:17px; font-weight:700}
+.ev p{font-size:14.5px; color:var(--muted)}
+.note{margin-top:14px; font-size:13.5px; color:var(--muted)}
+
+/* entradas */
+.hooks{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-bottom:34px}
+.hk{background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:grid; align-content:start}
+.hk img{display:block; width:100%; height:auto; aspect-ratio:9/16; background:var(--soft); border-bottom:1px solid var(--line)}
+.hk .in{padding:16px 18px 18px; display:grid; gap:8px}
+.hk .lt{font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.hk .lt b{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:7px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); margin-right:8px; letter-spacing:0}
+.hk .q{font-size:17px; font-weight:700; line-height:1.4}
+.hk .pl{font-family:var(--f-cond); font-size:14.5px; color:var(--muted)}
+.hk .w{font-size:14.5px; color:var(--muted)}
+.hooks.one{grid-template-columns:minmax(0,1fr); max-width:860px}
+.hooks.one .hk{grid-template-columns:240px minmax(0,1fr)}
+.hooks.one .hk img{border-bottom:0; border-right:1px solid var(--line)}
+.hooks.one .hk .in{align-content:center; padding:22px 24px}
+.hk .tag{justify-self:start; font-family:var(--f-cond); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--sun); color:#14202B; padding:3px 8px; border-radius:5px}
+
+/* storyboard */
+/* escena a escena */
+/* escena a escena, en tabla */
+.vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
+.vtab table{min-width:0; width:100%; font-size:15.5px}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:27%} .vtab col.c-voz{width:29%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top; border-bottom:1px solid var(--line)}
+.vtab tr:last-child td{border-bottom:0}
+.vtab td.ref{padding:14px 0 14px 14px}
+.vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
+.vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
+.vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
+.vtab td.vis p{color:var(--muted); font-size:14.5px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+.vtab td.voz blockquote{margin:0; font-size:16.5px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.voz blockquote + blockquote{margin-top:12px}
+.vtab td.voz blockquote.last{color:var(--hi)}
+.board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
+.board figure{margin:0; display:grid; gap:8px; align-content:start; min-width:0}
+.board img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+
+.must{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.must li{font-size:15px; padding-left:28px; position:relative}
+.must li::before{content:""; position:absolute; left:2px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--ok)}
+.must li::after{content:""; position:absolute; left:7px; top:7px; width:5px; height:8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+.three{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:16px}
+.swatches{display:flex; gap:8px; flex-wrap:wrap}
+.sw{width:34px; height:34px; border-radius:8px; border:1px solid var(--line)}
+
+@media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
+  .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+  .board{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .evid{grid-template-columns:minmax(0,1fr)}
+  .hooks{grid-template-columns:minmax(0,1fr)}
+  .hk{grid-template-columns:120px minmax(0,1fr)}
+  .hk img{border-bottom:0; border-right:1px solid var(--line); height:100%; object-fit:cover}
+  .hooks.one .hk{grid-template-columns:130px minmax(0,1fr)}
+  .hooks.one .hk .in{padding:14px 16px}
+  .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .board{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+
+/* Verisure */
+:root{
+  --bg:#F6F3F0; --paper:#FFFFFF; --ink:#262626; --muted:#5E5A57; --line:#E2DBD4;
+  --hi:#FF0033; --hi-ink:#FFFFFF; --blue:#262626; --blue-ink:#FFFFFF; --chip:#AB192D; --chip-ink:#FFFFFF; --soft:#F1EEEB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#E96800; --warn-ink:#FFFFFF; --sun:#F1EEEB;
+  --f-display:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Fira Sans Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark }
+.site-head::after{background:linear-gradient(180deg, rgba(246,243,240,0) 0%, var(--bg) 100%)}
+.wordmark{color:var(--hi); font-weight:800; letter-spacing:-.01em}
+.hk .lt b{background:var(--hi); color:var(--hi-ink)}
+.hk .pl{font-family:var(--f-body)}
+.vid .eyebrow b{color:var(--hi); font-weight:600}
+.backing{margin-top:16px}
+.home .code .ic{font-size:18px}
+.pill.date{border-color:var(--hi); color:var(--hi)}
+.toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.toc a{text-decoration:none}
+
+/* cabecera simple y botón de aprobar */
+.vid-head{grid-template-columns:auto minmax(0,1fr); align-items:center}
+.vid-head .num{grid-row:auto}
+.rv-actions{align-items:center}
+.btn.ok{background:var(--hi); color:var(--hi-ink); border-color:var(--hi); font-size:19px; font-weight:800; padding:18px 30px; border-radius:999px; box-shadow:0 8px 22px rgba(255,0,51,.28)}
+.btn.ok:hover:not(:disabled){background:#D9002B; border-color:#D9002B}
+.btn.ok:disabled{opacity:.55}
+.btn.ok[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:var(--ok-ink); box-shadow:0 8px 22px rgba(31,157,85,.28)}
+.btn.ch{border-radius:999px; padding:14px 20px}
+
+/* tabla con columna de cambios */
+.vtab table{font-size:15px}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:23%} .vtab col.c-voz{width:27%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top}
+.vtab td.ref{padding:14px 0 14px 14px}
+.vtab td.vis p{font-size:14.5px}
+.vtab td.voz blockquote{font-size:16px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-list li p{margin:2px 0 6px}
+.cm-edit{font:inherit; font-size:12.5px; font-weight:600; background:none; border:0; padding:0; color:var(--hi); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.cm-edit:disabled{display:none}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible, .cm-edit:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+@media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
+}
+</style>
+<style>
+/* Vestadium: se impone a los bloques de color heredados */
+:root{
+  --bg:#ECECE9; --paper:#FFFFFF; --ink:#1C1C1B; --muted:#55554F; --line:#D6D6D0;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#1C1C1B; --blue-ink:#CCFF03; --chip:#1C1C1B; --chip-ink:#FFFFFF; --soft:#F5F5F2;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#FE5100; --warn-ink:#FFFFFF;
+  --f-display:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141413; --paper:#1F1F1E; --ink:#ECECE9; --muted:#B2B2AA; --line:#34342F;
+  --hi:#CCFF03; --hi-ink:#1C1C1B; --blue:#CCFF03; --blue-ink:#1C1C1B; --chip:#ECECE9; --chip-ink:#141413; --soft:#191918;
+  --ok:#27B263; --ok-ink:#141413; --warn:#FE5100; --warn-ink:#FFFFFF; color-scheme:dark }
+.hero h1{font-weight:900; letter-spacing:-.03em; text-transform:uppercase}
+.hero h1 .serif{text-transform:none; font-style:normal; letter-spacing:0}
+.serif{font-style:normal}
+.vid-head h2{text-transform:uppercase; font-weight:900; letter-spacing:-.02em}
+.eyebrow, .hk .lt, .vtab .lb, .pill{font-weight:700}
+.bridge{background:#1C1C1B; color:#ECECE9; border-radius:14px; padding:20px 22px; margin-top:16px}
+.bridge b{color:#CCFF03}
+.ev q{font-style:italic}
+.cm-btn, .cm-send{border:1px solid var(--ink)!important}
+.ev .big{color:var(--hi-ink); background:var(--hi); justify-self:start; padding:4px 10px 2px; border-radius:8px}
+.cm-cancel{border-color:var(--line)}
 </style>
 </head>
 <body>
-<header class="site-head"><video class="sh-bg" autoplay muted loop playsinline preload="metadata" poster="https://media.polmorera.es/hero-bg-v3.webp" aria-hidden="true"><source src="https://media.polmorera.es/hero-bg-1080-v3.mp4" type="video/mp4"></video><div class="sh-shade" aria-hidden="true"></div><div class="sh-in"><a class="sh-brand" href="https://polmorera.es/">Pol Morera</a><span class="sh-title">Propuesta para Vestadium</span></div></header>
+<header class="site-head"><video class="sh-bg" autoplay muted loop playsinline preload="metadata" poster="https://media.polmorera.es/hero-bg-v3.webp" aria-hidden="true"><source src="https://media.polmorera.es/hero-bg-1080-v3.mp4" type="video/mp4"></video><div class="sh-shade" aria-hidden="true"></div><div class="sh-in"><a class="sh-brand" href="https://polmorera.es/">Pol Morera</a><span class="sh-title">Conceptos para Vestadium · Perfil orgánico</span><a class="sh-btn" href="https://polmorera.es/">Ver mi trabajo <span aria-hidden="true">→</span></a></div></header>
 <div class="wrap">
 <header class="hero">
   <div class="hero-top">
-    <div class="brandrow"><img class="sym-light" src="/vestadium/img/symbol_k.png" alt="" width="40" height="39"><img class="sym-dark" src="/vestadium/img/symbol_y.png" alt="" width="40" height="39"><span class="eyebrow">Propuesta para Vestadium · Perfil orgánico</span></div>
+    <div class="brandrow"><img class="sym-light" src="/vestadium/img/symbol_k.png" alt="" width="40" height="39"><img class="sym-dark" src="/vestadium/img/symbol_y.png" alt="" width="40" height="39"><span class="eyebrow">Conceptos · 2 dic 2026</span></div>
     <span class="eyebrow">Pol Morera · polmorera.es</span>
   </div>
-  <h1>Del producto <span class="mark">a la grada.</span><span class="sub">Tres conceptos para el perfil orgánico, pensados desde la persona que ve el vídeo y no desde la plataforma.</span></h1>
+  <h1>Hablamos de <span class="mark">quien mira.</span><span class="serif">Tres vídeos para el perfil orgánico, que arrancan por el problema del aficionado y no por el producto. Cada uno con tres entradas para elegir o testear.</span></h1>
   <div class="revpanel" id="revpanel">
     <div class="rp-top"><span class="eyebrow">Revisión</span><span class="rp-status" id="rp-status">0 de 3 conceptos aprobados</span></div>
     <div class="rp-chips">
-      <a href="#v1" class="rp-chip" data-video="v1">1 · El aficionado · <span class="rp-st">Pendiente</span></a>
-      <a href="#v2" class="rp-chip" data-video="v2">2 · La lotería del club · <span class="rp-st">Pendiente</span></a>
-      <a href="#v3" class="rp-chip" data-video="v3">3 · El cuñado · <span class="rp-st">Pendiente</span></a>
+      <a href="#v1" class="rp-chip" data-video="v1">1 · ¿Y ahora qué? · <span class="rp-st">Pendiente</span></a>
+      <a href="#v2" class="rp-chip" data-video="v2">2 · El campo de tierra · <span class="rp-st">Pendiente</span></a>
+      <a href="#v3" class="rp-chip" data-video="v3">3 · Preguntas incómodas · <span class="rp-st">Pendiente</span></a>
     </div>
-    <div class="rp-name"><label for="rv-name">Tu nombre</label><input id="rv-name" type="text" maxlength="80" autocomplete="name" placeholder="Para saber quién responde"></div>
     <p class="rp-note" id="rp-note">Cargando la revisión…</p>
   </div>
 </header>
 
-<section class="sec" aria-labelledby="t-perfil">
-  <div class="sec-head"><span class="eyebrow">Por qué así</span><h2 id="t-perfil">Lo que he visto en el perfil que nos pasasteis</h2>
+<section class="vid" id="v1">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">1</div>
+    <div><h2>Tu club saca tokens. ¿Y ahora qué?</h2><p class="serif">Lo que haces desde que tu club anuncia un proyecto hasta que participas</p></div>
+  </div>
+
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v1_h1.jpg" alt="Tu club acaba de sacar tokens para su nuevo estadio. ¿Y ahora qué?" width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«Tu club acaba de sacar tokens para su nuevo estadio. ¿Y ahora qué?»</p><p class="pl">Mira el móvil, levanta la vista y pone cara de no entender nada.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v1_h2.jpg" alt="Te llega esto de tu club y no sabes ni qué es." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Te llega esto de tu club y no sabes ni qué es.»</p><p class="pl">Enseña el móvil a cámara, como quien enseña un mensaje raro.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v1_h3.jpg" alt="Antes de comprar el token de tu club, mira estas cuatro cosas." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Antes de comprar el token de tu club, mira estas cuatro cosas.»</p><p class="pl">Primer plano, levanta el dedo y empieza a contar.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
+    <tbody>
+      <tr data-row="v1-e1"><td class="ref"><img src="/vestadium/img/org_v1_e1.jpg" alt="Gráfico del white paper que se abre por apartados, al lado de Pol." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Gráfico</span><p>Gráfico del white paper que se abre por apartados, al lado de Pol.</p></td><td class="voz"><blockquote>«Uno: lee el white paper. Ahí pone para qué es el proyecto, cuánto dinero necesita, qué derechos da cada token y qué riesgos tiene.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e2"><td class="ref"><img src="/vestadium/img/org_v1_e2.jpg" alt="A cámara. Rótulo: «Presentado ante entidades designadas por la CNMV»." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Estudio</span><p>A cámara. Rótulo: «Presentado ante entidades designadas por la CNMV».</p></td><td class="voz"><blockquote>«Dos: ese documento se presenta ante las entidades designadas por la CNMV, el regulador de los mercados de valores en España.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e3"><td class="ref"><img src="/vestadium/img/org_v1_e3.jpg" alt="Pantalla de la app de Vestadium: verificación, elegir proyecto y pagar." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>App</span><p>Pantalla de la app de Vestadium: verificación, elegir proyecto y pagar.</p></td><td class="voz"><blockquote>«Tres: te verificas en la app, que es un control obligatorio de identidad. Eliges el proyecto, aceptas las condiciones y pagas por transferencia o con tu wallet.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e4"><td class="ref"><img src="/vestadium/img/org_v1_e4.jpg" alt="Pol con las dos manos, como una balanza: mantener o vender." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Estudio</span><p>Pol con las dos manos, como una balanza: mantener o vender.</p></td><td class="voz"><blockquote>«Y cuatro: decides. Puedes mantenerlo hasta que termine el proyecto o venderlo antes en el mercado secundario.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v1-e5"><td class="ref"><img src="/vestadium/img/org_v1_e5.jpg" alt="Primer plano, tranquilo." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Estudio</span><p>Primer plano, tranquilo.</p></td><td class="voz"><blockquote class="last">«¿Qué proyecto de tu club apoyarías tú? Te leo en comentarios.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Es el mismo esquema que el «test de embarazo positivo, ¿y ahora qué?» del perfil que nos pasasteis: una situación concreta que le pasa a quien mira, y los pasos para actuar. La lista numerada hace que se quede hasta el cuatro y que lo guarde.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Es el vídeo de ese perfil con más «me gusta» y comentarios: 157 y 12 en tres días, en una cuenta de 500 seguidores. Y se apoya en lo que ya hemos grabado en «Del token al mercado».</p></div>
+  </div>
+
+  <div class="review" id="review-v1" data-video="v1">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v1" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v1" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v1" hidden>
+      <label for="note-v1">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v1" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v1">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v1">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+<section class="vid" id="v2">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">2</div>
+    <div><h2>¿Por qué el campo de tu pueblo sigue siendo de tierra?</h2><p class="serif">Cómo se financia un club modesto, contado para su afición</p></div>
+  </div>
+
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v2_h1.jpg" alt="¿Por qué el campo de tu pueblo sigue siendo de tierra?" width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«¿Por qué el campo de tu pueblo sigue siendo de tierra?»</p><p class="pl">Primer plano. Detrás, a pantalla completa, un campo de tierra.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v2_h2.jpg" alt="Tu club lleva años prometiendo césped nuevo. Te cuento por qué no llega." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Tu club lleva años prometiendo césped nuevo. Te cuento por qué no llega.»</p><p class="pl">Plano medio, con cara de resignación.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v2_h3.jpg" alt="Si diriges un club, seguro que tienes un proyecto en el cajón." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Si diriges un club, seguro que tienes un proyecto en el cajón.»</p><p class="pl">Señala a cámara; entra el gráfico de un cajón que se abre.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
+    <tbody>
+      <tr data-row="v2-e1"><td class="ref"><img src="/vestadium/img/org_v2_e1.jpg" alt="Gráfico: del cajón salen tres carpetas, una por proyecto." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Gráfico</span><p>Gráfico: del cajón salen tres carpetas, una por proyecto.</p></td><td class="voz"><blockquote>«Muchos clubes tienen uno guardado: impulsar la cantera, unas instalaciones nuevas, los fichajes de la próxima temporada.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e2"><td class="ref"><img src="/vestadium/img/org_v2_e2.jpg" alt="A cámara, con las manos abiertas." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Estudio</span><p>A cámara, con las manos abiertas.</p></td><td class="voz"><blockquote>«¿Qué lo frena? El acceso limitado al crédito bancario, o depender de un único gran inversor.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e3"><td class="ref"><img src="/vestadium/img/org_v2_e3.jpg" alt="Gráfico: un bloque grande, el proyecto, se rompe en muchas fichas amarillas." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Gráfico</span><p>Gráfico: un bloque grande, el proyecto, se rompe en muchas fichas amarillas.</p></td><td class="voz"><blockquote>«Ahora hay otra vía: el club presenta su proyecto, explica cuánto necesita y lo divide en tokens, que dan unos derechos económicos sobre ese proyecto.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e4"><td class="ref"><img src="/vestadium/img/org_v2_e4.jpg" alt="Primer plano, convencido." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Estudio</span><p>Primer plano, convencido.</p></td><td class="voz"><blockquote>«Así el club financia su proyecto con el apoyo de su afición e inversores. Y la afición se implica todavía más en sus metas. Vale para clubes de cualquier deporte.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v2-e5"><td class="ref"><img src="/vestadium/img/org_v2_e5.jpg" alt="A cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Estudio</span><p>A cámara.</p></td><td class="voz"><blockquote class="last">«¿Qué le falta al club de tu pueblo? Dímelo en comentarios. Y si diriges uno, escríbenos.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Habla de algo que cualquier aficionado ha visto: el campo que no cambia en años. Primero la curiosidad, después la explicación. Le sirve a la afición y al directivo, que se reconoce en el problema sin que le hablemos de financiación desde el primer segundo.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Es lo que hace el perfil que nos pasasteis con «¿Dolor de regla?»: nombra un problema que la gente tiene normalizado y le pone explicación. Se apoya en lo que ya hemos grabado en «Financiar tu club».</p></div>
+  </div>
+
+  <div class="review" id="review-v2" data-video="v2">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v2" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v2" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v2" hidden>
+      <label for="note-v2">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v2" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v2">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v2">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+<section class="vid" id="v3">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">3</div>
+    <div><h2>Lo que nadie se atreve a preguntar de los tokens</h2><p class="serif">Cuatro preguntas incómodas, cuatro respuestas cortas</p></div>
+  </div>
+
+  <h3 class="sub">Tres entradas para elegir o testear</h3>
+  <div class="hooks">
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v3_h1.jpg" alt="¿Esto de los tokens no es lo mismo que las criptomonedas?" width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>A</b>Entrada A</span><p class="q">«¿Esto de los tokens no es lo mismo que las criptomonedas?»</p><p class="pl">La pregunta entra como un comentario; Pol la lee y levanta la ceja.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v3_h2.jpg" alt="Las preguntas sobre tokens que te da vergüenza hacer. Aquí no hay preguntas tontas." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>B</b>Entrada B</span><p class="q">«Las preguntas sobre tokens que te da vergüenza hacer. Aquí no hay preguntas tontas.»</p><p class="pl">Primer plano, con el dedo arriba.</p></div></article>
+    <article class="hk" data-comment-target><img src="/vestadium/img/org_v3_h3.jpg" alt="Me preguntáis si con un token se puede perder dinero. La respuesta corta es que sí." width="540" height="960" loading="lazy"><div class="in"><span class="lt"><b>C</b>Entrada C</span><p class="q">«Me preguntáis si con un token se puede perder dinero. La respuesta corta es que sí.»</p><p class="pl">Primer plano, serio, directo a cámara.</p></div></article>
+  </div>
+
+  <h3 class="sub">El vídeo, escena a escena (después de la entrada)</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
+    <tbody>
+      <tr data-row="v3-e1"><td class="ref"><img src="/vestadium/img/org_v3_e1.jpg" alt="La pregunta entra como un comentario sobre la cabeza de Pol." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Estudio</span><p>La pregunta entra como un comentario sobre la cabeza de Pol.</p></td><td class="voz"><blockquote>«No. El fan token sirve para vivir el club de otra manera: votaciones, experiencias, recompensas. El token de Vestadium representa una parte de los derechos económicos de un proyecto del club.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e2"><td class="ref"><img src="/vestadium/img/org_v3_e2.jpg" alt="Nueva pregunta en forma de comentario." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Estudio</span><p>Nueva pregunta en forma de comentario.</p></td><td class="voz"><blockquote>«Detrás hay un proyecto concreto del club, con su white paper presentado ante las entidades designadas por la CNMV. Y para participar te tienes que verificar.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e3"><td class="ref"><img src="/vestadium/img/org_v3_e3.jpg" alt="Pol, serio, sin rodeos." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Estudio</span><p>Pol, serio, sin rodeos.</p></td><td class="voz"><blockquote>«Sí, como en cualquier inversión. Por eso, antes de participar, conoces toda la información y sus riesgos.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e4"><td class="ref"><img src="/vestadium/img/org_v3_e4.jpg" alt="Última pregunta en forma de comentario." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>4</b>Estudio</span><p>Última pregunta en forma de comentario.</p></td><td class="voz"><blockquote>«Puedes venderlo antes de que acabe el proyecto, en el mercado secundario.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="v3-e5"><td class="ref"><img src="/vestadium/img/org_v3_e5.jpg" alt="A cámara." width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Estudio</span><p>A cámara.</p></td><td class="voz"><blockquote class="last">«¿Te queda alguna duda? Déjala en comentarios y la respondo en el próximo vídeo.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Dice en voz alta la duda de quien oye «token» por primera vez y la responde sin rodeos, también la del riesgo. Es el «aquí no hay preguntas tontas» del perfil que nos pasasteis. Y cada comentario que llegue es el siguiente vídeo.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Lo que lo respalda</h3><p>Ese perfil cierra todos sus vídeos pidiendo dudas en comentarios, y así es como, según nos contasteis, pasó de 70 a más de 500 seguidores en un mes sin publicidad. Se apoya en lo que ya hemos grabado en «Fan token o token de inversión».</p></div>
+  </div>
+
+  <div class="review" id="review-v3" data-video="v3">
+    <div class="rv-head"><span class="eyebrow">Revisión del concepto</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v3" aria-pressed="false" disabled>Aprobar concepto</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v3" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v3" hidden>
+      <label for="note-v3">¿Qué cambiarías? (también puedes decirnos qué entrada prefieres)</label>
+      <textarea id="note-v3" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v3">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v3">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">Por qué estos conceptos</p><h2>Lo que he visto en el perfil que nos pasasteis</h2>
   <p>Lo he mirado vídeo a vídeo. No es nuestro sector, pero el mecanismo del gancho se puede llevar al nuestro tal cual.</p></div>
   <div class="evid">
-    <div class="ev"><b>Habla de la paciente, no de la clínica</b><p>Nunca abre con lo que hace ella. Abre con algo que le pasa a quien mira: un test de embarazo positivo, un dolor de regla que lleva años normalizando. La persona se reconoce en el primer segundo.</p></div>
-    <div class="ev"><b>El gancho es una pregunta en segunda persona</b><p><q>¿Y ahora qué?</q>, <q>¿Y si ese dolor tuviera nombre?</q>. La pregunta abre una duda que ya tenías y te quedas para oír la respuesta.</p></div>
-    <div class="ev"><b>Primero actúa, luego explica</b><p>Los primeros segundos son casi un sketch: cara de dolor con los brazos cruzados, el test en la mano, gestos grandes. Primero te ríes o te ves reflejado; después llega la explicación. Cámara en mano, cortes rápidos y en su propio espacio.</p></div>
-    <div class="ev"><b>Cierra con una pregunta a comentarios</b><p>Pide a la gente que cuente su experiencia o deje su duda. La conversación sigue debajo del vídeo y cada duda es una idea para el siguiente.</p></div>
+    <article class="ev"><span class="big">1.º seg.</span><h3>Habla de quien mira, no de la clínica</h3><p>Nunca abre con lo que hace ella. Abre con algo que le pasa a la persona: un test positivo, un dolor de regla que lleva años normalizando.</p></article>
+    <article class="ev"><span class="big">¿?</span><h3>El gancho es una pregunta</h3><p>En segunda persona: <q>¿Y ahora qué?</q>, <q>¿Y si ese dolor tuviera nombre?</q>. Abre una duda que ya tenías y te quedas a oír la respuesta.</p></article>
+    <article class="ev"><span class="big">157</span><h3>Primero actúa, luego explica</h3><p>Su vídeo con más «me gusta» arranca casi como un sketch, con el test en la mano y gestos grandes. Cámara en mano y cortes rápidos.</p></article>
+    <article class="ev"><span class="big">+500</span><h3>Cierra pidiendo dudas</h3><p>Todos acaban con una pregunta a comentarios. Según nos contasteis, así pasó de 70 a más de 500 seguidores en un mes, sin publicidad.</p></article>
   </div>
-  <p class="bridge">Los vídeos que ya hemos grabado <b>explican el producto</b>: qué es Vestadium, cómo sale un token al mercado, qué gana un club, la diferencia con un fan token. Son necesarios y se quedan en el perfil. Estos tres van un paso antes: <b>enganchan con la vida de quien mira</b> (el aficionado, el directivo, el que desconfía) y desde ahí llevan al producto.</p>
+  <p class="bridge">Los vídeos que ya hemos grabado <b>explican el producto</b>: qué es Vestadium, cómo sale un token al mercado, qué gana un club, la diferencia con un fan token. Son necesarios y se quedan en el perfil. Estos tres van un paso antes: <b>enganchan con el problema de quien mira</b> y desde ahí llevan al producto.</p>
 </section>
 
-<main class="vids">
-<section class="vid" id="v1" aria-labelledby="t-v1">
-  <div class="vhead"><span class="vnum" aria-hidden="true">1</span><div><span class="eyebrow">Concepto 1 de 3 · Para el aficionado</span><h2 id="t-v1">Toda la vida dándolo todo por tu club</h2></div></div>
-  <span class="tipo">Gancho: te reconoces + pregunta que pica</span>
-  <div class="idea"><p class="sub-h">De qué va</p><p>Arranca con un pequeño sketch del aficionado de siempre: bufanda al cuello, gritando un gol en el sofá, pagando el abono, la camiseta nueva, el viaje para ver al equipo fuera. De golpe se para, mira a cámara y lanza la pregunta. A partir de ahí, la respuesta: ahora el aficionado puede participar en los proyectos concretos de su club, como la cantera o unas instalaciones nuevas, con los derechos económicos que fija cada emisión y conociendo antes la información y los riesgos.</p></div>
-  <div class="hook">
-    <p class="sub-h">El gancho</p>
-    <p class="plano">[Celebrando un gol con la bufanda; se congela y mira a cámara]</p>
-    <p class="q">«Llevas toda la vida dándolo todo por tu club. ¿Y tu club qué te ha dado a ti?»</p>
-  </div>
-  <div class="two">
-    <div class="box"><p class="sub-h">Por qué funciona</p><p>Habla del aficionado, no de la plataforma. Se reconoce en dos segundos y la pregunta toca algo emocional que nadie le ha planteado. Es el mismo movimiento que el «¿Y ahora qué?» del perfil de referencia.</p></div>
-    <div class="box"><p class="sub-h">Se apoya en</p><ul><li>Qué es Vestadium</li><li>Fan token o token de inversión</li></ul></div>
-  </div>
-    <div class="review" id="review-v1" data-video="v1">
-      <div class="rv-head"><span class="eyebrow">Revisión del concepto 1</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
-      <p class="rv-note" hidden></p>
-      <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
-      <div class="rv-actions">
-        <button type="button" class="btn ok" data-act="ok" id="btn-ok-v1" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprobar</button>
-        <button type="button" class="btn ch" data-act="changes" id="btn-ch-v1" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pedir cambios</button>
-      </div>
-      <form class="rv-form" id="form-v1" hidden>
-        <label for="note-v1">¿Qué cambiarías del concepto 1?</label>
-        <textarea id="note-v1" maxlength="1000" rows="3"></textarea>
-        <div><button type="submit" class="btn ch" id="send-v1">Enviar el comentario</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v1">Cancelar</button></div>
-      </form>
-      <p class="rv-msg" aria-live="polite"></p>
-    </div>
-</section>
-
-<section class="vid" id="v2" aria-labelledby="t-v2">
-  <div class="vhead"><span class="vnum" aria-hidden="true">2</span><div><span class="eyebrow">Concepto 2 de 3 · Para el club</span><h2 id="t-v2">Si tu club vende lotería de Navidad, mira esto</h2></div></div>
-  <span class="tipo">Gancho: llamada directa + situación que todos conocen</span>
-  <div class="idea"><p class="sub-h">De qué va</p><p>El presentador hace de directivo de un club modesto: un taco de papeletas de lotería en la mano, la caja de la rifa, el calendario solidario. Luego, el problema de verdad: el proyecto que lleva años en el cajón (el césped, los vestuarios, la cantera) y lo que lo frena, el crédito limitado o depender de un único gran inversor. Y la salida: financiar ese proyecto concreto con el apoyo de su afición e inversores, dividido en tokens.</p></div>
-  <div class="hook">
-    <p class="sub-h">El gancho</p>
-    <p class="plano">[Con un taco de papeletas de lotería, contando el dinero de la rifa]</p>
-    <p class="q">«Si tu club paga el césped nuevo vendiendo lotería de Navidad, este vídeo es para ti.»</p>
-  </div>
-  <div class="two">
-    <div class="box"><p class="sub-h">Por qué funciona</p><p>En una frase filtra a quien tiene que verlo, los directivos de club, y lo hace con algo que han vivido todos. Nombra el problema antes que la solución, como el «¿Dolor de regla?» del perfil. Y es de temporada: diciembre.</p></div>
-    <div class="box"><p class="sub-h">Se apoya en</p><ul><li>Financiar tu club</li></ul></div>
-  </div>
-    <div class="review" id="review-v2" data-video="v2">
-      <div class="rv-head"><span class="eyebrow">Revisión del concepto 2</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
-      <p class="rv-note" hidden></p>
-      <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
-      <div class="rv-actions">
-        <button type="button" class="btn ok" data-act="ok" id="btn-ok-v2" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprobar</button>
-        <button type="button" class="btn ch" data-act="changes" id="btn-ch-v2" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pedir cambios</button>
-      </div>
-      <form class="rv-form" id="form-v2" hidden>
-        <label for="note-v2">¿Qué cambiarías del concepto 2?</label>
-        <textarea id="note-v2" maxlength="1000" rows="3"></textarea>
-        <div><button type="submit" class="btn ch" id="send-v2">Enviar el comentario</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v2">Cancelar</button></div>
-      </form>
-      <p class="rv-msg" aria-live="polite"></p>
-    </div>
-</section>
-
-<section class="vid" id="v3" aria-labelledby="t-v3">
-  <div class="vhead"><span class="vnum" aria-hidden="true">3</span><div><span class="eyebrow">Concepto 3 de 3 · Para el que desconfía</span><h2 id="t-v3">Lo que te dirá tu cuñado en la cena de Navidad</h2></div></div>
-  <span class="tipo">Gancho: la duda incómoda, dicha en voz alta</span>
-  <div class="idea"><p class="sub-h">De qué va</p><p>El presentador hace los dos papeles en una cena de Navidad. Primero, el cuñado que lo sabe todo y suelta la frase que piensa medio mundo al oír «token». Después, él mismo, que le responde con calma: el white paper, las entidades designadas por la CNMV, la verificación de identidad y que, antes de participar, conoces toda la información y sus riesgos. Cierra pidiendo que dejen su duda en comentarios.</p></div>
-  <div class="hook">
-    <p class="sub-h">El gancho</p>
-    <p class="plano">[En la mesa, con gorro de Papá Noel, hace de cuñado; cambio de plano y se responde a sí mismo]</p>
-    <p class="q">«¿Tokens? Eso es como lo de las criptomonedas, ¿no? Humo.» · «Pues no es lo mismo. Te lo explico antes del turrón.»</p>
-  </div>
-  <div class="two">
-    <div class="box"><p class="sub-h">Por qué funciona</p><p>Dice en voz alta la desconfianza de quien oye «token» por primera vez y la responde sin esquivarla. Es el «aquí no hay preguntas tontas» del perfil de referencia, con humor de temporada. Y las dudas de los comentarios dan los siguientes vídeos.</p></div>
-    <div class="box"><p class="sub-h">Se apoya en</p><ul><li>Del token al mercado en cinco pasos</li><li>Fan token o token de inversión</li></ul></div>
-  </div>
-    <div class="review" id="review-v3" data-video="v3">
-      <div class="rv-head"><span class="eyebrow">Revisión del concepto 3</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
-      <p class="rv-note" hidden></p>
-      <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
-      <div class="rv-actions">
-        <button type="button" class="btn ok" data-act="ok" id="btn-ok-v3" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprobar</button>
-        <button type="button" class="btn ch" data-act="changes" id="btn-ch-v3" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pedir cambios</button>
-      </div>
-      <form class="rv-form" id="form-v3" hidden>
-        <label for="note-v3">¿Qué cambiarías del concepto 3?</label>
-        <textarea id="note-v3" maxlength="1000" rows="3"></textarea>
-        <div><button type="submit" class="btn ch" id="send-v3">Enviar el comentario</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v3">Cancelar</button></div>
-      </form>
-      <p class="rv-msg" aria-live="polite"></p>
-    </div>
-</section>
-</main>
-
-<section class="sec" id="necesito" aria-labelledby="t-nec">
-  <div class="sec-head"><h2 id="t-nec">Lo que necesito de vosotros</h2><p>Marca tu respuesta y me llega al momento.</p></div>
+<section id="necesito">
+  <div class="sec-head"><h2>Lo que necesito de vosotros</h2>
+  <p>Marca tu respuesta y me llega al momento.</p></div>
   <div class="needs">
-    <div class="need" data-need="guiones"><b>OK a los tres conceptos</b><span>Con los botones «Aprobar» o «Pedir cambios» de cada concepto.</span><p class="nd-sum" data-sum>0 de 3 aprobados</p><span class="bigcheck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-    <div class="need" data-need="tono"><b>El humor</b><span>Los tres arrancan con un pequeño sketch, como en el perfil de referencia. ¿Hasta dónde llegamos?</span><div class="opts"><button type="button" class="opt" data-val="Humor sin miedo" id="opt-tono-0" aria-pressed="false" disabled>Humor sin miedo</button><button type="button" class="opt" data-val="Un punto más serio" id="opt-tono-1" aria-pressed="false" disabled>Un punto más serio</button></div><p class="nd-who"></p></div>
-    <div class="need" data-need="navidad"><b>Guiños a la Navidad</b><span>Los conceptos 2 y 3 juegan con la lotería y la cena de Navidad. ¿Los queréis de temporada o atemporales?</span><div class="opts"><button type="button" class="opt" data-val="De temporada" id="opt-navidad-0" aria-pressed="false" disabled>De temporada</button><button type="button" class="opt" data-val="Atemporales" id="opt-navidad-1" aria-pressed="false" disabled>Atemporales</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="guiones" data-comment-target><b>OK a los conceptos</b><span>Con los botones «Aprobar concepto» o «Pedir cambios» de cada vídeo. Si os gusta una entrada en concreto, decídmelo en el comentario.</span><p class="nd-sum" data-sum>0 de 3 aprobados</p><span class="bigcheck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+    <div class="need" data-need="tono" data-comment-target><b>¿Cuánto humor en las entradas?</b><span>El perfil de referencia arranca casi como un sketch.</span><div class="opts"><button type="button" class="opt" data-val="Sin miedo" id="opt-tono-0" aria-pressed="false" disabled>Sin miedo</button><button type="button" class="opt" data-val="Un punto más serio" id="opt-tono-1" aria-pressed="false" disabled>Un punto más serio</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="riesgo" data-comment-target><b>¿Podemos decir «sí, se puede perder dinero»?</b><span>Es la entrada C del vídeo 3 y la escena 3: la respuesta honesta a la duda más habitual.</span><div class="opts"><button type="button" class="opt" data-val="Sí" id="opt-riesgo-0" aria-pressed="false" disabled>Sí</button><button type="button" class="opt" data-val="Mejor no" id="opt-riesgo-1" aria-pressed="false" disabled>Mejor no</button></div><p class="nd-who"></p></div>
   </div>
 </section>
 
-<footer><span><b>Pol Morera</b> · +1.000 vídeos para +300 marcas · <a href="https://polmorera.es/">polmorera.es</a></span><span>Conceptos para el perfil orgánico de Vestadium.</span></footer>
+<footer>
+  <span><b>Pol Morera</b> · +1.000 vídeos para +300 marcas · polmorera.es</span>
+  <span>Referencias visuales: fotogramas de los vídeos que ya hemos grabado y gráficos ilustrativos. Los textos y grafismos de pantalla son una guía.</span>
+</footer>
 </div>
 <script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.querySelector('.sh-bg');v.removeAttribute('autoplay');v.pause();}}catch(e){}</script>
 <script src="/vestadium/config.js"></script>
-<script src="/vestadium/respuestas.js"></script>
+<script src="/vestadium/respuestas.js?v=2"></script>
 </body>
 </html>
