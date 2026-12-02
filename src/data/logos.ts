@@ -20,6 +20,8 @@ export const logos: LogoItem[] = [
   { name: "Yoigo", file: "/logos/yoigo.webp", width: 360, height: 114 },
   { name: "Just Eat", file: "/logos/justeat.webp", width: 117, height: 116 },
   { name: "Daikin", file: "/logos/daikin.webp", width: 360, height: 77 },
+  { name: "Mintos", file: "/logos/mintos.webp", width: 360, height: 93 },
+  { name: "Vestadium", file: "/logos/vestadium.webp", width: 360, height: 49, scale: 1.1 },
   { name: "Rastreator", file: "/logos/rastreator.webp", width: 360, height: 48 },
   { name: "Bitpanda", file: "/logos/bitpanda.webp", width: 360, height: 94 },
   { name: "Wallapop", file: "/logos/wallapop.webp", width: 360, height: 94 },
