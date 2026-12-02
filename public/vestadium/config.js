@@ -1,10 +1,7 @@
-/* Conexión de la página con el sistema de respuestas.
-   La web ya no usa Supabase: las respuestas van a la API propia (api.polmorera.es),
-   que guarda en /data/vestadium.json con las mismas reglas que vestadium_respuestas.sql.
-   Para volver a Supabase: borra apiBase y rellena supabaseUrl y supabaseAnonKey
-   (nunca la service_role key) y aplica supabase/vestadium_respuestas.sql. */
-window.VESTADIUM_CONFIG = {
+/* Conexión de la propuesta con la API de respuestas (api.polmorera.es).
+   Desde el 2 dic 2026 esta página es la de conceptos orgánicos; sus respuestas van a la ruta
+   genérica /api/propuestas/vestadium-organico/ (las de los guiones antiguos siguen en /data/vestadium.json). */
+window.PROPUESTA_CONFIG = {
   apiBase: 'https://api.polmorera.es',
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  slug: 'vestadium-organico'
 };

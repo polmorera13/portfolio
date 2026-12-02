@@ -1,8 +1,10 @@
-/* Revisión de la propuesta Vestadium — guarda las respuestas en Supabase mediante dos funciones RPC
-   (vestadium_leer / vestadium_responder) protegidas por la clave del enlace (?k=...). */
+/* Revisión de una propuesta de cliente (polmorera.es/<slug>/).
+   Guarda las respuestas en la API propia: POST /api/propuestas/<slug>/leer y /responder,
+   protegidas por la clave del enlace (?k=...). La configuración (slug y apiBase) está en config.js. */
 (function () {
-  var CFG = window.VESTADIUM_CONFIG || {};
-  var VIDEOS = ['v1', 'v2', 'v3'];
+  var CFG = window.PROPUESTA_CONFIG || {};
+  // Los vídeos salen de la página: cada bloque .review[data-video] (v1, v2, v3…)
+  var VIDEOS = Array.prototype.map.call(document.querySelectorAll('.review[data-video]'), function (el) { return el.dataset.video; });
   var S = { review: {}, needs: {}, comments: {}, key: null, ready: false, readonly: true };
   var pending = {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -25,8 +27,8 @@
     var k = null;
     try { k = new URLSearchParams(location.search).get('k'); } catch (e) {}
     try {
-      if (k) sessionStorage.setItem('vst-k', k);
-      else k = sessionStorage.getItem('vst-k');
+      if (k) sessionStorage.setItem('prop-k-' + CFG.slug, k);
+      else k = sessionStorage.getItem('prop-k-' + CFG.slug);
     } catch (e) {}
     return k;
   }
@@ -36,15 +38,8 @@
   }
 
   async function rpc(fn, body) {
-    var url, headers = { 'Content-Type': 'application/json' };
-    if (CFG.apiBase) {
-      url = String(CFG.apiBase).replace(/\/$/, '') + '/api/vestadium/' + fn;
-    } else {
-      url = String(CFG.supabaseUrl || '').replace(/\/$/, '') + '/rest/v1/rpc/' + fn;
-      headers.apikey = CFG.supabaseAnonKey;
-      headers.Authorization = 'Bearer ' + CFG.supabaseAnonKey;
-    }
-    var r = await fetch(url, { method: 'POST', headers: headers, cache: 'no-store', body: JSON.stringify(body) });
+    var url = String(CFG.apiBase).replace(/\/$/, '') + '/api/propuestas/' + encodeURIComponent(CFG.slug) + '/' + fn;
+    var r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(body) });
     var txt = await r.text();
     if (!r.ok) { var err = new Error(txt || ('HTTP ' + r.status)); err.status = r.status; throw err; }
     return txt ? JSON.parse(txt) : null;
@@ -84,11 +79,12 @@
       var hc = $('.rp-chip[data-video="' + v + '"]');
       if (hc) { hc.dataset.state = st; $('.rp-st', hc).textContent = stLabel(st, true); }
     });
-    $('#rp-status').textContent = okCount === 3 ? 'Los tres vídeos están aprobados' : (okCount + ' de 3 vídeos aprobados');
+    var total = VIDEOS.length;
+    $('#rp-status').textContent = okCount === total ? (total === 1 ? 'El concepto está aprobado' : 'Todos los conceptos están aprobados') : (okCount + ' de ' + total + ' conceptos aprobados');
     var sum = $('[data-sum]');
-    if (sum) sum.textContent = okCount + ' de 3 aprobados';
+    if (sum) sum.textContent = okCount + ' de ' + total + ' aprobados';
     var g = $('.need[data-need="guiones"]');
-    if (g) g.classList.toggle('done', okCount === 3);
+    if (g) g.classList.toggle('done', okCount === total);
     $$('.need[data-need]').forEach(function (el) {
       var k = el.dataset.need;
       if (k === 'guiones') return;
@@ -103,7 +99,7 @@
 
   async function load() {
     if (!S.key) return;
-    var rows = await rpc('vestadium_leer', { p_key: S.key });
+    var rows = await rpc('leer', { p_key: S.key });
     var rev = {}, nds = {}, cms = {};
     (rows || []).forEach(function (r) {
       if (r.tipo === 'review') rev[r.clave] = r;
@@ -126,7 +122,7 @@
     if (pending[id]) return false;
     pending[id] = true;
     try {
-      await rpc('vestadium_responder', { p_key: S.key, p_tipo: tipo, p_clave: clave, p_estado: estado, p_nota: nota || '', p_autor: name });
+      await rpc('responder', { p_key: S.key, p_tipo: tipo, p_clave: clave, p_estado: estado, p_nota: nota || '', p_autor: name });
       if (msgEl) msgEl.textContent = 'Guardado. Pol ya lo ve.';
       await load();
       return true;
@@ -143,8 +139,8 @@
   function wire() {
     var nameEl = $('#rv-name');
     if (nameEl) {
-      try { nameEl.value = localStorage.getItem('vst-nombre') || ''; } catch (e) {}
-      nameEl.addEventListener('change', function () { try { localStorage.setItem('vst-nombre', getName()); } catch (e) {} });
+      try { nameEl.value = localStorage.getItem('prop-nombre') || ''; } catch (e) {}
+      nameEl.addEventListener('change', function () { try { localStorage.setItem('prop-nombre', getName()); } catch (e) {} });
     }
     VIDEOS.forEach(function (v) {
       var box = $('#review-' + v);
@@ -187,7 +183,7 @@
   async function init() {
     wire();
     setControls(false);
-    if (!CFG.apiBase && (!CFG.supabaseUrl || !CFG.supabaseAnonKey || /REEMPLAZA/.test(CFG.supabaseUrl + CFG.supabaseAnonKey))) {
+    if (!CFG.apiBase || !CFG.slug) {
       note('Falta configurar la conexión de las respuestas (config.js).');
       return;
     }
@@ -200,7 +196,7 @@
       await load();
       S.readonly = false;
       setControls(true);
-      note('Aprueba o pide cambios en cada vídeo y marca tus respuestas en «Lo que necesito de vosotros». Se guardan al momento.');
+      note('Aprueba o pide cambios en cada concepto y marca tus respuestas en «Lo que necesito de vosotros». Se guardan al momento.');
     } catch (e) {
       note(e.status === 400 || e.status === 401 || e.status === 403
         ? 'Este enlace no es válido para responder. Pide a Pol el enlace de revisión.'
