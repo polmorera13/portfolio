@@ -808,7 +808,7 @@ const panelId = () => nodeCrypto.randomBytes(8).toString("hex");
 async function panelRead() {
   try {
     const d = JSON.parse(await fs.readFile(PANEL_DATA, "utf8"));
-    return { tareas: [], ordenes: [], resumen: null, latido: null, ...d };
+    return { tareas: [], ordenes: [], resumen: null, latido: null, resueltos: {}, ...d };
   } catch {
     return {
       tareas: PANEL_TAREAS_INICIALES.map(([titulo, cliente], i) => ({
@@ -817,6 +817,7 @@ async function panelRead() {
       ordenes: [],
       resumen: null,
       latido: null,
+      resueltos: {},
     };
   }
 }
@@ -883,6 +884,40 @@ async function requireAgente(req, res, next) {
 }
 
 const panelOrdenVista = (o) => ({ ...o, mensajes: o.mensajes.slice(-60) });
+// Clave estable de un correo del resumen (cuenta + remitente + asunto), para marcarlo como solucionado
+const panelClaveMail = (cuenta, i) => nodeCrypto.createHash("sha1")
+  .update([cuenta, i.de, i.asunto].map((x) => String(x || "").trim().toLowerCase()).join("|")).digest("hex").slice(0, 16);
+function panelResumenVista(d) {
+  if (!d.resumen) return null;
+  const res = d.resueltos || {};
+  return {
+    ...d.resumen,
+    cuentas: d.resumen.cuentas.map((c) => ({
+      ...c,
+      items: c.items.map((i) => {
+        const clave = panelClaveMail(c.cuenta, i);
+        return { ...i, clave, resuelto: !!res[clave], resuelto_en: res[clave]?.ts || null };
+      }),
+    })),
+  };
+}
+
+app.post("/api/panel/correo/resuelto", requirePanel, async (req, res) => {
+  const clave = String(req.body?.clave || "");
+  if (!/^[a-f0-9]{16}$/.test(clave)) return res.status(400).json({ error: "clave no válida" });
+  await panelUpdate((d) => {
+    d.resueltos = d.resueltos || {};
+    if (req.body?.resuelto) {
+      let item = null;
+      for (const c of d.resumen?.cuentas || []) for (const i of c.items) if (panelClaveMail(c.cuenta, i) === clave) item = i;
+      d.resueltos[clave] = { ts: panelNow(), de: item?.de || "", asunto: item?.asunto || "" };
+    } else delete d.resueltos[clave];
+    // no guardar más de 500
+    const ks = Object.keys(d.resueltos);
+    if (ks.length > 500) for (const k of ks.slice(0, ks.length - 500)) delete d.resueltos[k];
+  });
+  res.json({ ok: true });
+});
 
 // ── Lado de Pol ──────────────────────────────────────────────────────────────
 app.get("/api/panel/estado", requirePanel, async (_req, res) => {
@@ -890,7 +925,7 @@ app.get("/api/panel/estado", requirePanel, async (_req, res) => {
   res.set("Cache-Control", "no-store");
   res.json({
     tareas: d.tareas,
-    resumen: d.resumen,
+    resumen: panelResumenVista(d),
     latido: d.latido,
     ordenes: d.ordenes.filter((o) => o.estado !== "archivado").slice(-80).map(panelOrdenVista),
   });
@@ -1092,6 +1127,10 @@ app.post("/api/panel/agente/tareas", requireAgente, async (req, res) => {
     return t;
   });
   res.json(t || { ok: true, repetida: true });
+});
+app.get("/api/panel/agente/resueltos", requireAgente, async (_req, res) => {
+  const d = await panelRead();
+  res.json(Object.values(d.resueltos || {}).slice(-80).map((r) => ({ de: r.de, asunto: r.asunto })));
 });
 app.get("/api/panel/agente/tareas", requireAgente, async (_req, res) => {
   res.json((await panelRead()).tareas);
