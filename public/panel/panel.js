@@ -161,6 +161,7 @@
       const sol = c.items.filter((i) => i.resuelto);
       const li = (i) => `<li class="mail ${i.urgente && !i.resuelto ? "urg" : ""}">
           <input type="checkbox" class="chk" data-mail="${i.clave}" ${i.resuelto ? "checked" : ""} aria-label="Solucionado" title="${i.resuelto ? "Volver a pendiente" : "Marcar como solucionado"}">
+          <span class="mav" style="background:${colorDe(i.de)}">${esc(iniciales(i.de))}</span>
           <div class="mb"><div class="de">${esc(i.de)} <span class="fe">· ${esc(i.fecha)}</span></div>
           <div class="as">${esc(i.asunto)}</div>
           <div class="rs">${esc(i.resumen)}</div>
@@ -190,12 +191,12 @@
     if (t.dataset.tarea) {
       const card = t.closest(".tcard"); card.classList.add("saliendo");
       const x = estado.tareas.find((y) => y.id === t.dataset.tarea);
-      setTimeout(() => { if (x) { x.hecha = true; x.hecha_en = new Date().toISOString(); } pintarTareas(); }, 250);
+      setTimeout(() => { if (x) { x.hecha = true; x.hecha_en = new Date().toISOString(); } pintarTareas(); pintarNodos(); }, 250);
       await api("/tareas/" + t.dataset.tarea, { method: "PATCH", body: { hecha: true } }).catch((err) => alert(err.message));
     } else if (t.dataset.mail) {
       const it = estado.resumen?.cuentas.flatMap((c) => c.items).find((i) => i.clave === t.dataset.mail);
       if (it) it.resuelto = t.checked;
-      setTimeout(() => { pintarResumen(); pintarMinis(); }, 200);
+      setTimeout(() => { pintarResumen(); pintarNodos(); }, 200);
       await api("/correo/resuelto", { body: { clave: t.dataset.mail, resuelto: t.checked } }).catch((err) => alert(err.message));
     }
   });
@@ -302,9 +303,9 @@
   }
 
   // ── Biblioteca: contratos para descargar y enlaces de propuestas ────────
-  const biblio = {};
   function biblioteca(area, filtro, titulo) {
-    const box = $(`[data-lib="${area}"]`);
+    const sec = $(`[data-sec="${area}"]`);
+    let box = $(".lib", sec);
     const vistos = new Map();
     for (const o of estado.ordenes.filter((x) => x.area === area)) {
       for (const m of o.mensajes) for (const a of m.archivos || []) {
@@ -312,88 +313,103 @@
       }
     }
     const lista = [...vistos.values()].sort((a, b) => b.ts.localeCompare(a.ts));
-    biblio[area] = lista;
-    box.hidden = !lista.length;
+    if (!lista.length) { if (box) box.remove(); return 0; }
+    if (!box) { box = document.createElement("div"); box.className = "lib"; sec.appendChild(box); }
     const html = `<h3>${titulo}</h3><ul>${lista.map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener" ${a.tipo === "enlace" ? "" : "download"}>
       ${a.tipo === "enlace" ? "🔗" : "📄"} <span>${esc(a.nombre || a.url)}</span><small>${hora(a.ts)}</small></a></li>`).join("")}</ul>`;
     if (box.innerHTML !== html) box.innerHTML = html;
+    return lista.length;
   }
 
-  // ── Partes de la derecha: la elegida arriba en grande ───────────────────
-  let activa = localStorage.getItem("panel_parte") || "correo";
-  function activar(k, animar = true) {
-    if (!$(`.pane[data-pane="${k}"]`)) k = "correo";
-    const cambiar = () => {
-      activa = k; localStorage.setItem("panel_parte", k);
-      $$(".pane").forEach((p) => p.classList.toggle("activo", p.dataset.pane === k));
-    };
-    if (animar && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const vt = document.startViewTransition(cambiar);
-      vt.finished.then(dibujarLineas);
-    } else { cambiar(); dibujarLineas(); }
-    if (window.innerWidth <= 900) $("#stage").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  $$(".pane").forEach((p) => p.addEventListener("click", (e) => {
-    if (!p.classList.contains("activo") && !e.target.closest("button,a,input,textarea,label")) activar(p.dataset.pane);
-  }));
-
-  // Resúmenes de las tarjetas pequeñas
-  function pintarMinis() {
+  // ── Cerebro: nodos y líneas ─────────────────────────────────────────────
+  const cuentas = {};
+  function pintarNodos() {
     const ords = estado.ordenes;
-    const ult = (a) => ords.filter((o) => o.area === a).sort((x, y) => y.actualizada.localeCompare(x.actualizada))[0];
-    const linea = (o) => o ? `<div class="l1">${esc(o.titulo)}<span class="st ${o.estado}">${{ pendiente: "en cola", en_curso: "trabajando", respondido: "listo", error: "error" }[o.estado] || ""}</span></div>` : "";
-    const items = estado.resumen ? estado.resumen.cuentas.flatMap((c) => c.items) : [];
-    const pend = items.filter((i) => !i.resuelto), urg = pend.filter((i) => i.urgente);
-    const minis = {
-      correo: estado.resumen
-        ? `<div class="big ${urg.length ? "warn" : ""}">${pend.length}</div><div>pendientes${urg.length ? ` · <b>${urg.length} urgentes</b>` : ""}</div><div class="l2 l1">${esc(urg[0]?.de || pend[0]?.de || "")}</div>`
-        : `<div>Sin resumen todavía</div>`,
-      editor: (() => { const o = ult("editor"); return `<div class="big">${ords.filter((x) => x.area === "editor" && x.estado !== "respondido").length || "—"}</div><div>en marcha</div>${linea(o)}`; })(),
-      contrato: `<div class="big">${(biblio.contrato || []).length}</div><div>documentos</div>${linea(ult("contrato"))}`,
-      propuesta: `<div class="big">${(biblio.propuesta || []).length}</div><div>publicadas</div>${linea(ult("propuesta"))}`,
-    };
-    for (const [k, h] of Object.entries(minis)) { const el = $(`[data-mini="${k}"]`); if (el.innerHTML !== h) el.innerHTML = h; }
     const busy = (a) => ords.some((o) => o.area === a && o.estado === "en_curso");
-    $$(".pane").forEach((p) => p.classList.toggle("busy", busy(p.dataset.pane)));
-    $$(".lines path.flow").forEach((f) => f.classList.toggle("on", busy(f.dataset.for)));
-    const t = ords.filter((o) => o.estado === "en_curso");
-    $("#brainTxt").textContent = t.length ? "Pensando en: " + t.map((o) => o.titulo).join(" · ") : "Esperando órdenes";
+    const cola = (a) => ords.filter((o) => o.area === a && o.estado === "pendiente").length;
+    const pendMail = estado.resumen ? estado.resumen.cuentas.flatMap((c) => c.items).filter((i) => !i.resuelto).length : null;
+    const abiertas = estado.tareas.filter((t) => !t.hecha).length;
+    const txt = {
+      correo: busy("correo") ? "Revisando…" : pendMail === null ? "Sin resumen" : pendMail ? `${pendMail} pendientes` : "Al día",
+      tareas: `${abiertas} abiertas`,
+      editor: busy("editor") ? "Trabajando…" : cola("editor") ? `${cola("editor")} en cola` : "Listo para editar",
+      contrato: busy("contrato") ? "Trabajando…" : cuentas.contrato ? `${cuentas.contrato} documentos` : "Redactar o revisar",
+      propuesta: busy("propuesta") ? "Trabajando…" : cuentas.propuesta ? `${cuentas.propuesta} publicadas` : "Crear en la web",
+    };
+    for (const n of $$("[data-node]")) {
+      const k = n.dataset.node;
+      $("small", n).textContent = txt[k];
+      n.classList.toggle("busy", k !== "tareas" && busy(k));
+      n.classList.toggle("alerta", k === "correo" && pendMail > 0);
+      const f = $(`#hubLines path.flow[data-for="${k}"]`);
+      if (f) f.classList.toggle("on", k !== "tareas" && busy(k));
+    }
   }
-
-  // Líneas del cerebro a cada caja (al punto más cercano de su borde)
   function dibujarLineas() {
-    const svg = $("#lines"), dash = $("#app"), brain = $("#brain");
-    if (dash.hidden || getComputedStyle(svg).display === "none") return pintarMinis();
-    const D = dash.getBoundingClientRect(), B = brain.getBoundingClientRect();
-    const cx = B.left + B.width / 2 - D.left, cy = B.top + B.height / 2 - D.top;
+    const svg = $("#hubLines"), hub = $("#hub"), brain = $("#brain");
+    if (!hub || hub.offsetParent === null) return;
+    const H = hub.getBoundingClientRect(), B = brain.getBoundingClientRect();
+    const cx = B.left + B.width / 2 - H.left, cy = B.top + B.height / 2 - H.top, rad = B.width * 0.42;
     let html = "";
-    for (const el of [$("#tareas"), ...$$(".pane")]) {
-      const R = el.getBoundingClientRect();
-      const l = R.left - D.left, r = R.right - D.left, t = R.top - D.top, b = R.bottom - D.top;
-      const k = el.dataset.pane || "tareas";
-      let d, sx, sy, ex, ey;
-      if (el.classList.contains("pane") && !el.classList.contains("activo") && t > cy) {
-        // tarjeta pequeña de abajo: la línea baja del cerebro y entra por debajo de la tarjeta
-        sx = cx; sy = cy + B.height * 0.36;
-        ex = (l + r) / 2; ey = b;
-        const suelo = b + 11;
-        d = `M${sx} ${sy} C${sx} ${suelo} ${sx} ${suelo} ${sx + 30} ${suelo} L${ex - 14} ${suelo} Q${ex} ${suelo} ${ex} ${ey}`;
-      } else {
-        ex = Math.min(Math.max(cx, l), r); ey = Math.min(Math.max(cy, t + 24), b - 24);
-        const izq = ex < cx;
-        // sale del borde del cerebro hacia ese lado
-        sx = cx + (izq ? -1 : 1) * B.width * 0.44; sy = cy + (ey - cy) * 0.15;
-        const dx = (ex - sx) / 2;
-        d = `M${sx} ${sy} C${sx + dx} ${sy} ${ex - dx} ${ey} ${ex} ${ey}`;
-      }
-      const act = k === "tareas" || el.classList.contains("activo");
-      html += `<path class="${act ? "act" : ""}" d="${d}"/><path class="flow" data-for="${k}" d="${d}"/><circle cx="${sx}" cy="${sy}" r="4"/><circle cx="${ex}" cy="${ey}" r="4"/>`;
+    for (const n of $$("[data-node]")) {
+      const R = n.getBoundingClientRect();
+      const nx = R.left + R.width / 2 - H.left, ny = R.top + R.height / 2 - H.top;
+      // extremo del nodo que mira al cerebro
+      let ex, ey;
+      if (R.right - H.left < cx - 10) { ex = R.right - H.left; ey = ny; }
+      else if (R.left - H.left > cx + 10) { ex = R.left - H.left; ey = ny; }
+      else { ex = nx; ey = ny > cy ? R.top - H.top : R.bottom - H.top; }
+      const ang = Math.atan2(ey - cy, ex - cx);
+      const sx = cx + Math.cos(ang) * rad, sy = cy + Math.sin(ang) * rad * 0.85;
+      const horiz = Math.abs(ex - sx) > Math.abs(ey - sy);
+      const c1 = horiz ? `${(sx + ex) / 2} ${sy}` : `${sx} ${(sy + ey) / 2}`;
+      const c2 = horiz ? `${(sx + ex) / 2} ${ey}` : `${ex} ${(sy + ey) / 2}`;
+      const d = `M${sx} ${sy} C${c1} ${c2} ${ex} ${ey}`;
+      html += `<path data-linea="${n.dataset.node}" class="${n.dataset.node === activa ? "act" : ""}" d="${d}"/><path class="flow" data-for="${n.dataset.node}" d="${d}"/><circle cx="${sx}" cy="${sy}" r="4"/><circle cx="${ex}" cy="${ey}" r="3.5"/>`;
     }
     svg.innerHTML = html;
-    pintarMinis();
+    pintarNodos();
   }
   window.addEventListener("resize", () => requestAnimationFrame(dibujarLineas));
-  new ResizeObserver(() => requestAnimationFrame(dibujarLineas)).observe(document.body);
+
+  // ── Navegar: la parte de debajo se mete en el cerebro y sale la nueva ──
+  let activa = localStorage.getItem("panel_parte") || "correo";
+  let cambiando = false;
+  function marcarNodo() {
+    $$("[data-node]").forEach((n) => n.classList.toggle("on", n.dataset.node === activa));
+    $$("#hubLines path[data-linea]").forEach((p) => p.classList.toggle("act", p.dataset.linea === activa));
+  }
+  function mostrar(k, animar = true) {
+    const nueva = $(`[data-sec="${k}"]`);
+    if (!nueva) return;
+    const vieja = $(".stage .sec.activa");
+    if (vieja === nueva || cambiando) return;
+    activa = k; localStorage.setItem("panel_parte", k);
+    marcarNodo();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animar || !vieja || reduce) {
+      if (vieja) vieja.classList.remove("activa");
+      nueva.classList.add("activa");
+      return;
+    }
+    cambiando = true;
+    // destello que viaja por la línea del cerebro al botón
+    const linea = $(`#hubLines path[data-linea="${k}"]`);
+    if (linea) {
+      const p = linea.cloneNode(); p.removeAttribute("data-linea"); p.setAttribute("class", "pulso");
+      $("#hubLines").appendChild(p); setTimeout(() => p.remove(), 800);
+    }
+    $("#brain").classList.remove("traga"); void $("#brain").offsetWidth; $("#brain").classList.add("traga");
+    vieja.classList.add("saliendo");
+    setTimeout(() => {
+      vieja.classList.remove("saliendo", "activa");
+      nueva.classList.add("activa");
+      cambiando = false;
+      const top = $("#hub").getBoundingClientRect().top + scrollY;
+      if (scrollY > top + 40) window.scrollTo({ top: Math.max(0, top - 10), behavior: "smooth" });
+    }, 300);
+  }
+  $$("[data-node]").forEach((n) => n.addEventListener("click", (e) => { e.preventDefault(); mostrar(n.dataset.node); }));
 
   // ── Estado del PC ───────────────────────────────────────────────────────
   function pintarAgente() {
@@ -437,14 +453,16 @@
     try {
       estado = await api("/estado");
       pintarAgente(); pintarTareas(); pintarResumen(); pintarHilos();
-      biblioteca("contrato", (a) => a.tipo !== "enlace" && /\.(pdf|docx?)$/i.test(a.nombre), "Documentos para descargar");
-      biblioteca("propuesta", (a) => a.tipo === "enlace", "Mis propuestas");
+      cuentas.contrato = biblioteca("contrato", (a) => a.tipo !== "enlace" && /\.(pdf|docx?)$/i.test(a.nombre), "Documentos para descargar");
+      cuentas.propuesta = biblioteca("propuesta", (a) => a.tipo === "enlace", "Mis propuestas");
       dibujarLineas();
     } catch (e) { if (e.message !== "sesión") $(".txt", $("#agente")).textContent = "Sin conexión con la web…"; }
   }
   function arrancar() {
     $("#login").hidden = true; $("#app").hidden = false; $("#shBar").hidden = false;
-    activar(activa, false);
+    $$(".stage .sec").forEach((x) => x.classList.toggle("activa", x.dataset.sec === activa));
+    if (!$(".stage .sec.activa")) { activa = "correo"; $("#correo").classList.add("activa"); }
+    marcarNodo();
     refrescar();
     clearInterval(timer);
     timer = setInterval(() => { if (!document.hidden) refrescar(); }, 6000);
