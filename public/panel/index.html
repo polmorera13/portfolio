@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/panel/panel.css?v=10">
+<link rel="stylesheet" href="/panel/panel.css?v=11">
 </head>
 <body>
 
@@ -42,6 +42,7 @@
     <div class="hub-l">
       <a class="node" href="#correo" data-node="correo"><span class="ic">✉</span><span class="nt"><b>Correo</b><small data-count="correo">—</small></span></a>
       <a class="node" href="#tareas" data-node="tareas"><span class="ic">✓</span><span class="nt"><b>Tareas</b><small data-count="tareas">—</small></span></a>
+      <a class="node" href="#videos" data-node="videos"><span class="ic">▦</span><span class="nt"><b>Vídeos web</b><small data-count="videos">—</small></span></a>
     </div>
     <div class="brain" id="brain">
       <svg viewBox="0 0 200 170" role="img" aria-label="Cerebro">
@@ -71,7 +72,8 @@
     </div>
     <div class="hub-r">
       <a class="node" href="#contratos" data-node="contrato"><span class="ic">§</span><span class="nt"><b>Contratos</b><small data-count="contrato">—</small></span></a>
-      <a class="node" href="#propuestas" data-node="propuesta"><span class="ic">◆</span><span class="nt"><b>Propuestas</b><small data-count="propuesta">—</small></span></a>
+      <a class="node" href="#nueva-propuesta" data-node="propuesta"><span class="ic">✎</span><span class="nt"><b>Nueva propuesta</b><small data-count="propuesta">—</small></span></a>
+      <a class="node" href="#propuestas" data-node="paginas"><span class="ic">◆</span><span class="nt"><b>Propuestas</b><small data-count="paginas">—</small></span></a>
     </div>
     <div class="hub-b">
       <a class="node" href="#editor" data-node="editor"><span class="ic">▶</span><span class="nt"><b>Editor</b><small data-count="editor">—</small></span></a>
@@ -125,11 +127,24 @@
           <div class="composer" data-area="contrato" data-file="1" data-ph="«Contrato con Yadea: 3 vídeos, 1.800 € + IVA, licencia 12 meses…» o adjunta el que te han mandado."></div>
           <div class="threads" data-area="contrato"></div>
         </section>
-        <section class="sec" id="propuestas" data-sec="propuesta">
-          <div class="sec-h"><span class="sec-ic">◆</span><h2>Propuestas</h2><span class="sub">Páginas para clientes · 3 vídeos · conceptos</span></div>
+        <section class="sec" id="nueva-propuesta" data-sec="propuesta">
+          <div class="sec-h"><span class="sec-ic">✎</span><h2>Nueva propuesta</h2><span class="sub">Páginas para clientes · 3 vídeos · conceptos</span></div>
           <div class="composer" data-area="propuesta" data-file="1" data-ph="«Propuesta para Reactiva con 3 guiones…», «3 vídeos para una clínica dental de Sabadell»…"></div>
           <div class="threads" data-area="propuesta"></div>
         </section>
+
+    <!-- Propuestas activas en la web -->
+    <section class="sec" id="propuestas" data-sec="paginas">
+      <div class="sec-h"><span class="sec-ic">◆</span><h2>Propuestas</h2><span class="sub">Todo lo que está publicado ahora mismo en polmorera.es</span></div>
+      <div class="pags" id="pags"></div>
+    </section>
+
+    <!-- Gestión de los vídeos de la web (el /admin de siempre) -->
+    <section class="sec" id="videos" data-sec="videos">
+      <div class="sec-h"><span class="sec-ic">▦</span><h2>Vídeos web</h2><span class="sub">Portada, casos y vídeos de polmorera.es</span>
+        <a class="btn-g" href="/admin/" target="_blank" rel="noopener">Abrir en pestaña ↗</a></div>
+      <div class="adm"><iframe id="admFrame" title="Gestión de vídeos" loading="lazy"></iframe></div>
+    </section>
   </main>
 </div>
 
@@ -145,6 +160,6 @@
   </div>
 </template>
 
-<script src="/panel/panel.js?v=10"></script>
+<script src="/panel/panel.js?v=11"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "../lib/router";
 import { useAuth } from "../hooks/useAuth";
 
@@ -9,6 +9,9 @@ const STEEL = "oklch(70% 0.07 230)";
 export default function Login() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
+
+  // Un solo login: el del panel (polmorera.es/panel). Desde allí se entra a la gestión de vídeos.
+  useEffect(() => { window.location.replace("/panel/"); }, []);
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");

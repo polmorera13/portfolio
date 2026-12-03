@@ -202,7 +202,26 @@ for (const key of Object.keys(PATHS)) {
 }
 
 // ── Panel (sin prerenderizar: lo pinta el navegador) ────────────────────────
-for (const url of ["/login/", "/admin/"]) {
+write("/login/", `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Pol Morera · Panel</title><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=/panel/"><script>location.replace("/panel/")</script></head><body><a href="/panel/">Ir al panel</a></body></html>`);
+// Páginas de clientes (public/<slug>/index.html) para la sección «Propuestas» del panel
+{
+  const pub = path.join(ROOT, "public");
+  const fuera = new Set(["panel", "curriculum"]);
+  const lista = fs.readdirSync(pub, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !fuera.has(d.name) && fs.existsSync(path.join(pub, d.name, "index.html")))
+    .map((d) => {
+      const html = fs.readFileSync(path.join(pub, d.name, "index.html"), "utf8");
+      const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || d.name;
+      const img = fs.existsSync(path.join(pub, d.name, "img")) ? fs.readdirSync(path.join(pub, d.name, "img")).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort()[0] : null;
+      return { slug: d.name, titulo: t.replace(/\s*·\s*Pol Morera\s*$/, "").trim(), img: img ? `/${d.name}/img/${img}` : null };
+    });
+  const n = {}; for (const p of lista) n[p.titulo] = (n[p.titulo] || 0) + 1;
+  for (const p of lista) if (n[p.titulo] > 1) p.titulo += ` (${p.slug})`;
+  fs.mkdirSync(path.join(DIST, "panel"), { recursive: true });
+  fs.writeFileSync(path.join(DIST, "panel", "paginas.json"), JSON.stringify(lista, null, 1));
+}
+
+for (const url of ["/admin/"]) {
   write(url, page({ head: `<title>Pol Morera · Panel</title>\n    <meta name="robots" content="noindex, nofollow" />`, lang: "es", appHtml: "", withData: false }));
 }
 

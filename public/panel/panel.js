@@ -1,6 +1,11 @@
 /* Panel de Pol · polmorera.es/panel
    Habla con api.polmorera.es (/api/panel/*). Las órdenes las recoge el agente del PC. */
 (() => {
+  // Dentro del marco de «Vídeos web» (sesión caducada): no anidar el panel
+  if (window.top !== window) {
+    document.body.innerHTML = '<p style="font:15px Poppins,sans-serif;padding:40px;text-align:center">La sesión de vídeos ha caducado. <a href="/panel/" target="_top">Vuelve a entrar al panel</a>.</p>';
+    return;
+  }
   const API = location.hostname === "localhost" || location.hostname === "127.0.0.1"
     ? (localStorage.getItem("panel_api") || "http://localhost:8080")
     : "https://api.polmorera.es";
@@ -25,7 +30,7 @@
 
   // ── Login ────────────────────────────────────────────────────────────────
   function salir() {
-    token = ""; localStorage.removeItem("panel_token");
+    token = ""; localStorage.removeItem("panel_token"); localStorage.removeItem("pol-admin-token");
     $("#app").hidden = true; $("#shBar").hidden = true; $("#login").hidden = false; $("#pass").focus();
   }
   $("#loginForm").addEventListener("submit", async (e) => {
@@ -38,7 +43,7 @@
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "No se pudo entrar");
-      token = j.token; localStorage.setItem("panel_token", token);
+      token = j.token; localStorage.setItem("panel_token", token); localStorage.setItem("pol-admin-token", token);
       $("#pass").value = "";
       arrancar();
     } catch (err) { $("#loginErr").textContent = err.message; }
@@ -333,8 +338,10 @@
       correo: busy("correo") ? "Revisando…" : pendMail === null ? "Sin resumen" : pendMail ? `${pendMail} pendientes` : "Al día",
       tareas: `${abiertas} abiertas`,
       editor: busy("editor") ? "Trabajando…" : cola("editor") ? `${cola("editor")} en cola` : "Listo para editar",
-      contrato: busy("contrato") ? "Trabajando…" : cuentas.contrato ? `${cuentas.contrato} documentos` : "Redactar o revisar",
-      propuesta: busy("propuesta") ? "Trabajando…" : cuentas.propuesta ? `${cuentas.propuesta} publicadas` : "Crear en la web",
+      contrato: busy("contrato") ? "Trabajando…" : cuentas.contrato ? `${cuentas.contrato} documento${cuentas.contrato > 1 ? "s" : ""}` : "Redactar o revisar",
+      propuesta: busy("propuesta") ? "Trabajando…" : cuentas.propuesta ? `${cuentas.propuesta} hecha${cuentas.propuesta > 1 ? "s" : ""} aquí` : "Crear en la web",
+      paginas: paginas ? `${paginas.length} activas` : "Cargando…",
+      videos: "Gestionar la web",
     };
     for (const n of $$("[data-node]")) {
       const k = n.dataset.node;
@@ -390,6 +397,7 @@
     if (!animar || !vieja || reduce) {
       if (vieja) vieja.classList.remove("activa");
       nueva.classList.add("activa");
+      alMostrar(k);
       return;
     }
     cambiando = true;
@@ -404,12 +412,49 @@
     setTimeout(() => {
       vieja.classList.remove("saliendo", "activa");
       nueva.classList.add("activa");
+      alMostrar(k);
       cambiando = false;
       const top = $("#hub").getBoundingClientRect().top + scrollY;
       if (scrollY > top + 40) window.scrollTo({ top: Math.max(0, top - 10), behavior: "smooth" });
     }, 300);
   }
   $$("[data-node]").forEach((n) => n.addEventListener("click", (e) => { e.preventDefault(); mostrar(n.dataset.node); }));
+
+  // ── Propuestas activas en la web ────────────────────────────────────────
+  let paginas = null;
+  async function cargarPaginas() {
+    paginas = [];
+    let lista = [], claves = {};
+    try { lista = await (await fetch("/panel/paginas.json", { cache: "no-store" })).json(); } catch {}
+    try {
+      const r = await fetch(API + "/api/admin/enlaces", { headers: { Authorization: "Bearer " + token } });
+      if (r.ok) for (const l of await r.json()) {
+        const m = l.url.match(/polmorera\.es\/([^/?#]+)\/?\?k=/); if (m) claves[m[1]] = l.url;
+      }
+    } catch {}
+    paginas = lista.map((p) => ({ ...p, url: claves[p.slug] || `https://polmorera.es/${p.slug}/`, clave: !!claves[p.slug] }));
+    pintarPaginas(); pintarNodos();
+  }
+  function pintarPaginas() {
+    const box = $("#pags");
+    if (!paginas || !paginas.length) { box.innerHTML = '<p class="sub">No hay páginas publicadas.</p>'; return; }
+    box.innerHTML = paginas.map((p, i) => `<div class="pag">
+      <a class="pag-img" href="${esc(p.url)}" target="_blank" rel="noopener">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : esc((p.titulo || p.slug).replace(/^(Propuesta|Conceptos?) para /i, "").slice(0, 2).toUpperCase())}</a>
+      ${p.clave ? '<span class="pag-k">🔑 con clave</span>' : ""}
+      <div class="pag-b"><b>${esc(p.titulo)}</b><small>polmorera.es/${esc(p.slug)}/</small>
+        <div class="pag-a"><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir ↗</a><button type="button" data-copia="${i}">Copiar enlace</button></div>
+      </div></div>`).join("");
+  }
+  $("#pags").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copia]"); if (!b) return;
+    try { await navigator.clipboard.writeText(paginas[+b.dataset.copia].url); b.textContent = "¡Copiado!"; b.classList.add("ok"); }
+    catch { prompt("Copia el enlace:", paginas[+b.dataset.copia].url); }
+    setTimeout(() => { b.textContent = "Copiar enlace"; b.classList.remove("ok"); }, 1600);
+  });
+  function alMostrar(k) {
+    if (k === "paginas") cargarPaginas();
+    if (k === "videos") { const f = $("#admFrame"); if (!f.getAttribute("src")) f.src = "/admin/"; }
+  }
 
   // ── Estado del PC ───────────────────────────────────────────────────────
   function pintarAgente() {
@@ -455,14 +500,17 @@
       pintarAgente(); pintarTareas(); pintarResumen(); pintarHilos();
       cuentas.contrato = biblioteca("contrato", (a) => a.tipo !== "enlace" && /\.(pdf|docx?)$/i.test(a.nombre), "Documentos para descargar");
       cuentas.propuesta = biblioteca("propuesta", (a) => a.tipo === "enlace", "Mis propuestas");
+      if (!paginas) cargarPaginas();
       dibujarLineas();
     } catch (e) { if (e.message !== "sesión") $(".txt", $("#agente")).textContent = "Sin conexión con la web…"; }
   }
   function arrancar() {
+    localStorage.setItem("pol-admin-token", token);
     $("#login").hidden = true; $("#app").hidden = false; $("#shBar").hidden = false;
     $$(".stage .sec").forEach((x) => x.classList.toggle("activa", x.dataset.sec === activa));
     if (!$(".stage .sec.activa")) { activa = "correo"; $("#correo").classList.add("activa"); }
     marcarNodo();
+    alMostrar(activa);
     refrescar();
     clearInterval(timer);
     timer = setInterval(() => { if (!document.hidden) refrescar(); }, 6000);
