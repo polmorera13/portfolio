@@ -317,3 +317,12 @@ button{cursor:pointer}
 .adm iframe{display:block;width:100%;height:78vh;min-height:520px;border:0}
 .sec-h .btn-g[href]{text-decoration:none;margin-left:auto}
 @media (max-width:760px){.pags{grid-template-columns:1fr 1fr;gap:10px}.pag-b b{font-size:13px}.pag-a{flex-direction:column}.adm iframe{height:72vh}}
+
+.pag-del{margin-top:8px;background:none;border:0;color:#b3404a;font:500 12px Poppins,sans-serif;cursor:pointer;align-self:flex-start;padding:2px 0;opacity:.75}
+.pag-del:hover{opacity:1;text-decoration:underline}
+.pag-conf{margin-top:8px;padding:10px;border-radius:10px;background:#fdecee;font-size:12.5px;color:#5a1a20;display:flex;flex-direction:column;gap:8px}
+.pag-conf b{word-break:break-all}
+.pag-conf div{display:flex;gap:6px}
+.pag-conf button{flex:1;border:0;border-radius:8px;padding:7px;font:600 12.5px Poppins,sans-serif;cursor:pointer;background:#fff;color:#0D1B2A}
+.pag-conf button.si{background:#c8404b;color:#fff}
+.pag-del-st{margin-top:8px;font-size:12px;font-weight:600;color:#2D6FB8}

@@ -443,9 +443,35 @@
       ${p.clave ? '<span class="pag-k">🔑 con clave</span>' : ""}
       <div class="pag-b"><b>${esc(p.titulo)}</b><small>polmorera.es/${esc(p.slug)}/</small>
         <div class="pag-a"><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir ↗</a><button type="button" data-copia="${i}">Copiar enlace</button></div>
+        ${borrado(p.slug) ? `<div class="pag-del-st">${borrado(p.slug) === "hecho" ? "✓ Eliminada · desaparece en 1–2 min" : "Eliminándose…"}</div>`
+          : `<button type="button" class="pag-del" data-borra="${i}" title="Eliminar de la web">🗑 Eliminar</button>
+        <div class="pag-conf" hidden><span>¿Quitar <b>polmorera.es/${esc(p.slug)}/</b> de la web?</span><div><button type="button" class="si" data-si="${i}">Sí, eliminar</button><button type="button" data-no>No</button></div></div>`}
       </div></div>`).join("");
   }
+  // Orden de borrado: primera línea fija para reconocerla
+  const TIT_BORRA = (slug) => `Eliminar de la web: polmorera.es/${slug}/`;
+  function borrado(slug) {
+    const o = estado.ordenes.find((x) => x.titulo === TIT_BORRA(slug) && x.estado !== "archivado" && x.estado !== "error");
+    return !o ? null : o.estado === "respondido" ? "hecho" : "curso";
+  }
   $("#pags").addEventListener("click", async (e) => {
+    const del = e.target.closest("[data-borra]");
+    if (del) { const c = del.nextElementSibling; c.hidden = false; del.hidden = true; return; }
+    if (e.target.closest("[data-no]")) { const c = e.target.closest(".pag-conf"); c.hidden = true; c.previousElementSibling.hidden = false; return; }
+    const si = e.target.closest("[data-si]");
+    if (si) {
+      const p = paginas[+si.dataset.si];
+      si.disabled = true; si.textContent = "Enviando…";
+      try {
+        await api("/ordenes", { body: { area: "propuesta", texto: TIT_BORRA(p.slug) + "\n\n" +
+          `Pol lo ha confirmado desde el panel. En el repo C:\\Users\\Pol\\polmorera-web borra la carpeta public/${p.slug}/ (git rm -r), ` +
+          "comprueba que nada más de la web enlaza a esa página, haz npm run build, commit y push a main. " +
+          "No toques ninguna otra página. Queda en el historial de git por si hay que recuperarla. Responde en una línea." } });
+        estado = await api("/estado");
+      } catch (err) { alert(err.message); }
+      pintarPaginas(); pintarHilos();
+      return;
+    }
     const b = e.target.closest("[data-copia]"); if (!b) return;
     try { await navigator.clipboard.writeText(paginas[+b.dataset.copia].url); b.textContent = "¡Copiado!"; b.classList.add("ok"); }
     catch { prompt("Copia el enlace:", paginas[+b.dataset.copia].url); }
@@ -500,7 +526,7 @@
       pintarAgente(); pintarTareas(); pintarResumen(); pintarHilos();
       cuentas.contrato = biblioteca("contrato", (a) => a.tipo !== "enlace" && /\.(pdf|docx?)$/i.test(a.nombre), "Documentos para descargar");
       cuentas.propuesta = biblioteca("propuesta", (a) => a.tipo === "enlace", "Mis propuestas");
-      if (!paginas) cargarPaginas();
+      if (!paginas) cargarPaginas(); else if (activa === "paginas" && !$(".pag-conf:not([hidden])")) pintarPaginas();
       dibujarLineas();
     } catch (e) { if (e.message !== "sesión") $(".txt", $("#agente")).textContent = "Sin conexión con la web…"; }
   }
