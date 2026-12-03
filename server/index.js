@@ -767,4 +767,334 @@ app.delete("/api/admin/videos/:id", requireAuth, async (req, res) => {
 fss.mkdirSync(MEDIA_DIR, { recursive: true });
 fss.mkdirSync(THUMB_DIR, { recursive: true });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// PANEL DE POL (polmorera.es/panel): correo, tareas, editor, contratos y propuestas.
+// La página deja órdenes aquí; el agente del PC de Pol (PANEL\agente.py) las recoge,
+// las ejecuta con Claude Code y devuelve respuestas, previews y archivos.
+// Datos: /data/panel/panel.json · Config (hash de la contraseña y token del agente):
+// /data/panel/config.json · Subidas de Pol: /data/panel/subidas · Archivos para ver:
+// /data/media/panel/<aleatorio>/ (media.polmorera.es/panel/...).
+// ─────────────────────────────────────────────────────────────────────────────
+import nodeCrypto from "node:crypto";
+
+const PANEL_DIR = process.env.PANEL_DIR || path.join(path.dirname(HERO_PATH), "panel");
+const PANEL_DATA = path.join(PANEL_DIR, "panel.json");
+const PANEL_CONFIG = path.join(PANEL_DIR, "config.json");
+const PANEL_SUBIDAS = path.join(PANEL_DIR, "subidas");
+const PANEL_MEDIA = path.join(MEDIA_DIR, "panel");
+const PANEL_AREAS = ["correo", "editor", "contrato", "propuesta", "general"];
+const PANEL_ESTADOS = ["pendiente", "en_curso", "respondido", "error", "archivado"];
+const panelUpload = multer({ dest: "/tmp/uploads", limits: { fileSize: 1024 * 1024 * 1024 } }); // previews/finales hasta 1 GB
+
+const PANEL_TAREAS_INICIALES = [
+  ["Vídeos Innovative (baterías)", "Innovative"],
+  ["Vídeo Bezoya", "Bezoya"],
+  ["Vídeo Daikin", "Daikin"],
+  ["Propuesta Ecoembes", "Ecoembes"],
+  ["Propuesta Reactiva", "Reactiva"],
+  ["VSL Reclamamos tu Indemnización", "Reclamamos"],
+  ["Resolución con Google Gemini", "Google Gemini"],
+  ["Vídeos Ironhack", "Ironhack"],
+  ["Dogfy corporativo 16:9", "Dogfy"],
+  ["Wala diciembre (shooting 12/12)", "Wala"],
+  ["Yoigo Seguros · Reel hogar + dispositivos", "Yoigo"],
+  ["Vestadium orgánico · 3 conceptos", "Vestadium"],
+];
+
+let panelQueue = Promise.resolve();
+const panelNow = () => new Date().toISOString();
+const panelId = () => nodeCrypto.randomBytes(8).toString("hex");
+
+async function panelRead() {
+  try {
+    const d = JSON.parse(await fs.readFile(PANEL_DATA, "utf8"));
+    return { tareas: [], ordenes: [], resumen: null, latido: null, ...d };
+  } catch {
+    return {
+      tareas: PANEL_TAREAS_INICIALES.map(([titulo, cliente], i) => ({
+        id: panelId(), titulo, cliente, hecha: false, creada: panelNow(), orden: i,
+      })),
+      ordenes: [],
+      resumen: null,
+      latido: null,
+    };
+  }
+}
+// Lee, cambia y guarda en cola (nunca dos escrituras a la vez)
+function panelUpdate(fn) {
+  const job = panelQueue.then(async () => {
+    const d = await panelRead();
+    const out = await fn(d);
+    await fs.mkdir(PANEL_DIR, { recursive: true });
+    const tmp = PANEL_DATA + ".tmp";
+    await fs.writeFile(tmp, JSON.stringify(d, null, 1), "utf8");
+    await fs.rename(tmp, PANEL_DATA);
+    return out;
+  });
+  panelQueue = job.catch(() => {});
+  return job;
+}
+async function panelConfig() {
+  try { return JSON.parse(await fs.readFile(PANEL_CONFIG, "utf8")); } catch { return {}; }
+}
+function panelPassOk(cfg, pass) {
+  if (!cfg.salt || !cfg.hash || typeof pass !== "string") return false;
+  const h = nodeCrypto.scryptSync(pass, cfg.salt, 32);
+  const want = Buffer.from(cfg.hash, "hex");
+  return want.length === h.length && nodeCrypto.timingSafeEqual(h, want);
+}
+
+// Freno a los intentos de contraseña (por IP): 8 fallos → 15 minutos fuera
+const panelFallos = new Map();
+app.post("/api/panel/login", async (req, res) => {
+  const ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+  const f = panelFallos.get(ip) || { n: 0, hasta: 0 };
+  if (f.hasta > Date.now()) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
+  const cfg = await panelConfig();
+  if (!panelPassOk(cfg, req.body?.password)) {
+    f.n += 1;
+    if (f.n >= 8) { f.n = 0; f.hasta = Date.now() + 15 * 60 * 1000; }
+    panelFallos.set(ip, f);
+    return res.status(401).json({ error: "contraseña incorrecta" });
+  }
+  panelFallos.delete(ip);
+  res.json({ token: jwt.sign({ role: "panel" }, JWT_SECRET, { expiresIn: "30d" }) });
+});
+
+function requirePanel(req, res, next) {
+  const h = req.headers.authorization || "";
+  const token = h.startsWith("Bearer ") ? h.slice(7) : null;
+  try {
+    const p = jwt.verify(token || "", JWT_SECRET);
+    if (p.role !== "panel") throw new Error("rol");
+    next();
+  } catch {
+    res.status(401).json({ error: "sesión caducada" });
+  }
+}
+async function requireAgente(req, res, next) {
+  const cfg = await panelConfig();
+  const t = String(req.headers["x-agente"] || "");
+  if (!cfg.agente || t.length !== cfg.agente.length ||
+      !nodeCrypto.timingSafeEqual(Buffer.from(t), Buffer.from(cfg.agente))) {
+    return res.status(401).json({ error: "agente no válido" });
+  }
+  next();
+}
+
+const panelOrdenVista = (o) => ({ ...o, mensajes: o.mensajes.slice(-60) });
+
+// ── Lado de Pol ──────────────────────────────────────────────────────────────
+app.get("/api/panel/estado", requirePanel, async (_req, res) => {
+  const d = await panelRead();
+  res.set("Cache-Control", "no-store");
+  res.json({
+    tareas: d.tareas,
+    resumen: d.resumen,
+    latido: d.latido,
+    ordenes: d.ordenes.filter((o) => o.estado !== "archivado").slice(-80).map(panelOrdenVista),
+  });
+});
+
+app.post("/api/panel/tareas", requirePanel, async (req, res) => {
+  const titulo = str(req.body?.titulo, 160).trim();
+  if (!titulo) return res.status(400).json({ error: "falta el título" });
+  const t = await panelUpdate((d) => {
+    const t = { id: panelId(), titulo, cliente: str(req.body?.cliente, 60).trim(), hecha: false, creada: panelNow(), orden: d.tareas.length };
+    d.tareas.push(t);
+    return t;
+  });
+  res.json(t);
+});
+app.patch("/api/panel/tareas/:id", requirePanel, async (req, res) => {
+  const t = await panelUpdate((d) => {
+    const t = d.tareas.find((x) => x.id === req.params.id);
+    if (!t) return null;
+    if (typeof req.body?.hecha === "boolean") { t.hecha = req.body.hecha; t.hecha_en = t.hecha ? panelNow() : null; }
+    if (typeof req.body?.titulo === "string" && req.body.titulo.trim()) t.titulo = str(req.body.titulo, 160).trim();
+    if (typeof req.body?.cliente === "string") t.cliente = str(req.body.cliente, 60).trim();
+    return t;
+  });
+  if (!t) return res.status(404).json({ error: "no existe" });
+  res.json(t);
+});
+app.delete("/api/panel/tareas/:id", requirePanel, async (req, res) => {
+  await panelUpdate((d) => { d.tareas = d.tareas.filter((x) => x.id !== req.params.id); });
+  res.json({ ok: true });
+});
+
+// Orden nueva (con un archivo opcional: un contrato para revisar, un brief…)
+app.post("/api/panel/ordenes", requirePanel, panelUpload.single("archivo"), async (req, res) => {
+  const area = PANEL_AREAS.includes(req.body?.area) ? req.body.area : "general";
+  const texto = str(req.body?.texto, 6000).trim();
+  if (!texto && !req.file) return res.status(400).json({ error: "orden vacía" });
+  const id = panelId();
+  const archivos = [];
+  try {
+    if (req.file) {
+      const nombre = path.basename(req.file.originalname || "archivo").replace(/[^\w.\-() ]+/g, "_").slice(0, 120);
+      await fs.mkdir(path.join(PANEL_SUBIDAS, id), { recursive: true });
+      await fs.copyFile(req.file.path, path.join(PANEL_SUBIDAS, id, nombre));
+      archivos.push({ nombre, subida: true, bytes: req.file.size });
+    }
+  } finally {
+    if (req.file) fs.unlink(req.file.path).catch(() => {});
+  }
+  const o = await panelUpdate((d) => {
+    const o = {
+      id, area, tipo: req.body?.tipo === "resumen" ? "resumen" : "orden",
+      titulo: (texto || archivos[0]?.nombre || "Orden").split("\n")[0].slice(0, 90),
+      estado: "pendiente", progreso: "", session_id: null,
+      creada: panelNow(), actualizada: panelNow(),
+      mensajes: [{ de: "pol", texto, archivos, ts: panelNow() }],
+    };
+    d.ordenes.push(o);
+    // No guardar más de 300 órdenes
+    if (d.ordenes.length > 300) d.ordenes = d.ordenes.slice(-300);
+    return o;
+  });
+  res.json(o);
+});
+
+// Respuesta de Pol en un hilo (la misma conversación de Claude continúa)
+app.post("/api/panel/ordenes/:id/mensaje", requirePanel, async (req, res) => {
+  const texto = str(req.body?.texto, 6000).trim();
+  if (!texto) return res.status(400).json({ error: "mensaje vacío" });
+  const o = await panelUpdate((d) => {
+    const o = d.ordenes.find((x) => x.id === req.params.id);
+    if (!o) return null;
+    o.mensajes.push({ de: "pol", texto, archivos: [], ts: panelNow() });
+    if (o.estado !== "en_curso") o.estado = "pendiente";
+    o.actualizada = panelNow();
+    return o;
+  });
+  if (!o) return res.status(404).json({ error: "no existe" });
+  res.json(o);
+});
+app.post("/api/panel/ordenes/:id/archivar", requirePanel, async (req, res) => {
+  await panelUpdate((d) => {
+    const o = d.ordenes.find((x) => x.id === req.params.id);
+    if (o && o.estado !== "en_curso") { o.estado = "archivado"; o.actualizada = panelNow(); }
+  });
+  res.json({ ok: true });
+});
+
+// ── Lado del agente (PC de Pol) ─────────────────────────────────────────────
+// Recoge la orden pendiente más antigua de las áreas que pide y la marca en curso
+app.post("/api/panel/agente/siguiente", requireAgente, async (req, res) => {
+  const areas = Array.isArray(req.body?.areas) ? req.body.areas.filter((a) => PANEL_AREAS.includes(a)) : PANEL_AREAS;
+  const o = await panelUpdate((d) => {
+    d.latido = { ts: panelNow(), info: str(req.body?.info, 200) };
+    const o = d.ordenes.find((x) => x.estado === "pendiente" && areas.includes(x.area));
+    if (!o) return null;
+    o.estado = "en_curso";
+    o.progreso = "Empezando…";
+    o.n_reclamada = o.mensajes.length;
+    o.actualizada = panelNow();
+    return o;
+  });
+  res.json(o ? panelOrdenVista(o) : null);
+});
+app.post("/api/panel/agente/latido", requireAgente, async (req, res) => {
+  await panelUpdate((d) => { d.latido = { ts: panelNow(), info: str(req.body?.info, 200) }; });
+  res.json({ ok: true });
+});
+// Al arrancar el agente: lo que quedó a medias pasa a error (no se repite solo)
+app.post("/api/panel/agente/arranque", requireAgente, async (_req, res) => {
+  const n = await panelUpdate((d) => {
+    let n = 0;
+    for (const o of d.ordenes) if (o.estado === "en_curso") {
+      o.estado = "error"; o.progreso = "";
+      o.mensajes.push({ de: "claude", texto: "Se cortó (el PC o el agente se reinició). Si aún hace falta, contéstame aquí y lo retomo.", archivos: [], ts: panelNow() });
+      n++;
+    }
+    d.latido = { ts: panelNow(), info: "arrancado" };
+    return n;
+  });
+  res.json({ interrumpidas: n });
+});
+app.post("/api/panel/agente/ordenes/:id", requireAgente, async (req, res) => {
+  const b = req.body || {};
+  const o = await panelUpdate((d) => {
+    const o = d.ordenes.find((x) => x.id === req.params.id);
+    if (!o) return null;
+    if (PANEL_ESTADOS.includes(b.estado)) o.estado = b.estado;
+    if (typeof b.progreso === "string") o.progreso = str(b.progreso, 400);
+    if (typeof b.session_id === "string") o.session_id = str(b.session_id, 80);
+    if (typeof b.titulo === "string" && b.titulo.trim()) o.titulo = str(b.titulo, 90);
+    if (b.mensaje && typeof b.mensaje.texto === "string") {
+      const archivos = (Array.isArray(b.mensaje.archivos) ? b.mensaje.archivos : []).slice(0, 20).map((a) => ({
+        nombre: str(a?.nombre, 160), url: str(a?.url, 400), tipo: str(a?.tipo, 40), bytes: Number(a?.bytes) || 0,
+      }));
+      // Va antes de los mensajes que Pol haya escrito mientras trabajaba
+      const at = Math.min(o.n_reclamada ?? o.mensajes.length, o.mensajes.length);
+      o.mensajes.splice(at, 0, { de: "claude", texto: str(b.mensaje.texto, 20000), archivos, ts: panelNow() });
+      o.n_reclamada = at + 1;
+    }
+    o.actualizada = panelNow();
+    // Si Pol escribió mientras trabajaba, vuelve a la cola
+    if (b.estado === "respondido" && o.mensajes.slice(o.n_reclamada ?? o.mensajes.length).some((m) => m.de === "pol")) o.estado = "pendiente";
+    return o;
+  });
+  if (!o) return res.status(404).json({ error: "no existe" });
+  res.json(panelOrdenVista(o));
+});
+// Sube un archivo para enseñarlo en el panel (preview, PDF, imagen…)
+app.post("/api/panel/agente/archivo", requireAgente, panelUpload.single("archivo"), async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: "sin archivo" });
+  try {
+    const nombre = path.basename(req.file.originalname || "archivo").replace(/[^\w.\-()]+/g, "_").slice(0, 120);
+    const dir = nodeCrypto.randomBytes(12).toString("hex");
+    await fs.mkdir(path.join(PANEL_MEDIA, dir), { recursive: true });
+    await fs.copyFile(req.file.path, path.join(PANEL_MEDIA, dir, nombre));
+    res.json({ nombre, url: `${MEDIA_BASE}/panel/${dir}/${encodeURIComponent(nombre)}`, bytes: req.file.size });
+  } catch (e) {
+    console.error("panel archivo", e);
+    res.status(500).json({ error: "no se pudo guardar" });
+  } finally {
+    fs.unlink(req.file.path).catch(() => {});
+  }
+});
+// Descarga lo que Pol subió con una orden
+app.get("/api/panel/agente/subida/:id/:nombre", requireAgente, async (req, res) => {
+  if (!/^[a-f0-9]{16}$/.test(req.params.id)) return res.status(404).end();
+  const p = path.join(PANEL_SUBIDAS, req.params.id, path.basename(req.params.nombre));
+  if (!fss.existsSync(p)) return res.status(404).end();
+  res.download(p);
+});
+app.post("/api/panel/agente/resumen", requireAgente, async (req, res) => {
+  const r = req.body || {};
+  await panelUpdate((d) => {
+    d.resumen = {
+      ts: panelNow(),
+      cuentas: (Array.isArray(r.cuentas) ? r.cuentas : []).slice(0, 4).map((c) => ({
+        cuenta: str(c?.cuenta, 80),
+        items: (Array.isArray(c?.items) ? c.items : []).slice(0, 40).map((i) => ({
+          de: str(i?.de, 120), asunto: str(i?.asunto, 200), resumen: str(i?.resumen, 600),
+          fecha: str(i?.fecha, 40), urgente: !!i?.urgente, accion: str(i?.accion, 200),
+        })),
+      })),
+      destacado: str(r.destacado, 1500),
+      tareas_sugeridas: (Array.isArray(r.tareas_sugeridas) ? r.tareas_sugeridas : []).slice(0, 15).map((t) => ({
+        titulo: str(t?.titulo, 160), cliente: str(t?.cliente, 60),
+      })),
+    };
+  });
+  res.json({ ok: true });
+});
+app.post("/api/panel/agente/tareas", requireAgente, async (req, res) => {
+  const titulo = str(req.body?.titulo, 160).trim();
+  if (!titulo) return res.status(400).json({ error: "falta el título" });
+  const t = await panelUpdate((d) => {
+    if (d.tareas.some((x) => !x.hecha && x.titulo.toLowerCase() === titulo.toLowerCase())) return null;
+    const t = { id: panelId(), titulo, cliente: str(req.body?.cliente, 60).trim(), hecha: false, creada: panelNow(), orden: d.tareas.length, origen: "claude" };
+    d.tareas.push(t);
+    return t;
+  });
+  res.json(t || { ok: true, repetida: true });
+});
+app.get("/api/panel/agente/tareas", requireAgente, async (_req, res) => {
+  res.json((await panelRead()).tareas);
+});
+
 app.listen(PORT, () => console.log(`API on :${PORT}`));
