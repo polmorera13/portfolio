@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/panel/panel.css?v=3">
+<link rel="stylesheet" href="/panel/panel.css?v=8">
 </head>
 <body>
 
@@ -19,10 +19,11 @@
   <div class="sh-in">
     <a class="sh-brand" href="https://polmorera.es/">Pol Morera</a>
     <span class="sh-title">Panel · centro de mando</span>
-  </div>
-  <div class="sh-bar" id="shBar" hidden>
-    <div id="agente" class="agente"><span class="dot"></span><span class="txt">Conectando…</span></div>
-    <button id="salir" class="sh-out">Salir</button>
+    <span class="sp"></span>
+    <div class="sh-bar" id="shBar" hidden>
+      <div id="agente" class="agente"><span class="dot"></span><span class="txt">Conectando…</span></div>
+      <button id="salir" class="sh-out">Salir</button>
+    </div>
   </div>
 </header>
 
@@ -35,20 +36,37 @@
   </form>
 </div>
 
-<div id="app" hidden>
-  <!-- Cerebro central: una línea a cada parte del panel -->
-  <section class="hub" id="hub" aria-label="Mapa del panel">
-    <svg class="hub-lines" id="hubLines" aria-hidden="true"></svg>
-    <div class="hub-l">
-      <a class="node" href="#correo" data-node="correo"><span class="ic">✉</span><span class="nt"><b>Correo</b><small data-count="correo">—</small></span></a>
-      <a class="node" href="#tareas" data-node="tareas"><span class="ic">✓</span><span class="nt"><b>Tareas</b><small data-count="tareas">—</small></span></a>
+<div id="app" class="dash" hidden>
+  <svg class="lines" id="lines" aria-hidden="true"></svg>
+
+  <!-- Izquierda: tareas, siempre a la vista -->
+  <aside class="box tasks" id="tareas">
+    <div class="box-h">
+      <span class="ic">✓</span>
+      <h2>Tareas</h2>
+      <span class="sub" id="nTareas"></span>
     </div>
+    <div class="prog-bar"><div id="progFill"></div></div>
+    <div class="scroll">
+      <div class="board" id="board"></div>
+      <div class="done-h">Hecho <span id="nHechas"></span></div>
+      <div class="done" id="hechas"></div>
+    </div>
+    <form id="nuevaTarea" class="add">
+      <input id="tTitulo" placeholder="Nueva tarea…" maxlength="160">
+      <input id="tCliente" placeholder="Cliente" maxlength="60" class="cli">
+      <button type="submit" class="btn-p" aria-label="Añadir">+</button>
+    </form>
+  </aside>
+
+  <!-- Centro: el cerebro -->
+  <div class="brain-col">
     <div class="brain" id="brain">
       <svg viewBox="0 0 200 170" role="img" aria-label="Cerebro">
         <defs>
-          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4A90D9" stop-opacity=".45"/><stop offset="1" stop-color="#4A90D9" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4A90D9" stop-opacity=".5"/><stop offset="1" stop-color="#4A90D9" stop-opacity="0"/></radialGradient>
         </defs>
-        <circle cx="100" cy="85" r="92" fill="url(#glow)"/>
+        <circle cx="100" cy="85" r="95" fill="url(#glow)"/>
         <g fill="none" stroke="#4A90D9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M100 22 C82 8 54 12 46 32 C28 34 15 52 23 70 C9 82 11 106 29 114 C27 134 45 150 65 146 C75 160 96 160 100 147"/>
           <path d="M100 22 C118 8 146 12 154 32 C172 34 185 52 177 70 C191 82 189 106 171 114 C173 134 155 150 135 146 C125 160 104 160 100 147"/>
@@ -69,72 +87,58 @@
         </g>
       </svg>
     </div>
-    <div class="hub-r">
-      <a class="node" href="#contratos" data-node="contrato"><span class="ic">§</span><span class="nt"><b>Contratos</b><small data-count="contrato">—</small></span></a>
-      <a class="node" href="#propuestas" data-node="propuesta"><span class="ic">◆</span><span class="nt"><b>Propuestas</b><small data-count="propuesta">—</small></span></a>
-    </div>
-    <div class="hub-b">
-      <a class="node" href="#editor" data-node="editor"><span class="ic">▶</span><span class="nt"><b>Editor</b><small data-count="editor">—</small></span></a>
-    </div>
-  </section>
+    <div class="brain-txt" id="brainTxt">Conectando…</div>
+  </div>
 
-  <main class="wrap">
-    <!-- Correo -->
-    <section class="sec" id="correo">
-      <div class="sec-h">
-        <h2>Correo</h2>
-        <span class="sub" id="resumenTs"></span>
+  <!-- Derecha: la parte elegida en grande, las demás en pequeño debajo -->
+  <div class="stage" id="stage">
+    <section class="box pane activo" data-pane="correo" id="correo">
+      <div class="box-h" data-ir="correo">
+        <span class="ic">✉</span><h2>Correo</h2><span class="sub" id="resumenTs"></span>
         <button id="revisar" class="btn-g">Revisar ahora</button>
       </div>
-      <div class="composer" data-area="correo" data-ph="Pregúntame por tus correos: «¿ha contestado Daikin?», «busca la factura de Wala»…"></div>
-      <div class="threads" data-area="correo"></div>
-      <div id="destacado" class="destacado" hidden></div>
-      <div class="mails" id="mails">
-        <div class="mcol" data-cuenta="polmorera13@gmail.com"><div class="mcol-h"><span class="acc-ic g">G</span><div><b>Gmail</b><small>polmorera13@gmail.com</small></div><span class="cnt"></span></div><ul class="mlist"></ul><details class="msol" hidden><summary>Solucionado <span></span></summary><ul class="mlist"></ul></details></div>
-        <div class="mcol" data-cuenta="hello@polmorera.es"><div class="mcol-h"><span class="acc-ic h">H</span><div><b>hello@</b><small>hello@polmorera.es</small></div><span class="cnt"></span></div><ul class="mlist"></ul><details class="msol" hidden><summary>Solucionado <span></span></summary><ul class="mlist"></ul></details></div>
+      <div class="mini" data-mini="correo"></div>
+      <div class="full scroll">
+        <div class="composer" data-area="correo" data-ph="Pregúntame por tus correos: «¿ha contestado Daikin?», «busca la factura de Wala»…"></div>
+        <div class="threads" data-area="correo"></div>
+        <div id="destacado" class="destacado" hidden></div>
+        <div class="mails" id="mails">
+          <div class="mcol" data-cuenta="polmorera13@gmail.com"><div class="mcol-h"><span class="acc-ic g">G</span><div><b>Gmail</b><small>polmorera13@gmail.com</small></div><span class="cnt"></span></div><ul class="mlist"></ul><details class="msol" hidden><summary>Solucionado <span></span></summary><ul class="mlist"></ul></details></div>
+          <div class="mcol" data-cuenta="hello@polmorera.es"><div class="mcol-h"><span class="acc-ic h">H</span><div><b>hello@</b><small>hello@polmorera.es</small></div><span class="cnt"></span></div><ul class="mlist"></ul><details class="msol" hidden><summary>Solucionado <span></span></summary><ul class="mlist"></ul></details></div>
+        </div>
+        <div id="sugerencias" class="sugs" hidden></div>
       </div>
-      <div id="sugerencias" class="sugs" hidden></div>
     </section>
 
-    <!-- Tareas -->
-    <section class="sec" id="tareas">
-      <div class="sec-h">
-        <h2>Tareas</h2>
-        <span class="sub" id="nTareas"></span>
-      </div>
-      <div class="prog-bar"><div id="progFill"></div></div>
-      <div class="board" id="board"></div>
-      <form id="nuevaTarea" class="add">
-        <input id="tTitulo" placeholder="Nueva tarea…" maxlength="160">
-        <input id="tCliente" placeholder="Cliente" maxlength="60" class="cli">
-        <button type="submit" class="btn-p">Añadir</button>
-      </form>
-      <div class="done-h">Hecho <span id="nHechas"></span></div>
-      <div class="done" id="hechas"></div>
-    </section>
-
-    <div class="duo">
-      <!-- Editor -->
-      <section class="sec" id="editor">
-        <div class="sec-h"><h2>Editor</h2><span class="sub">Órdenes de edición · previews aquí mismo · SwissTransfer</span></div>
+    <section class="box pane" data-pane="editor" id="editor">
+      <div class="box-h" data-ir="editor"><span class="ic">▶</span><h2>Editor</h2><span class="sub">Previews aquí mismo · SwissTransfer</span></div>
+      <div class="mini" data-mini="editor"></div>
+      <div class="full scroll">
         <div class="composer" data-area="editor" data-file="1" data-ph="«Monta el vídeo de Bezoya con el material de la carpeta…», «Cambia el subtítulo del segundo 12»…"></div>
         <div class="threads" data-area="editor"></div>
-      </section>
-
-      <div class="stack">
-        <section class="sec" id="contratos">
-          <div class="sec-h"><h2>Contratos</h2><span class="sub">Redactar o revisar</span></div>
-          <div class="composer" data-area="contrato" data-file="1" data-ph="«Contrato con Yadea: 3 vídeos, 1.800 € + IVA, licencia 12 meses…» o adjunta el que te han mandado."></div>
-          <div class="threads" data-area="contrato"></div>
-        </section>
-        <section class="sec" id="propuestas">
-          <div class="sec-h"><h2>Propuestas</h2><span class="sub">Páginas para clientes · 3 vídeos · conceptos</span></div>
-          <div class="composer" data-area="propuesta" data-file="1" data-ph="«Propuesta para Reactiva con 3 guiones…», «3 vídeos para una clínica dental de Sabadell»…"></div>
-          <div class="threads" data-area="propuesta"></div>
-        </section>
       </div>
-    </div>
-  </main>
+    </section>
+
+    <section class="box pane" data-pane="contrato" id="contratos">
+      <div class="box-h" data-ir="contrato"><span class="ic">§</span><h2>Contratos</h2><span class="sub">Redactar o revisar · PDF para descargar</span></div>
+      <div class="mini" data-mini="contrato"></div>
+      <div class="full scroll">
+        <div class="composer" data-area="contrato" data-file="1" data-ph="«Contrato con Yadea: 3 vídeos, 1.800 € + IVA, licencia 12 meses…» o adjunta el que te han mandado."></div>
+        <div class="threads" data-area="contrato"></div>
+        <div class="lib" data-lib="contrato" hidden></div>
+      </div>
+    </section>
+
+    <section class="box pane" data-pane="propuesta" id="propuestas">
+      <div class="box-h" data-ir="propuesta"><span class="ic">◆</span><h2>Propuestas</h2><span class="sub">Se publican en la web · enlace aquí</span></div>
+      <div class="mini" data-mini="propuesta"></div>
+      <div class="full scroll">
+        <div class="composer" data-area="propuesta" data-file="1" data-ph="«Propuesta para Reactiva con 3 guiones…», «3 vídeos para una clínica dental de Sabadell»…"></div>
+        <div class="threads" data-area="propuesta"></div>
+        <div class="lib" data-lib="propuesta" hidden></div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <template id="tplComposer">
@@ -149,6 +153,6 @@
   </div>
 </template>
 
-<script src="/panel/panel.js?v=3"></script>
+<script src="/panel/panel.js?v=8"></script>
 </body>
 </html>

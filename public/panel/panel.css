@@ -1,28 +1,31 @@
-/* Panel de Pol · colores de polmorera.es (navy, azul de marca, Poppins) */
+/* Panel de Pol · colores de polmorera.es (navy, azul de marca, Poppins)
+   Escritorio: todo en una pantalla. Tareas fijas a la izquierda, cerebro en el centro,
+   a la derecha la parte elegida en grande y las demás en pequeño debajo. */
 :root{
   --bg:#0D1B2A; --bg2:#0A1622; --card:#12263B; --card2:#183049; --line:#22405E; --line2:#2C5073;
   --ink:#F4F6F9; --mut:#8AAFCC; --mut2:#6F8FAD; --blue:#4A90D9; --deep:#2D6FB8; --steel:#8AAFCC;
-  --ok:#4CC38A; --warn:#F5B54A; --bad:#FF6B6B; --r:16px;
+  --ok:#4CC38A; --warn:#F5B54A; --bad:#FF6B6B; --r:18px; --head:78px;
   font-family:Poppins,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sp{flex:1}
 
-/* ── Cabecera (la misma de las propuestas) ── */
-.site-head{position:relative;overflow:hidden;background:#0D1B2A;color:#F4F6F9}
+/* ── Cabecera (la de las propuestas, en versión compacta) ── */
+.site-head{position:relative;overflow:hidden;background:#0D1B2A;color:#F4F6F9;height:var(--head)}
 .sh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.sh-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(13,27,42,.8) 0%,rgba(13,27,42,.5) 50%,rgba(13,27,42,.3) 100%)}
-.site-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(90px,14vw,170px);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,27,42,0) 0%,var(--bg) 100%)}
-.sh-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:40px max(20px,env(safe-area-inset-left)) clamp(90px,10vw,130px);min-height:clamp(230px,28vw,330px)}
-.sh-brand{color:#F4F6F9;font-weight:700;font-size:clamp(40px,7vw,84px);line-height:1.1;text-decoration:none;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.sh-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(13,27,42,.88) 0%,rgba(13,27,42,.62) 50%,rgba(13,27,42,.5) 100%)}
+.site-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,27,42,0),var(--bg))}
+.sh-in{position:relative;z-index:1;height:100%;display:flex;align-items:center;gap:18px;padding:0 max(20px,env(safe-area-inset-left))}
+.sh-brand{color:#F4F6F9;font-weight:700;font-size:30px;line-height:1;text-decoration:none;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .sh-brand:hover{color:var(--blue)}
-.sh-title{color:#DCE6F0;font-size:clamp(17px,2.2vw,24px);font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.sh-bar{position:absolute;z-index:2;top:16px;right:max(16px,env(safe-area-inset-right));display:flex;gap:10px;align-items:center}
-.agente{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(13,27,42,.7);backdrop-filter:blur(8px);border:1px solid rgba(138,175,204,.25);border-radius:999px;padding:7px 14px;max-width:min(60vw,520px)}
+.sh-title{color:#DCE6F0;font-size:15px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.sh-bar{display:flex;gap:10px;align-items:center;min-width:0}
+.agente{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(13,27,42,.7);backdrop-filter:blur(8px);border:1px solid rgba(138,175,204,.25);border-radius:999px;padding:7px 14px;max-width:min(42vw,520px)}
 .agente .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
 .agente.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(76,195,138,.18)}
@@ -33,53 +36,77 @@ button{cursor:pointer}
 @keyframes pulse{50%{opacity:.35}}
 
 /* ── Login ── */
-.login{display:grid;place-items:center;padding:0 20px 80px;margin-top:-40px;position:relative;z-index:1}
+.login{display:grid;place-items:center;padding:60px 20px}
 .login-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;width:min(380px,100%);display:grid;gap:12px}
 .login-card h1{margin:0 0 4px;font-size:20px}
 .login-card input{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px}
 .err{color:var(--bad);min-height:1.2em;font-size:14px}
+
+/* ── Tablero a pantalla completa ── */
+.dash{position:relative;height:calc(100dvh - var(--head));display:grid;grid-template-columns:minmax(270px,23vw) minmax(200px,.8fr) minmax(0,2.5fr);gap:18px;padding:10px 20px 20px}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.lines path{fill:none;stroke:var(--line2);stroke-width:2;stroke-linecap:round}
+.lines path.act{stroke:rgba(74,144,217,.75);stroke-width:2.5}
+.lines path.flow{stroke:var(--blue);stroke-width:3;stroke-dasharray:6 12;animation:flow .9s linear infinite;opacity:0;transition:opacity .3s}
+.lines path.flow.on{opacity:1}
+.lines circle{fill:var(--blue)}
+@keyframes flow{to{stroke-dashoffset:-18}}
+
+.box{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.box-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;flex-wrap:wrap}
+.box-h h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.box-h .sub{color:var(--mut);font-size:12.5px}
+.box-h .btn-g{margin-left:auto}
+.box-h .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(74,144,217,.15);color:var(--blue);font-size:16px;flex:none}
+.box.busy{border-color:rgba(245,181,74,.6)}
+.box.busy .box-h .ic{background:rgba(245,181,74,.15);color:var(--warn);animation:pulse 1.2s infinite}
+.scroll{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.vacio{color:var(--mut);font-size:14px;margin:6px 0}
+
+/* Tareas (izquierda) */
+.tasks .prog-bar{margin:0 16px 10px}
+.tasks .scroll{flex:1;padding:0 12px 8px}
+.tasks .add{margin:0;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.tasks .add button{width:40px;padding:0;font-size:20px;flex:none}
+
+/* Cerebro (centro) */
+.brain-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none}
+.brain{width:min(100%,300px)}
+.brain svg{width:100%;display:block;filter:drop-shadow(0 10px 40px rgba(74,144,217,.3))}
+.brain-txt{order:-1;font-size:13px;color:var(--mut);text-align:center;max-width:240px}
+.syn{animation:syn 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes syn{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* Escenario (derecha): la parte activa arriba en grande, las demás abajo */
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;min-width:0}
+.pane{grid-row:2;height:132px;cursor:pointer;transition:border-color .2s,transform .2s}
+.pane:not(.activo):hover{border-color:var(--blue);transform:translateY(-3px)}
+.pane.activo{grid-row:1;grid-column:1/-1;height:auto;cursor:default}
+.pane .full{display:none}
+.pane.activo .full{display:block;flex:1;padding:0 16px 16px}
+.pane .mini{padding:0 16px 14px;font-size:13px;color:var(--mut);overflow:hidden}
+.pane.activo .mini{display:none}
+.pane:not(.activo) .box-h .sub,.pane:not(.activo) #revisar{display:none}
+.pane:not(.activo) .box-h{padding-bottom:6px}
+.pane:not(.activo) .box-h h2{font-size:16px}
+.mini b{color:var(--ink);font-weight:600}
+.mini .big{font-size:24px;font-weight:700;color:var(--ink);line-height:1.1}
+.mini .big.warn{color:var(--warn)}
+.mini .l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .st{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;margin-left:4px;background:var(--card2)}
+.mini .st.en_curso,.mini .st.pendiente{color:var(--warn);background:rgba(245,181,74,.14)}
+.mini .st.respondido{color:var(--ok);background:rgba(76,195,138,.14)}
+[data-pane="correo"]{view-transition-name:p-correo}
+[data-pane="editor"]{view-transition-name:p-editor}
+[data-pane="contrato"]{view-transition-name:p-contrato}
+[data-pane="propuesta"]{view-transition-name:p-propuesta}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 
 /* ── Botones ── */
 .btn-p{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:600}
 .btn-p:hover{background:var(--deep)}
 .btn-g{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;color:var(--mut);font-size:13px}
 .btn-g:hover{color:var(--ink);border-color:var(--blue)}
-
-/* ── Cerebro central ── */
-.hub{position:relative;max-width:1100px;margin:-110px auto 10px;padding:0 20px;z-index:1;display:grid;grid-template-columns:1fr 240px 1fr;grid-template-areas:"l b r" ". e .";align-items:center;gap:6px 30px}
-.hub-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-.hub-lines path{fill:none;stroke:var(--line2);stroke-width:2;stroke-linecap:round}
-.hub-lines path.flow{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 10;animation:flow 1s linear infinite;opacity:.0;transition:opacity .3s}
-.hub-lines path.flow.on{opacity:1}
-.hub-lines circle{fill:var(--blue)}
-@keyframes flow{to{stroke-dashoffset:-16}}
-.brain{grid-area:b;position:relative;z-index:1;justify-self:center;width:220px}
-.brain svg{width:100%;display:block;filter:drop-shadow(0 8px 30px rgba(74,144,217,.25))}
-.syn{animation:syn 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes syn{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.hub-l{grid-area:l;display:grid;gap:22px;justify-items:end}
-.hub-r{grid-area:r;display:grid;gap:22px;justify-items:start}
-.hub-b{grid-area:e;display:grid;justify-items:center}
-.node{position:relative;z-index:1;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;text-decoration:none;color:var(--ink);min-width:200px;transition:border-color .2s,transform .2s}
-.node:hover{border-color:var(--blue);transform:translateY(-2px)}
-.node .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(74,144,217,.15);color:var(--blue);font-size:18px;flex:none}
-.node .nt{display:grid;line-height:1.2}
-.node b{font-weight:600;font-size:15px}
-.node small{color:var(--mut);font-size:12.5px}
-.node.busy{border-color:var(--warn)}
-.node.busy .ic{background:rgba(245,181,74,.15);color:var(--warn)}
-.node.alerta small{color:var(--warn)}
-
-/* ── Secciones ── */
-.wrap{max-width:1240px;margin:0 auto;padding:16px 20px 60px;display:grid;gap:22px}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0;scroll-margin-top:16px}
-.sec-h{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
-.sec-h h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}
-.sec-h .sub{color:var(--mut);font-size:13px}
-.sec-h .btn-g{margin-left:auto}
-.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
-.stack{display:grid;gap:22px;min-width:0}
-.vacio{color:var(--mut);font-size:14px;margin:6px 0}
 
 /* ── Compositor ── */
 .cmp{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:border-color .15s}
@@ -206,30 +233,68 @@ button{cursor:pointer}
 .lib li small{color:var(--mut);margin-left:auto;font-size:12px;white-space:nowrap}
 .lib li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ── Tablet y móvil ── */
-@media (max-width:1000px){
-  .duo{grid-template-columns:1fr}
-  .hub{grid-template-columns:1fr 1fr;grid-template-areas:"b b" "l r" "e e";margin-top:-90px;gap:14px}
-  .brain{width:170px}
-  .hub-l,.hub-r{justify-items:stretch;gap:12px}
-  .node{min-width:0}
+
+/* Ajustes del tablero en la columna de tareas (más estrecha) */
+.tasks .board{grid-template-columns:1fr;gap:8px}
+.tasks .tcard{padding:11px 12px;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.tasks .tav{width:36px;height:36px;font-size:13px;border-radius:10px;grid-row:span 2}
+.tasks .tcard .tt{font-size:13.5px;padding-right:28px}
+.tasks .tcard .cl{margin-top:0}
+.tasks .tcard .chk{top:50%;transform:translateY(-50%)}
+.tasks .tcard .x{bottom:4px;right:44px}
+.tasks .done-h{margin-top:14px}
+.tasks .add input{padding:8px 12px}
+.mails{grid-template-columns:1fr 1fr}
+
+/* Pantallas medianas */
+@media (max-width:1250px){
+  .dash{grid-template-columns:minmax(240px,24vw) 170px minmax(0,1fr);gap:14px}
+  .brain{width:160px}
+  .pane{height:118px}
 }
-@media (max-width:700px){
+@media (max-height:760px) and (min-width:901px){
+  .pane{height:108px}
+  .pane .mini .big{font-size:20px}
+}
+
+/* Móvil: una columna con scroll; cerebro arriba, partes, y tareas */
+@media (max-width:900px){
+  :root{--head:64px}
+  .sh-brand{font-size:22px}
+  .sh-title{display:none}
+  .agente{max-width:46vw;font-size:12px;padding:6px 10px}
+  .dash{height:auto;grid-template-columns:1fr;padding:8px 12px 40px;gap:14px}
+  .lines{display:none}
+  .brain-col{flex-direction:row;gap:14px;justify-content:flex-start}
+  .brain{width:90px}
+  .brain-txt{text-align:left;max-width:none}
+  .stage{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pane{height:96px}
+  .pane .box-h{padding:10px 10px 4px;gap:6px}
+  .pane:not(.activo) .box-h h2{font-size:13px}
+  .pane .box-h .ic{width:26px;height:26px;font-size:13px}
+  .pane .mini{padding:0 10px 10px;font-size:11.5px}
+  .pane .mini .big{font-size:18px}
+  .pane .mini .l1,.pane .mini .l2{display:none}
+  .pane.activo{min-height:60vh}
+  .pane.activo .full{overflow:visible}
   .mails{grid-template-columns:1fr}
-  .sh-bar{top:10px;right:10px}
-  .agente{max-width:52vw;font-size:12px}
-  .sh-in{min-height:200px;padding-top:56px}
-  .node{padding:6px 12px 6px 6px;gap:8px}
-  .node .ic{width:34px;height:34px;font-size:15px}
-  .node b{font-size:14px}
-  .wrap{padding:12px 12px 50px}
-  .sec{padding:16px}
-  .board{grid-template-columns:1fr 1fr;gap:8px}
-  .tcard{grid-template-columns:1fr;padding:12px;gap:8px}
-  .tav{width:32px;height:32px;font-size:12.5px;border-radius:9px}
-  .tcard .tt{font-size:13.5px;padding-right:0}
-  .tcard .cl,.tcard .ia{grid-column:1;margin-top:-4px}
-  .tcard .chk{right:10px;top:10px}
-  .tcard .x{opacity:1;position:static;justify-self:start;padding:0;font-size:11.5px}
-  .add{flex-wrap:wrap}.add .cli{flex:1}
+  .brain-col{order:0}.stage{order:1}.tasks{order:2}
+  .brain-txt{order:1}
+  .sh-in{gap:10px;padding:0 12px}
+  .agente{max-width:40vw}
+  .sh-out{padding:6px 12px}
+  .pane{grid-row:1}
+  .pane.activo{grid-row:2}
+  .pane:not(.activo) .box-h{flex-wrap:nowrap}
+  .pane:not(.activo) .box-h .ic{display:none}
+  .sh-brand{white-space:nowrap}
+  .tasks .scroll{max-height:62vh}
+  .tasks .board{grid-template-columns:1fr 1fr;gap:8px}
+  .tasks .tcard{grid-template-columns:1fr;gap:6px;padding:11px}
+  .tasks .tav{width:30px;height:30px;font-size:12px;grid-row:auto}
+  .tasks .tcard .tt{font-size:13px;padding-right:0}
+  .tasks .tcard .cl{grid-column:1}
+  .tasks .tcard .chk{top:10px;right:10px;transform:none}
+  .tasks .tcard .x{position:static;opacity:1;justify-self:start;padding:0;font-size:11px}
 }
