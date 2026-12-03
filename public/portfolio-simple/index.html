@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
 <title>Portfolio · Pol Morera</title>
-<meta name="description" content="Tres vídeos de Pol Morera, creador UGC, y el reto que había detrás de cada uno.">
+<meta name="description" content="Cuatro vídeos de Pol Morera, creador UGC, y el reto que había detrás de cada uno.">
 <link rel="canonical" href="https://polmorera.es/portfolio-simple/">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +63,11 @@ h1, h2, h3{text-wrap:balance}
 .frame{position:relative; width:min(100%, 340px); aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#0b1622;
   box-shadow:0 18px 40px rgba(6,20,40,.45); outline:2px solid rgba(255,255,255,.18); outline-offset:-2px}
 .frame video{width:100%; height:100%; object-fit:cover; background:#0b1622}
+/* Vídeo horizontal: ocupa todo el ancho de la tarjeta y el texto va debajo */
+.work.wide{grid-template-columns:1fr}
+.work.wide .frame{width:100%; max-width:960px; aspect-ratio:16/9}
+.work.wide .text{display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:18px clamp(24px, 4vw, 56px); align-items:start}
+.work.wide .text .col{display:flex; flex-direction:column; gap:18px; min-width:0}
 .play{position:absolute; inset:0; border:0; padding:0; background:linear-gradient(0deg, rgba(13,27,42,.55) 0%, rgba(13,27,42,0) 45%); cursor:pointer;
   display:flex; align-items:flex-end; justify-content:flex-start; color:#fff; font:600 15px/1 Poppins, sans-serif}
 .play span{display:flex; align-items:center; gap:10px; margin:18px; background:rgba(13,27,42,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
@@ -108,6 +113,7 @@ h1, h2, h3{text-wrap:balance}
   .work, .work.flip{grid-template-columns:1fr}
   .work.flip .media{order:0}
   .frame{width:min(100%, 320px)}
+  .work.wide .text{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion: reduce){
   .cta, .cta svg, .play span{transition:none}
@@ -122,7 +128,7 @@ h1, h2, h3{text-wrap:balance}
   <div class="wrap sh-in">
     <span class="eyebrow">Creador UGC · Portfolio</span>
     <a class="brand" href="https://polmorera.es/">Pol Morera</a>
-    <p class="sh-sub">Tres vídeos y <b>el reto que había detrás</b> de cada uno.</p>
+    <p class="sh-sub">Cuatro vídeos y <b>el reto que había detrás</b> de cada uno.</p>
     <a class="cta" href="https://polmorera.es/">Mira todo el trabajo
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
@@ -131,23 +137,47 @@ h1, h2, h3{text-wrap:balance}
 <main class="wrap">
   <section class="intro" aria-labelledby="t-intro">
     <span class="eyebrow">Selección</span>
-    <h2 id="t-intro">Tres vídeos, <span class="hl">tres retos</span> muy distintos.</h2>
+    <h2 id="t-intro">Cuatro vídeos, <span class="hl">cuatro retos</span> muy distintos.</h2>
   </section>
 
   <div class="works">
 
-    <!-- 01 · Reactiva Online -->
-    <article class="work" aria-labelledby="t-reactiva">
+    <!-- 01 · EsTool (horizontal, oficinas) -->
+    <article class="work wide" aria-labelledby="t-estool">
       <div class="media">
         <div class="frame">
           <span class="badge">01</span>
+          <video preload="none" playsinline poster="https://media.polmorera.es/thumbs/estoolweb-v6-960.webp" aria-label="Vídeo horizontal para EsTool grabado en unas oficinas">
+            <source src="https://media.polmorera.es/v720/estoolweb-v6-web.mp4" type="video/mp4"></video>
+          <button class="play" type="button" aria-label="Reproducir el vídeo de EsTool"><span><i><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg></i>Ver vídeo</span></button>
+        </div>
+      </div>
+      <div class="text">
+        <div class="col">
+          <div class="meta"><span class="num">01</span><span class="who"><b>EsTool</b><span>Software B2B · Vídeo horizontal</span></span></div>
+          <h3 id="t-estool">Presentar un software a profesionales, desde una oficina.</h3>
+        </div>
+        <div class="col">
+          <p class="reto"><b>El reto</b>Explicar a gestorías una plataforma de facturación y gestión, con la normativa de Verifactu de fondo, de forma clara y con la seriedad que pide un público profesional.</p>
+          <p class="body">Grabado en horizontal, con unas oficinas reales detrás, para su web y sus presentaciones. Hablo como alguien del sector y voy enseñando el producto en pantalla, función a función, sin perder el tono cercano.</p>
+          <ul class="tags"><li>Formato 16:9</li><li>Oficinas reales</li><li>Público profesional</li></ul>
+          <a class="dl" href="https://media.polmorera.es/estoolweb-v6-web.mp4" download="Pol-Morera-EsTool.mp4" data-name="Pol-Morera-EsTool.mp4" aria-label="Descargar el vídeo de EsTool (MP4, 24 MB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Descargar vídeo</span><small>MP4 · 24 MB</small></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 · Reactiva Online -->
+    <article class="work flip" aria-labelledby="t-reactiva">
+      <div class="media">
+        <div class="frame">
+          <span class="badge">02</span>
           <video preload="none" playsinline poster="https://media.polmorera.es/portfolio-simple/reactiva-caso-real-poster.webp" aria-label="Vídeo testimonial para Reactiva Online">
             <source src="https://media.polmorera.es/portfolio-simple/reactiva-caso-real.mp4" type="video/mp4"></video>
           <button class="play" type="button" aria-label="Reproducir el vídeo de Reactiva Online"><span><i><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg></i>Ver vídeo</span></button>
         </div>
       </div>
       <div class="text">
-        <div class="meta"><span class="num">01</span><span class="who"><b>Reactiva Online</b><span>Testimonial · Caso real</span></span></div>
+        <div class="meta"><span class="num">02</span><span class="who"><b>Reactiva Online</b><span>Testimonial · Caso real</span></span></div>
         <h3 id="t-reactiva">Contar un caso real en primera persona.</h3>
         <p class="reto"><b>El reto</b>Explicar un caso de éxito como si fuera parte del equipo que lo hizo posible, de forma cercana y creíble, sin que suene a anuncio.</p>
         <p class="body">Hablo en primera persona del plural, como alguien que ha vivido el proceso: cómo estaba la empresa antes, qué montamos y qué resultados tiene hoy. Un guion de unos 40 segundos con un gancho fuerte al principio, los datos en pantalla y una llamada a la acción clara al final.</p>
@@ -156,18 +186,18 @@ h1, h2, h3{text-wrap:balance}
       </div>
     </article>
 
-    <!-- 02 · AXA -->
-    <article class="work flip" aria-labelledby="t-axa">
+    <!-- 03 · AXA -->
+    <article class="work" aria-labelledby="t-axa">
       <div class="media">
         <div class="frame">
-          <span class="badge">02</span>
+          <span class="badge">03</span>
           <video preload="none" playsinline poster="https://media.polmorera.es/portfolio-simple/axa-seguro-viaje-poster.webp" aria-label="Vídeo para AXA respondiendo dudas sobre el seguro de viaje">
             <source src="https://media.polmorera.es/portfolio-simple/axa-seguro-viaje.mp4" type="video/mp4"></video>
           <button class="play" type="button" aria-label="Reproducir el vídeo de AXA"><span><i><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg></i>Ver vídeo</span></button>
         </div>
       </div>
       <div class="text">
-        <div class="meta"><span class="num">02</span><span class="who"><b>AXA</b><span>Experto · Respuesta a comentarios</span></span></div>
+        <div class="meta"><span class="num">03</span><span class="who"><b>AXA</b><span>Experto · Respuesta a comentarios</span></span></div>
         <h3 id="t-axa">Explicar algo técnico con criterio y cercanía.</h3>
         <p class="reto"><b>El reto</b>Responder dudas reales de clientes sobre coberturas de seguro como lo haría un experto, con seguridad y sin perder el tono cercano.</p>
         <p class="body">Grabado en un despacho, cada bloque arranca con un comentario real y lo respondo con el conocimiento de alguien del oficio: qué cubre, qué no y por qué importa. Información concreta, explicada de forma sencilla para que se entienda a la primera.</p>
@@ -176,18 +206,18 @@ h1, h2, h3{text-wrap:balance}
       </div>
     </article>
 
-    <!-- 03 · El Método Rico -->
-    <article class="work" aria-labelledby="t-metodo">
+    <!-- 04 · El Método Rico -->
+    <article class="work flip" aria-labelledby="t-metodo">
       <div class="media">
         <div class="frame">
-          <span class="badge">03</span>
+          <span class="badge">04</span>
           <video preload="none" playsinline poster="https://media.polmorera.es/portfolio-simple/metodo-rico-poster.webp" aria-label="Vídeo para El Método Rico grabado en un evento">
             <source src="https://media.polmorera.es/portfolio-simple/metodo-rico.mp4" type="video/mp4"></video>
           <button class="play" type="button" aria-label="Reproducir el vídeo de El Método Rico"><span><i><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg></i>Ver vídeo</span></button>
         </div>
       </div>
       <div class="text">
-        <div class="meta"><span class="num">03</span><span class="who"><b>El Método Rico</b><span>Paid media · Variantes de gancho</span></span></div>
+        <div class="meta"><span class="num">04</span><span class="who"><b>El Método Rico</b><span>Paid media · Variantes de gancho</span></span></div>
         <h3 id="t-metodo">Un concepto, varios ganchos.</h3>
         <p class="reto"><b>El reto</b>Grabar en un espacio real, un evento con más de 600 personas, y transmitir autoridad y criterio en pocos segundos.</p>
         <p class="body">Es una de las variantes de un mismo concepto: el cuerpo del vídeo se mantiene y cambian el gancho y el cierre, para que la marca pueda probar qué versión funciona mejor. Estoy acostumbrado a grabar así, con varios hooks por guion.</p>
