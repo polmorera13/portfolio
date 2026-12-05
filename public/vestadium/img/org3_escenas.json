@@ -10,28 +10,28 @@
     {
       "id": "org3_v1_h1",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:855px;left:-148px;top:120px",
-      "fundido": { "top": 90, "alto": 70 },
-      "tituloTop": 40,
-      "titulo": "<div style='font-weight:700;font-size:30px;letter-spacing:.01em'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>MI CLUB ACABA DE<br><span style='background:#CCFF03;padding:0 10px'>MANDARME ESTO.</span></div>",
+      "fotoCss": "width:1000px;left:-230px;top:160px",
+      "fundido": { "top": 140, "alto": 70 },
+      "tituloTop": 48,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:46px;line-height:1.02;margin-top:10px'>HE CONSTRUIDO<br><span style='background:#CCFF03;padding:0 10px'>ESTO.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
-      "subTop": 660,
-      "sub": "Pol en el sofá, mira el móvil. Se abre la <b>notificación de Vestadium:</b> «proyecto completado».",
+      "subTop": 680,
+      "sub": "Pol delante de una <b>instalación nueva del club</b> (vestuarios, grada, campo). Plano abierto, cámara baja.",
       "chipTop": 820,
-      "chip": "SOFÁ · MOSTRANDO NOTIFICACIÓN"
+      "chip": "ESTADIO · PLANO ABIERTO"
     },
     {
       "id": "org3_v1_h2",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:1000px;left:-230px;top:160px",
-      "fundido": { "top": 140, "alto": 70 },
+      "fotoCss": "width:1050px;left:-240px;top:170px",
+      "fundido": { "top": 150, "alto": 70 },
       "tituloTop": 50,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>ESTA PARED<br><span style='background:#CCFF03;padding:0 10px'>LA HE PAGADO YO.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:44px;line-height:1.02;margin-top:10px'>HACE UN AÑO<br><span style='background:#CCFF03;padding:0 10px'>NO EXISTÍA.</span></div>",
       "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "Plano abierto en una <b>instalación real del club</b> (vestuarios, campo, grada). Pol la señala.",
+      "subTop": 680,
+      "sub": "Pol en el estadio, <b>cámara en mano</b>. Señala la instalación nueva como quien enseña una obra terminada.",
       "chipTop": 820,
-      "chip": "INSTALACIÓN DEL CLUB · SEÑALA"
+      "chip": "ESTADIO · SEÑALA · CÁMARA EN MANO"
     },
     {
       "id": "org3_v1_h3",
@@ -39,25 +39,25 @@
       "fotoCss": "width:900px;left:-170px;top:130px",
       "fundido": { "top": 110, "alto": 60 },
       "tituloTop": 44,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>CUANDO MI CLUB GANA,<br><span style='background:#CCFF03;padding:0 10px'>YO TAMBIÉN.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.04;margin-top:10px'>EL DÍA QUE ME<br><span style='background:#CCFF03;padding:0 10px'>SONÓ EL MÓVIL.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "En casa con la <b>bufanda del club</b>. Se encoge de hombros y se sonríe: «ya no es solo un grito».",
+      "subTop": 680,
+      "sub": "Pol de camino al estadio, <b>móvil en la mano</b>. Mira la pantalla de refilón, no la enseña a cámara.",
       "chipTop": 820,
-      "chip": "CASA · BUFANDA · CERCANO"
+      "chip": "CALLE AL ESTADIO · MÓVIL DE REFILÓN"
     },
     {
       "id": "org3_v1_e1",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:900px;left:-170px;top:140px",
-      "fundido": { "top": 120, "alto": 60 },
+      "fotoCss": "width:1050px;left:-240px;top:170px",
+      "fundido": { "top": 150, "alto": 70 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · SOFÁ</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · LLEGADA AL ESTADIO</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>1</text>",
-      "subTop": 640,
-      "sub": "En el sofá con un café. Mira el móvil, se le ilumina la cara: ha llegado una notificación de <b>Vestadium</b>.",
+      "subTop": 660,
+      "sub": "Camina por la calle hacia el estadio, cámara en mano. <b>Plano abierto.</b> Ritmo tranquilo.",
       "chipTop": 820,
-      "chip": "SOFÁ · PRIMER PLANO DEL MÓVIL"
+      "chip": "ESTADIO · ANDANDO"
     },
     {
       "id": "org3_v1_e2",
@@ -65,51 +65,51 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · APP</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · DELANTE DE LA OBRA</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>2</text>",
-      "subTop": 630,
-      "sub": "Abre la app. Entra al <b>proyecto que apoyó</b> (ej.: vestuarios nuevos). Enseña por encima del hombro cuánto puso y en qué fase está.",
+      "subTop": 660,
+      "sub": "Se para delante de la instalación nueva. La mira. <b>Voz en off</b>: «Hace un año aquí no había nada.»",
       "chipTop": 820,
-      "chip": "SOBRE EL HOMBRO · PANTALLA DE APP"
+      "chip": "ESTADIO · PLANO MEDIO"
     },
     {
       "id": "org3_v1_e3",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:1050px;left:-240px;top:170px",
-      "fundido": { "top": 150, "alto": 70 },
-      "tituloTop": 52,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · CALLE / CLUB</div>",
+      "fotoCss": "width:900px;left:-170px;top:140px",
+      "fundido": { "top": 120, "alto": 60 },
+      "tituloTop": 48,
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · EL MÓVIL</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>3</text>",
-      "subTop": 640,
-      "sub": "Cámara en mano, se acerca andando a una <b>instalación del club</b>. La señala. «Esto lo he levantado yo también.»",
+      "subTop": 660,
+      "sub": "Saca el móvil. <b>Notificación de refilón</b>, no la lee en alto. Se la guarda y sigue andando.",
       "chipTop": 820,
-      "chip": "CÁMARA EN MANO · ANDANDO"
+      "chip": "MÓVIL · RÁPIDO Y NATURAL"
     },
     {
       "id": "org3_v1_e4",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:900px;left:-170px;top:140px",
-      "fundido": { "top": 120, "alto": 60 },
-      "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · APP</div>",
+      "fotoCss": "width:855px;left:-148px;top:120px",
+      "fundido": { "top": 100, "alto": 60 },
+      "tituloTop": 46,
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · CERCA</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>4</text>",
-      "subTop": 640,
-      "sub": "Vuelve a casa. Entra a la app, ve la <b>pantalla de resumen</b> del proyecto: lo que se ha liquidado según las condiciones del token.",
+      "subTop": 660,
+      "sub": "Plano cercano, a cámara. <b>«No me va a cambiar la vida. Pero me cambió la relación con el club.»</b>",
       "chipTop": 820,
-      "chip": "SALA · PANTALLA DE APP"
+      "chip": "PLANO CERRADO · TRANQUILO"
     },
     {
       "id": "org3_v1_e5",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:855px;left:-148px;top:120px",
-      "fundido": { "top": 100, "alto": 60 },
-      "tituloTop": 46,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>CIERRE · CASA</div>",
+      "fotoCss": "width:1050px;left:-240px;top:170px",
+      "fundido": { "top": 150, "alto": 70 },
+      "tituloTop": 48,
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>CIERRE · SELFIE CON ESTADIO</div>",
       "svg": "<rect x='30' y='120' width='140' height='70' rx='14' fill='#CCFF03'/><text x='100' y='168' font-family='Montserrat' font-weight='900' font-size='28' fill='#1C1C1B' text-anchor='middle'>CIERRE</text>",
-      "subTop": 640,
-      "sub": "Selfie con la bufanda. A cámara: <b>«¿Qué proyecto querrías que sacara tu club? Te leo abajo.»</b>",
+      "subTop": 660,
+      "sub": "Selfie <b>con el estadio detrás</b>. «¿Dónde querríais ver vuestro nombre? Te leo.»",
       "chipTop": 820,
-      "chip": "SELFIE · CTA A COMENTARIOS"
+      "chip": "SELFIE · ESTADIO DE FONDO"
     },
     {
       "id": "org3_v2_h1",
@@ -117,12 +117,12 @@
       "fotoCss": "width:900px;left:-170px;top:130px",
       "fundido": { "top": 110, "alto": 60 },
       "tituloTop": 44,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>480 € AL AÑO<br><span style='background:#CCFF03;padding:0 10px'>EN SER DEL CLUB.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>BUSCABA DÓNDE<br><span style='background:#CCFF03;padding:0 10px'>AMPLIAR CARTERA.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
       "subTop": 680,
-      "sub": "En la mesa, con una <b>lista en papel</b> (abono, camiseta, desplazamientos). Suma con la calculadora del móvil.",
+      "sub": "En el <b>escritorio de casa con el portátil abierto</b>. Pantalla de inversión genérica. Tono confidente.",
       "chipTop": 820,
-      "chip": "MESA · LISTA + CALCULADORA"
+      "chip": "ESCRITORIO · PORTÁTIL"
     },
     {
       "id": "org3_v2_h2",
@@ -130,12 +130,12 @@
       "fotoCss": "width:1000px;left:-230px;top:160px",
       "fundido": { "top": 140, "alto": 70 },
       "tituloTop": 50,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>LA CERVEZA DEL DESCANSO<br><span style='background:#CCFF03;padding:0 10px'>VALE UN TOKEN.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.04;margin-top:10px'>EL MEJOR SITIO:<br><span style='background:#CCFF03;padding:0 10px'>EL DE MI CLUB.</span></div>",
       "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "En la barra de un bar, con la cerveza. A cámara: <b>lo que te cuesta una caña, vale un token del proyecto nuevo.</b>",
+      "subTop": 680,
+      "sub": "En el sofá, tranquilo. Plano medio. Como quien <b>le cuenta a un amigo</b> algo que ha descubierto.",
       "chipTop": 820,
-      "chip": "BAR · BARRA · CERVEZA"
+      "chip": "SOFÁ · PLANO MEDIO"
     },
     {
       "id": "org3_v2_h3",
@@ -143,12 +143,12 @@
       "fotoCss": "width:855px;left:-148px;top:120px",
       "fundido": { "top": 100, "alto": 60 },
       "tituloTop": 44,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>LA CAMISETA NUEVA<br><span style='background:#CCFF03;padding:0 10px'>O LA CANTERA.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.04;margin-top:10px'>DEJÉ DE PONER<br><span style='background:#CCFF03;padding:0 10px'>EN LO QUE NO ENTIENDO.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "En casa, con la <b>camiseta nueva del club en la mano</b>. Mira la etiqueta del precio. Mira a cámara.",
+      "subTop": 680,
+      "sub": "Plano cercano. Mira a cámara, directo. <b>Honesto, sin postureo.</b>",
       "chipTop": 820,
-      "chip": "CASA · CAMISETA EN LA MANO"
+      "chip": "PLANO CERRADO · HONESTO"
     },
     {
       "id": "org3_v2_e1",
@@ -156,12 +156,12 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · MESA</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · ESCRITORIO</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>1</text>",
-      "subTop": 640,
-      "sub": "Papel y boli: <b>abono 180, camiseta 95, desplazamientos 150, bares 55.</b> Suma: 480 €.",
+      "subTop": 660,
+      "sub": "Escritorio, <b>portátil abierto con una app de bolsa genérica</b>. VO: «Llevaba meses mirando dónde meter una parte.»",
       "chipTop": 820,
-      "chip": "MESA · PLANO CENITAL DEL PAPEL"
+      "chip": "ESCRITORIO · PANTALLA DE BOLSA"
     },
     {
       "id": "org3_v2_e2",
@@ -169,38 +169,38 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · SOFÁ</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · TRANSICIÓN</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>2</text>",
-      "subTop": 640,
-      "sub": "A cámara: <b>«¿Y qué me llevo? Un grito, un abrazo, un disgusto cada tres semanas. Nada que vuelva a mi bolsillo.»</b>",
+      "subTop": 660,
+      "sub": "Deja el portátil. Coge el <b>móvil</b>. Se ve pasar la pantalla de Vestadium, sin fijar. «Y un día mi club abrió esto.»",
       "chipTop": 820,
-      "chip": "SOFÁ · PLANO MEDIO"
+      "chip": "MÓVIL · PANTALLA DE PASO"
     },
     {
       "id": "org3_v2_e3",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:900px;left:-170px;top:140px",
-      "fundido": { "top": 120, "alto": 60 },
+      "fotoCss": "width:855px;left:-148px;top:120px",
+      "fundido": { "top": 100, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · APP</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · CERCA</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>3</text>",
-      "subTop": 630,
-      "sub": "Abre la app de <b>Vestadium</b>. Entra al proyecto activo de su club. Se ve la pantalla: nombre, cuánto necesita, qué derechos da el token.",
+      "subTop": 660,
+      "sub": "Plano cercano. <b>«No es mucho. Es lo que me puedo permitir perder. Pero es mío.»</b>",
       "chipTop": 820,
-      "chip": "SOBRE EL HOMBRO · APP"
+      "chip": "PLANO CERRADO · TRANQUILO"
     },
     {
       "id": "org3_v2_e4",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:900px;left:-170px;top:140px",
-      "fundido": { "top": 120, "alto": 60 },
+      "fotoCss": "width:1050px;left:-240px;top:170px",
+      "fundido": { "top": 150, "alto": 70 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · DECISIÓN</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · PARTIDO</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>4</text>",
-      "subTop": 640,
-      "sub": "En la app, <b>pone 50 €</b>. La pantalla le confirma: tu token, los derechos económicos que recibes y cuándo.",
+      "subTop": 660,
+      "sub": "Imagen de un partido (archivo o grada). «Y cuando mi club crezca, yo también. <b>Aunque sea un poquito.</b>»",
       "chipTop": 820,
-      "chip": "PANTALLA · CONFIRMACIÓN"
+      "chip": "GRADA · AMBIENTE"
     },
     {
       "id": "org3_v2_e5",
@@ -210,10 +210,10 @@
       "tituloTop": 46,
       "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>CIERRE · CASA</div>",
       "svg": "<rect x='30' y='120' width='140' height='70' rx='14' fill='#CCFF03'/><text x='100' y='168' font-family='Montserrat' font-weight='900' font-size='28' fill='#1C1C1B' text-anchor='middle'>CIERRE</text>",
-      "subTop": 640,
-      "sub": "Selfie con la bufanda. <b>«Mismo dinero. Otra historia. Y encima, sigo yendo al estadio.»</b>",
+      "subTop": 660,
+      "sub": "Selfie en casa. <b>«¿Vosotros dónde ampliaríais vuestra cartera si pudierais elegir?»</b>",
       "chipTop": 820,
-      "chip": "SELFIE · CTA FINAL"
+      "chip": "SELFIE · CTA"
     },
     {
       "id": "org3_v3_h1",
@@ -221,12 +221,12 @@
       "fotoCss": "width:900px;left:-170px;top:130px",
       "fundido": { "top": 110, "alto": 60 },
       "tituloTop": 44,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>MI CLUB SACÓ PROYECTO.<br><span style='background:#CCFF03;padding:0 10px'>MIRO ESTO PRIMERO.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>MIRO TRES COSAS.<br><span style='background:#CCFF03;padding:0 10px'>SIEMPRE.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
       "subTop": 680,
-      "sub": "En el escritorio, con el móvil. <b>Abre la app</b> y empieza a mirarla con la cámara por encima del hombro.",
+      "sub": "En el escritorio, tono tranquilo. «Antes de meter un euro en algo, miro tres cosas. Si no cumple las tres, <b>no entro.</b>»",
       "chipTop": 820,
-      "chip": "ESCRITORIO · MÓVIL + APP"
+      "chip": "ESCRITORIO · CONFIDENTE"
     },
     {
       "id": "org3_v3_h2",
@@ -234,12 +234,12 @@
       "fotoCss": "width:1000px;left:-230px;top:160px",
       "fundido": { "top": 140, "alto": 70 },
       "tituloTop": 50,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>NO INVIERTO A CIEGAS.<br><span style='background:#CCFF03;padding:0 10px'>NI EN MI CLUB.</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.04;margin-top:10px'>POR QUÉ PUSE DINERO<br><span style='background:#CCFF03;padding:0 10px'>EN MI CLUB.</span></div>",
       "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "En el sofá, mirando a cámara. Gesto honesto, directo. «Te enseño cómo lo <b>decido yo.</b>»",
+      "subTop": 680,
+      "sub": "En el sofá, cercano. <b>«Me preguntan mucho esto. Te lo cuento como se lo cuento a los míos.»</b>",
       "chipTop": 820,
-      "chip": "SOFÁ · PLANO MEDIO"
+      "chip": "SOFÁ · COMO A UN AMIGO"
     },
     {
       "id": "org3_v3_h3",
@@ -247,12 +247,12 @@
       "fotoCss": "width:855px;left:-148px;top:120px",
       "fundido": { "top": 100, "alto": 60 },
       "tituloTop": 44,
-      "titulo": "<div style='font-weight:700;font-size:30px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:38px;line-height:1.08;margin-top:8px'>¿DUDAS SI APOYAR<br><span style='background:#CCFF03;padding:0 10px'>EL PROYECTO?</span></div>",
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>DISTINTO A TODO<br><span style='background:#CCFF03;padding:0 10px'>LO QUE PROBÉ.</span></div>",
       "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
-      "subTop": 670,
-      "sub": "En casa, cámara en mano. «Te enseño <b>las cuatro cosas</b> que miro antes de poner un euro.»",
+      "subTop": 680,
+      "sub": "Plano medio. <b>«Llevo años invirtiendo poco a poco. Esto es diferente.»</b>",
       "chipTop": 820,
-      "chip": "CASA · CÁMARA EN MANO"
+      "chip": "PLANO MEDIO · TRANQUILO"
     },
     {
       "id": "org3_v3_e1",
@@ -260,12 +260,12 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · APP</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 1 · UNA</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>1</text>",
-      "subTop": 630,
-      "sub": "Abre la app. En el listado de proyectos, <b>busca el de su club</b>. Lo toca.",
+      "subTop": 660,
+      "sub": "«Uno: <b>para qué piden el dinero.</b> Si no lo entiendo en dos frases, no pongo nada.»",
       "chipTop": 820,
-      "chip": "SOBRE EL HOMBRO · LISTADO"
+      "chip": "ESCRITORIO · TRANQUILO"
     },
     {
       "id": "org3_v3_e2",
@@ -273,25 +273,25 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · WHITE PAPER</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 2 · DOS</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>2</text>",
-      "subTop": 630,
-      "sub": "Abre el <b>white paper desde la app</b>. Señala: «para qué piden el dinero. Esto lo leo sí o sí.»",
+      "subTop": 660,
+      "sub": "«Dos: <b>qué recibo yo y cuándo.</b> Tiene que estar escrito antes de entrar, no después.»",
       "chipTop": 820,
-      "chip": "MÓVIL · DOCUMENTO"
+      "chip": "PLANO MEDIO"
     },
     {
       "id": "org3_v3_e3",
       "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
-      "fotoCss": "width:900px;left:-170px;top:140px",
-      "fundido": { "top": 120, "alto": 60 },
+      "fotoCss": "width:855px;left:-148px;top:120px",
+      "fundido": { "top": 100, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · DETALLE DEL TOKEN</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 3 · TRES</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>3</text>",
-      "subTop": 630,
-      "sub": "En la ficha del proyecto: <b>cuánto necesito poner y qué derechos me da cada token</b>. Lo explica con el dedo.",
+      "subTop": 660,
+      "sub": "Plano cercano, serio. «Tres: <b>si lo pierdo, ¿puedo dormir?</b> Si la respuesta es no, no entro. Punto.»",
       "chipTop": 820,
-      "chip": "MÓVIL · FICHA DEL PROYECTO"
+      "chip": "PLANO CERRADO · SERIO"
     },
     {
       "id": "org3_v3_e4",
@@ -299,12 +299,12 @@
       "fotoCss": "width:900px;left:-170px;top:140px",
       "fundido": { "top": 120, "alto": 60 },
       "tituloTop": 48,
-      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · RIESGO</div>",
+      "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>ESCENA 4 · EL CIERRE</div>",
       "svg": "<rect x='30' y='120' width='70' height='70' rx='14' fill='#CCFF03'/><text x='65' y='168' font-family='Montserrat' font-weight='900' font-size='36' fill='#1C1C1B' text-anchor='middle'>4</text>",
-      "subTop": 640,
-      "sub": "Mira a cámara, serio. <b>«También se puede perder. Por eso solo pongo lo que me puedo permitir.»</b>",
+      "subTop": 660,
+      "sub": "Móvil <b>de refilón</b>, sin enseñar pantalla. «Las tres me cuadraron. Por eso entré en el proyecto de mi club. Nada más.»",
       "chipTop": 820,
-      "chip": "PLANO MEDIO · HONESTO"
+      "chip": "MÓVIL EN LA MANO · SIN DETALLE"
     },
     {
       "id": "org3_v3_e5",
@@ -314,8 +314,8 @@
       "tituloTop": 46,
       "titulo": "<div style='font-weight:700;font-size:28px;letter-spacing:.06em'>CIERRE · SELFIE</div>",
       "svg": "<rect x='30' y='120' width='140' height='70' rx='14' fill='#CCFF03'/><text x='100' y='168' font-family='Montserrat' font-weight='900' font-size='28' fill='#1C1C1B' text-anchor='middle'>CIERRE</text>",
-      "subTop": 640,
-      "sub": "Selfie: <b>«No invierto a ciegas. Invierto en lo mío. Y eso es lo que cambia.»</b>",
+      "subTop": 660,
+      "sub": "Selfie. <b>«¿Qué miras tú antes de poner un euro en algo? Te leo.»</b>",
       "chipTop": 820,
       "chip": "SELFIE · CTA FINAL"
     }
