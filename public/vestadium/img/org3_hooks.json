@@ -1,0 +1,128 @@
+{
+  "marca": {
+    "hi": "#CCFF03",
+    "ink": "#1C1C1B",
+    "fondo": "#ECECE9",
+    "fuenteCss": "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=block",
+    "fuente": "Montserrat"
+  },
+  "escenas": [
+    {
+      "id": "org3_v1_h1",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:1000px;left:-230px;top:160px",
+      "fundido": { "top": 140, "alto": 70 },
+      "tituloTop": 48,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A · V1</div><div style='display:inline-block;font-weight:900;font-size:50px;line-height:1.02;margin-top:10px'>HE CONSTRUIDO<br><span style='background:#CCFF03;padding:0 10px'>ESTO.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V1 · <b>Pertenencia.</b> Pol delante de una instalación nueva del club. Plano abierto, cámara baja.",
+      "chipTop": 820,
+      "chip": "ESTADIO · PLANO ABIERTO"
+    },
+    {
+      "id": "org3_v1_h2",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:1050px;left:-240px;top:170px",
+      "fundido": { "top": 150, "alto": 70 },
+      "tituloTop": 50,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B · V1</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.02;margin-top:10px'>HACE UN AÑO<br>ESTO NO EXISTÍA. HOY<br><span style='background:#CCFF03;padding:0 10px'>LLEVA MI NOMBRE.</span></div>",
+      "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
+      "subTop": 700,
+      "sub": "V1 · Pertenencia. <b>Señala la obra</b> como quien enseña algo suyo.",
+      "chipTop": 820,
+      "chip": "ESTADIO · SEÑALA"
+    },
+    {
+      "id": "org3_v1_h3",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:900px;left:-170px;top:130px",
+      "fundido": { "top": 110, "alto": 60 },
+      "tituloTop": 44,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C · V1</div><div style='display:inline-block;font-weight:900;font-size:46px;line-height:1.02;margin-top:10px'>NO SOY SOCIO.<br><span style='background:#CCFF03;padding:0 10px'>SOY INVERSOR.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V1 · Pertenencia. En el estadio, <b>plano medio</b>. Directo, sin dramatismo.",
+      "chipTop": 820,
+      "chip": "ESTADIO · PLANO MEDIO"
+    },
+    {
+      "id": "org3_v2_h1",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:900px;left:-170px;top:130px",
+      "fundido": { "top": 110, "alto": 60 },
+      "tituloTop": 44,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A · V2</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>BUSCABA DÓNDE<br><span style='background:#CCFF03;padding:0 10px'>AMPLIAR CARTERA.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V2 · <b>Descubrimiento.</b> En el escritorio, portátil con pantalla de inversión genérica.",
+      "chipTop": 820,
+      "chip": "ESCRITORIO · PORTÁTIL"
+    },
+    {
+      "id": "org3_v2_h2",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:1000px;left:-230px;top:160px",
+      "fundido": { "top": 140, "alto": 70 },
+      "tituloTop": 50,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B · V2</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>LO MEJOR DEL AÑO<br><span style='background:#CCFF03;padding:0 10px'>LO ABRIÓ MI CLUB.</span></div>",
+      "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V2 · Descubrimiento. En el sofá, tranquilo, como <b>le cuenta a un amigo</b>.",
+      "chipTop": 820,
+      "chip": "SOFÁ · PLANO MEDIO"
+    },
+    {
+      "id": "org3_v2_h3",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:855px;left:-148px;top:120px",
+      "fundido": { "top": 100, "alto": 60 },
+      "tituloTop": 44,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C · V2</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>EN VESTADIUM SÍ<br><span style='background:#CCFF03;padding:0 10px'>ENTIENDO EN QUÉ ENTRO.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V2 · Descubrimiento. Plano cercano, <b>honesto, sin postureo</b>.",
+      "chipTop": 820,
+      "chip": "PLANO CERRADO · HONESTO"
+    },
+    {
+      "id": "org3_v3_h1",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:900px;left:-170px;top:130px",
+      "fundido": { "top": 110, "alto": 60 },
+      "tituloTop": 44,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA A · V3</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>ANTES DE ENTRAR,<br>MIRO TRES COSAS.<br><span style='background:#CCFF03;padding:0 10px'>VESTADIUM LAS TIENE.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 730,
+      "sub": "V3 · <b>Criterio.</b> En el escritorio, tono tranquilo. Confidente.",
+      "chipTop": 850,
+      "chip": "ESCRITORIO · CONFIDENTE"
+    },
+    {
+      "id": "org3_v3_h2",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:1000px;left:-230px;top:160px",
+      "fundido": { "top": 140, "alto": 70 },
+      "tituloTop": 50,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA B · V3</div><div style='display:inline-block;font-weight:900;font-size:42px;line-height:1.04;margin-top:10px'>POR QUÉ INVERTÍ EN<br><span style='background:#CCFF03;padding:0 10px'>MI CLUB.</span></div>",
+      "svg": "<polygon points='318,18 398,18 382,232 540,40 540,130 362,330' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V3 · Criterio. En el sofá, cercano. <b>Como se lo cuenta a los suyos.</b>",
+      "chipTop": 820,
+      "chip": "SOFÁ · COMO A UN AMIGO"
+    },
+    {
+      "id": "org3_v3_h3",
+      "foto": "C:/Users/Pol/.claude/skills/propuesta-cliente/recursos/pol-estudio-camiseta-gris.jpg",
+      "fotoCss": "width:855px;left:-148px;top:120px",
+      "fundido": { "top": 100, "alto": 60 },
+      "tituloTop": 44,
+      "titulo": "<div style='font-weight:700;font-size:28px'>ENTRADA C · V3</div><div style='display:inline-block;font-weight:900;font-size:40px;line-height:1.04;margin-top:10px'>LA PRIMERA INVERSIÓN<br><span style='background:#CCFF03;padding:0 10px'>QUE CELEBRO.</span></div>",
+      "svg": "<polygon points='402,214 478,214 456,500 540,318 540,410 432,612' fill='#CCFF03'/>",
+      "subTop": 680,
+      "sub": "V3 · Criterio. Plano medio. <b>«Esto es distinto a todo lo que probé.»</b>",
+      "chipTop": 820,
+      "chip": "PLANO MEDIO · TRANQUILO"
+    }
+  ]
+}
