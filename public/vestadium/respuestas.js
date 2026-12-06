@@ -30,6 +30,7 @@
       if (k) sessionStorage.setItem('prop-k-' + CFG.slug, k);
       else k = sessionStorage.getItem('prop-k-' + CFG.slug);
     } catch (e) {}
+    if (!k && CFG.defaultKey) k = CFG.defaultKey;
     return k;
   }
   function getName() {
