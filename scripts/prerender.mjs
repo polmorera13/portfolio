@@ -238,7 +238,7 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(DIST, "robots.txt"),
   `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /vestadium\nDisallow: /wala\nDisallow: /reclamamos\nDisallow: /concepto-yoigo\nDisallow: /concepto-verisure
-Disallow: /concepto-innobative\nDisallow: /curriculum
+Disallow: /concepto-innobative\nDisallow: /concepto-pompea\nDisallow: /curriculum
 Disallow: /panel\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
 );
 

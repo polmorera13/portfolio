@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Guion para Pompea · Team Sport · Pol Morera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --ink:#14283C; --muted:#53657A; --line:#D2DDE8;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4181B7; --blue-ink:#FFFFFF; --chip:#14283C; --chip-ink:#FFFFFF; --soft:#F5F8FB;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#D64545; --warn-ink:#FFFFFF;
+  --f-display:'Ubuntu', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Ubuntu', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Ubuntu Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1B28; --paper:#152535; --ink:#EAF1F8; --muted:#9EB1C5; --line:#2A3E53;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4F8FC4; --blue-ink:#FFFFFF; --chip:#EAF1F8; --chip-ink:#0E1B28; --soft:#1A2C3F;
+  --ok:#27B263; --ok-ink:#0E1B28; --warn:#F06363; --warn-ink:#0E1B28; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0E1B28; --paper:#152535; --ink:#EAF1F8; --muted:#9EB1C5; --line:#2A3E53;
+  --hi:#FF9C00; --hi-ink:#14283C; --blue:#4F8FC4; --blue-ink:#FFFFFF; --chip:#EAF1F8; --chip-ink:#0E1B28; --soft:#1A2C3F;
+  --ok:#27B263; --ok-ink:#0E1B28; --warn:#F06363; --warn-ink:#0E1B28; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 64px}
+.wrap{max-width:1120px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+p{margin:0}
+a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.mark{background:var(--hi); color:var(--hi-ink); padding:0 .18em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.serif{font-family:var(--f-serif); font-style:italic; font-weight:500}
+.eyebrow{font-family:var(--f-cond); font-weight:400; letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+
+/* portada */
+.hero{padding-block:48px 40px; display:grid; gap:28px}
+.hero-top{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.brandrow{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.brandrow img{width:190px; height:auto}
+.sym-dark{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sym-light{display:none} :root:not([data-theme="light"]) .sym-dark{display:block} }
+:root[data-theme="dark"] .sym-light{display:none} :root[data-theme="dark"] .sym-dark{display:block}
+.hero h1{font-weight:700; font-size:clamp(40px, 7.4vw, 92px); line-height:.98; letter-spacing:-.02em}
+.hero h1 .serif{display:block; font-size:.4em; letter-spacing:0; margin-top:.4em; line-height:1.2; color:var(--muted)}
+.pill{font-family:var(--f-cond); font-size:16px; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--line); background:var(--paper); padding:6px 12px; border-radius:999px; white-space:nowrap}
+.pill.on{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+
+section{padding-block:40px; border-top:1px solid var(--line)}
+.sec-head{display:grid; gap:8px; margin-bottom:24px}
+.sec-head h2{font-weight:700; font-size:clamp(28px, 4.4vw, 44px); line-height:1.05}
+.sec-head p{color:var(--muted); max-width:66ch}
+
+/* códigos */
+.codes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.code{background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--blue); padding:16px 18px 20px; display:grid; gap:8px; align-content:start; border-radius:10px}
+.code .ic{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-weight:700}
+.code h3{font-size:17px; font-weight:700}
+.code p{font-size:14.5px; color:var(--muted)}
+
+/* ficha de vídeo */
+.vid{padding-block:48px}
+.vid-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 22px; align-items:end; margin-bottom:22px}
+.num{font-family:var(--f-display); font-weight:700; font-size:clamp(72px, 12vw, 140px); line-height:.8; border-radius:10px;
+  color:var(--blue-ink); background:var(--blue); padding:14px 18px 8px; grid-row:span 2; align-self:stretch; display:flex; align-items:flex-end}
+.num.sm{font-size:clamp(46px, 7vw, 84px)}
+.vid-head h2{font-weight:700; font-size:clamp(30px, 5vw, 54px); line-height:1}
+.vid-head .serif{font-size:clamp(19px, 2.4vw, 26px); color:var(--muted); margin-top:6px}
+.facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+.idea{font-size:18px; max-width:70ch; margin-bottom:28px}
+
+h3.sub{font-size:15px; font-family:var(--f-cond); font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:12px}
+
+/* referencias del VSL: 16:9 · 16:9 · 1:1, a la misma altura */
+.frames{display:grid; grid-template-columns:16fr 16fr 9fr; gap:14px; margin-bottom:34px}
+.frames figure{margin:0; display:grid; gap:8px; min-width:0; align-content:start}
+.frames img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.frames figcaption, .board figcaption{font-size:13.5px; line-height:1.35; color:var(--muted)}
+.frames figcaption b, .board figcaption b{font-family:var(--f-cond); font-weight:400; letter-spacing:.06em; color:var(--ink); margin-right:6px; font-size:15px; text-transform:uppercase}
+
+/* estructura con redonditas */
+.tl{list-style:none; margin:0 0 18px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0}
+.tl li{position:relative; padding:0 14px 0 0; display:grid; gap:6px; align-content:start; min-width:0}
+.tl li::after{content:""; position:absolute; top:27px; left:58px; right:6px; height:3px; background:var(--line)}
+.tl li:last-child::after{display:none}
+.dot{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:24px;
+  background:var(--paper); border:3px solid var(--blue); color:var(--blue); position:relative; z-index:1; margin-bottom:6px}
+.tl li.warn .dot{background:var(--hi); border-color:var(--hi); color:var(--hi-ink)}
+.tl li.core .dot{background:var(--blue); color:var(--blue-ink)}
+.tl .tm{font-family:var(--f-cond); letter-spacing:.06em; font-size:15px; color:var(--muted)}
+.tl h4{margin:0; font-family:var(--f-display); font-size:19px; line-height:1.2}
+.tl p{font-size:14.5px; color:var(--muted)}
+.steps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:34px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px}
+.steps-t{grid-column:1/-1; font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:15px; color:var(--muted)}
+.step{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:6px; align-content:start; min-width:0}
+.step .sd{width:32px; height:32px; border-radius:50%; background:var(--blue); color:var(--blue-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700}
+.step h4{margin:0; font-family:var(--f-display); font-size:17px}
+.step p, .step li{font-size:14.5px; color:var(--muted)}
+.step ul{margin:0; padding-left:18px; display:grid; gap:2px}
+
+/* anuncios verticales */
+.angles{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px}
+.angle{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; gap:8px; align-content:start}
+.angle .lt{width:44px; height:44px; border-radius:10px; background:var(--hi); color:var(--hi-ink); display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:22px}
+.angle h3{font-size:19px}
+.angle p{font-size:15px; color:var(--muted)}
+.angle .vs{font-family:var(--f-cond); letter-spacing:.06em; text-transform:uppercase; font-size:15px; color:var(--ink)}
+.vrow{display:grid; grid-template-columns:240px minmax(0,1fr); gap:24px; align-items:start; margin-bottom:28px}
+.vrow figure{margin:0; display:grid; gap:8px}
+.vrow img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+.vrow .idea{margin-bottom:20px}
+
+.hook1{background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:18px 20px; display:grid; gap:8px; margin-bottom:30px; max-width:860px}
+.vrow .hook1{margin-bottom:0}
+.hook1 .q{font-size:19px; font-weight:700; line-height:1.4}
+.hook1 .w{font-size:14.5px; color:var(--muted)}
+
+.tbl{overflow-x:auto; border:1px solid var(--line); background:var(--paper); margin-bottom:26px; border-radius:10px}
+table{border-collapse:collapse; width:100%; min-width:900px; font-size:14.5px}
+th,td{text-align:left; vertical-align:top; padding:11px 14px; border-bottom:1px solid var(--line)}
+th{font-family:var(--f-cond); font-weight:400; letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted); background:var(--soft)}
+tr:last-child td{border-bottom:0}
+tr.blk td{background:var(--soft); font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14.5px; color:var(--ink); padding-block:8px}
+tr.blk td b{color:var(--blue); font-family:var(--f-display); margin-right:6px}
+td.t{font-family:var(--f-cond); font-size:15.5px; white-space:nowrap; font-variant-numeric:tabular-nums}
+td.say{font-weight:600}
+td.pl{font-family:var(--f-cond); font-size:15px; letter-spacing:.02em}
+td.osd{font-family:var(--f-cond); letter-spacing:.03em; font-size:15px}
+td.osd span{background:var(--hi); color:var(--hi-ink); padding:1px 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+col.c1{width:76px} col.c1b{width:16%} col.c2{width:24%} col.c3{width:33%}
+
+.two{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
+.box{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 20px; display:grid; gap:10px; align-content:start; min-width:0}
+.box ul{margin:0; padding-left:18px; display:grid; gap:6px; font-size:15px}
+.box p{font-size:15px}
+
+.needs{counter-reset:n; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.need{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 16px 60px; position:relative; min-width:0}
+.need::before{counter-increment:n; content:counter(n); position:absolute; left:16px; top:14px; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-family:var(--f-display); font-weight:700; background:var(--chip); color:var(--chip-ink); font-size:15px}
+.need b{display:block; font-weight:800; margin-bottom:4px}
+.need span{font-size:14.5px; color:var(--muted)}
+
+footer{border-top:1px solid var(--line); padding-block:28px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+footer b{color:var(--ink)}
+
+/* cabecera polmorera.es */
+.site-head{position:relative; overflow:hidden; background:#0D1B2A; color:#F4F6F9; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.sh-in{position:relative; z-index:1; max-width:1120px; margin:0 auto; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px; padding-block:40px; min-height:clamp(240px, 34vw, 380px)}
+.sh-brand{color:#F4F6F9; font-weight:700; font-size:clamp(40px, 7vw, 84px); line-height:1.1; text-decoration:none; letter-spacing:-.01em; text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.sh-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+.sh-shade{position:absolute; inset:0; z-index:0; background:linear-gradient(90deg, rgba(13,27,42,.78) 0%, rgba(13,27,42,.45) 50%, rgba(13,27,42,.25) 100%)}
+.sh-brand:hover{color:#4A90D9}
+.sh-brand:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.sh-btn{margin-top:12px; display:inline-flex; align-items:center; gap:8px; background:#F4F6F9; color:#0D1B2A; font-weight:600; font-size:16px; text-decoration:none; padding:12px 20px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.sh-btn:hover{background:#4A90D9; color:#fff}
+.sh-btn:focus-visible{outline:3px solid #4A90D9; outline-offset:3px}
+.site-head::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:clamp(90px, 14vw, 170px); z-index:0; pointer-events:none; background:linear-gradient(180deg, transparent 0%, var(--bg) 100%)}
+.site-head .sh-in{padding-bottom:clamp(90px, 12vw, 150px)}
+.sh-title{color:#DCE6F0; font-size:clamp(17px, 2.2vw, 24px); font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* revisión */
+.rp-name{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
+.rp-name label{font-weight:700; font-size:14.5px}
+.rp-name input{font:15px/1.4 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:9px 12px; min-width:0; flex:1 1 220px; max-width:360px}
+.rp-name input:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.revpanel{border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:16px 18px; display:grid; gap:10px; max-width:860px}
+.rp-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px}
+.rp-status{font-weight:800; font-size:18px}
+.rp-chips{display:flex; flex-wrap:wrap; gap:8px}
+.rp-chip{text-decoration:none; font-family:var(--f-cond); font-size:16px; letter-spacing:.05em; text-transform:uppercase; border-radius:6px;
+  padding:6px 12px; border:1px solid var(--line); background:var(--soft); color:var(--ink)}
+.rp-chip[data-state="ok"], .rv-chip[data-state="ok"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
+.rp-chip[data-state="changes"], .rv-chip[data-state="changes"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
+.rp-note, .rv-msg{font-size:13.5px; color:var(--muted)}
+.review{margin-top:22px; border:2px solid var(--ink); border-radius:12px; background:var(--paper); padding:18px 20px; display:grid; gap:12px}
+.rv-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center}
+.rv-chip{font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.08em; font-size:15px; padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--soft)}
+.rv-who{font-size:13.5px; color:var(--muted)}
+.rv-note{font-size:15px; font-style:italic}
+.rv-comments{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:grid; gap:8px}
+.rv-c-title{font-family:var(--f-cond); letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.rv-comments ul{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.rv-comments li{font-size:15px; line-height:1.5; overflow-wrap:anywhere}
+.rv-comments li b{font-weight:800; margin-right:6px}
+.rv-actions{display:flex; flex-wrap:wrap; gap:10px}
+.btn{font:700 15px/1 var(--f-body); padding:12px 16px; border:2px solid var(--ink); border-radius:8px; background:var(--paper); color:var(--ink); cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.ok[aria-pressed="true"]{background:var(--ok); color:var(--ok-ink); border-color:var(--ok)}
+.btn.ch[aria-pressed="true"]{background:var(--warn); color:var(--warn-ink); border-color:var(--warn)}
+.btn.ghost{border-color:var(--line); font-weight:600}
+.btn:disabled, .opt:disabled{opacity:.45; cursor:not-allowed}
+.btn:focus-visible, .opt:focus-visible, textarea:focus-visible, .rp-chip:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.rv-form{display:grid; gap:8px}
+.rv-form label{font-weight:700; font-size:14.5px}
+.rv-form textarea{font:15px/1.5 var(--f-body); color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:10px 12px; width:100%; resize:vertical}
+.rv-form div{display:flex; flex-wrap:wrap; gap:10px}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.opt{font:600 14px/1.2 var(--f-body); padding:9px 12px; border:1px solid var(--ink); border-radius:6px; background:var(--paper); color:var(--ink); cursor:pointer; text-align:left}
+.opt[aria-pressed="true"]{background:var(--hi); color:var(--hi-ink); border-color:var(--hi)}
+.nd-who{font-size:13px; color:var(--muted); margin-top:8px}
+.need.done::before{background:var(--hi); color:var(--hi-ink)}
+.nd-sum{font-weight:800; margin-top:10px}
+.need[data-need="guiones"]{display:flex; flex-direction:column}
+.bigcheck{display:none; width:76px; height:76px; border-radius:50%; background:#1F9D55; margin:18px auto 4px; place-items:center; box-shadow:0 10px 24px rgba(31,157,85,.3)}
+.bigcheck svg{width:44px; height:44px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.need[data-need="guiones"].done .bigcheck{display:grid}
+.need[data-need="guiones"].done .nd-sum{color:#1F9D55}
+
+@media (max-width: 900px){
+  .codes{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .frames figure:last-child{grid-column:1/-1; max-width:360px}
+  .steps{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .angles, .needs{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:200px minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .two, .needs, .codes, .frames, .steps{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr); gap:18px}
+  .tl li{grid-template-columns:56px minmax(0,1fr); column-gap:14px; padding:0}
+  .tl li .dot{grid-row:span 3; margin:0}
+  .tl li::after{top:58px; left:27px; right:auto; width:3px; height:calc(100% - 40px)}
+  .vrow{grid-template-columns:minmax(0,1fr)}
+  .vrow figure{max-width:260px}
+}
+
+/* Pompea */
+:root{
+  --bg:#F3F3F1; --paper:#FFFFFF; --ink:#111111; --muted:#5C5C58; --line:#DEDED9;
+  --hi:#111111; --hi-ink:#FFFFFF; --blue:#111111; --blue-ink:#FFFFFF; --chip:#111111; --chip-ink:#FFFFFF; --soft:#F8F8F6;
+  --ok:#1F9D55; --ok-ink:#FFFFFF; --warn:#D9480F; --warn-ink:#FFFFFF; --sun:#E9E9E4;
+  --f-display:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-cond:'Instrument Sans', 'Arial Narrow', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111111; --paper:#1B1B1B; --ink:#F2F2EF; --muted:#A8A8A2; --line:#2E2E2C;
+  --hi:#F2F2EF; --hi-ink:#111111; --blue:#F2F2EF; --blue-ink:#111111; --chip:#F2F2EF; --chip-ink:#111111; --soft:#202020;
+  --ok:#27B263; --ok-ink:#111111; --warn:#FF7A3D; --warn-ink:#111111; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111111; --paper:#1B1B1B; --ink:#F2F2EF; --muted:#A8A8A2; --line:#2E2E2C;
+  --hi:#F2F2EF; --hi-ink:#111111; --blue:#F2F2EF; --blue-ink:#111111; --chip:#F2F2EF; --chip-ink:#111111; --soft:#202020;
+  --ok:#27B263; --ok-ink:#111111; --warn:#FF7A3D; --warn-ink:#111111; color-scheme:dark }
+
+.hero h1{font-weight:800; letter-spacing:-.03em}
+.hero h1 .serif{font-weight:500}
+.wordmark{font-family:var(--f-display); font-weight:700; font-size:26px; letter-spacing:.18em; color:var(--ink)}
+.wordmark span{color:var(--hi)}
+.code .ic{background:var(--hi); color:var(--hi-ink)}
+.code{border-top-color:var(--hi)}
+td.osd span{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:1px 6px}
+td.osd span b{color:var(--hi)}
+td.osd small{display:block; margin-top:6px; font-size:13px; color:var(--muted); letter-spacing:.02em}
+td.osd .cov{display:inline-block; margin-top:6px; background:var(--blue); color:var(--blue-ink); border:0}
+
+/* lo que he visto */
+.evid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.ev{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px 20px; display:grid; gap:8px; align-content:start}
+.ev .big{font-family:var(--f-display); font-weight:800; font-size:34px; line-height:1; color:var(--hi)}
+.ev h3{font-size:17px; font-weight:700}
+.ev p{font-size:14.5px; color:var(--muted)}
+.note{margin-top:14px; font-size:13.5px; color:var(--muted)}
+
+/* entradas */
+.hooks{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-bottom:34px}
+.hk{background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:grid; align-content:start}
+.hk img{display:block; width:100%; height:auto; aspect-ratio:9/16; background:var(--soft); border-bottom:1px solid var(--line)}
+.hk .in{padding:16px 18px 18px; display:grid; gap:8px}
+.hk .lt{font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--muted)}
+.hk .lt b{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:7px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); margin-right:8px; letter-spacing:0}
+.hk .q{font-size:17px; font-weight:700; line-height:1.4}
+.hk .pl{font-family:var(--f-cond); font-size:14.5px; color:var(--muted)}
+.hk .w{font-size:14.5px; color:var(--muted)}
+.hooks.one{grid-template-columns:minmax(0,1fr); max-width:860px}
+.hooks.one .hk{grid-template-columns:240px minmax(0,1fr)}
+.hooks.one .hk img{border-bottom:0; border-right:1px solid var(--line)}
+.hooks.one .hk .in{align-content:center; padding:22px 24px}
+.hk .tag{justify-self:start; font-family:var(--f-cond); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--sun); color:#14202B; padding:3px 8px; border-radius:5px}
+
+/* storyboard */
+/* escena a escena */
+/* escena a escena, en tabla */
+.vtab{border:1px solid var(--line); background:var(--paper); border-radius:12px; overflow:hidden; margin-bottom:40px}
+.vtab table{min-width:0; width:100%; font-size:15.5px}
+.vtab col.c-ref{width:128px} .vtab col.c-vis{width:23%} .vtab col.c-voz{width:27%}
+.vtab th{padding:12px 14px}
+.vtab td{padding:16px 14px; vertical-align:top; border-bottom:1px solid var(--line)}
+.vtab tr:last-child td{border-bottom:0}
+.vtab td.ref{padding:14px 0 14px 14px}
+.vtab td.ref img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:10px; border:1px solid var(--line); background:var(--soft)}
+.vtab .lb{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-family:var(--f-cond); letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; color:var(--muted)}
+.vtab .lb b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 9px; border-radius:999px; background:var(--hi); color:var(--hi-ink); font-family:var(--f-display); font-size:14.5px; letter-spacing:.02em}
+.vtab td.vis p{color:var(--muted); font-size:14.5px}
+.vtab td.com{background:var(--soft); border-left:1px solid var(--line); font-size:14px}
+.cm-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cm-list:empty{display:none}
+.cm-list li{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.45; overflow-wrap:anywhere}
+.cm-list li b{display:block; font-size:13px}
+.cm-list li time{font-size:12px; color:var(--muted); font-weight:400; margin-left:4px}
+.cm-list li p{margin:2px 0 6px}
+.cm-edit{font:inherit; font-size:12.5px; font-weight:600; background:none; border:0; padding:0; color:var(--blue); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.cm-edit:disabled{display:none}
+.cm-edit:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-btn, .cm-send, .cm-cancel{font:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:7px 14px; cursor:pointer; border:1px solid var(--hi); background:var(--paper); color:var(--ink)}
+.cm-btn:hover, .cm-send{background:var(--hi); color:var(--hi-ink)}
+.cm-cancel{border-color:var(--line)}
+.cm-btn:disabled{opacity:.5; cursor:default; background:var(--paper); color:var(--ink)}
+.cm-btn:focus-visible, .cm-send:focus-visible, .cm-cancel:focus-visible{outline:3px solid var(--hi); outline-offset:2px}
+.cm-form{display:grid; gap:8px; margin-top:4px}
+.cm-form label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+.cm-form input, .cm-form textarea{font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; resize:vertical}
+.cm-form input:focus-visible, .cm-form textarea:focus-visible{outline:2px solid var(--hi); outline-offset:1px}
+.cm-act{display:flex; gap:8px; flex-wrap:wrap}
+.cm-msg{font-size:13px; color:var(--muted); margin-top:6px}
+.cm-msg:empty{display:none}
+.vtab td.voz blockquote{margin:0; font-size:16.5px; font-weight:700; line-height:1.4; text-wrap:pretty}
+.vtab td.voz blockquote + blockquote{margin-top:12px}
+.vtab td.voz blockquote.last{color:var(--hi)}
+.board{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:34px}
+.board figure{margin:0; display:grid; gap:8px; align-content:start; min-width:0}
+.board img{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:8px; border:1px solid var(--line); background:var(--soft)}
+
+.must{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.must li{font-size:15px; padding-left:28px; position:relative}
+.must li::before{content:""; position:absolute; left:2px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--ok)}
+.must li::after{content:""; position:absolute; left:7px; top:7px; width:5px; height:8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+.three{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:16px}
+.swatches{display:flex; gap:8px; flex-wrap:wrap}
+.sw{width:34px; height:34px; border-radius:8px; border:1px solid var(--line)}
+
+@media (max-width: 900px){
+  .vtab thead{display:none}
+  .vtab table, .vtab tbody{display:block}
+  .vtab tr{display:grid; grid-template-columns:clamp(100px, 22vw, 150px) minmax(0,1fr); column-gap:14px; padding:14px; border-bottom:1px solid var(--line)}
+  .vtab tr:last-child{border-bottom:0}
+  .vtab td{display:block; padding:0; border:0}
+  .vtab td.ref{grid-row:span 2; padding:0}
+  .vtab td.vis p{font-size:14px; margin-bottom:10px}
+  .vtab td.voz blockquote{font-size:15.5px}
+  .vtab td.com{grid-column:1/-1; margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px}
+  .evid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .hooks{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+  .board{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 640px){
+  .evid{grid-template-columns:minmax(0,1fr)}
+  .hooks{grid-template-columns:minmax(0,1fr)}
+  .hk{grid-template-columns:120px minmax(0,1fr)}
+  .hk img{border-bottom:0; border-right:1px solid var(--line); height:100%; object-fit:cover}
+  .hooks.one .hk{grid-template-columns:130px minmax(0,1fr)}
+  .hooks.one .hk .in{padding:14px 16px}
+  .hooks.one .hk img{height:auto; object-fit:fill; align-self:start; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .board{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+
+/* botón de aprobar */
+.rv-actions{align-items:center}
+.btn.ok{background:var(--hi); color:var(--hi-ink); border-color:var(--hi); font-size:19px; font-weight:800; padding:18px 30px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.btn.ok:hover:not(:disabled){background:#333; border-color:#333; color:#fff}
+.btn.ok:disabled{opacity:.55}
+.btn.ok[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:var(--ok-ink); box-shadow:0 8px 22px rgba(31,157,85,.28)}
+.btn.ch{border-radius:999px; padding:14px 20px}
+</style>
+</head>
+<body>
+<header class="site-head"><video class="sh-bg" autoplay muted loop playsinline preload="metadata" poster="https://media.polmorera.es/hero-bg-v3.webp" aria-hidden="true"><source src="https://media.polmorera.es/hero-bg-1080-v3.mp4" type="video/mp4"></video><div class="sh-shade" aria-hidden="true"></div><div class="sh-in"><a class="sh-brand" href="https://polmorera.es/">Pol Morera</a><span class="sh-title">Guion para Pompea · Team Sport Hombre</span><a class="sh-btn" href="https://polmorera.es/">Ver mi trabajo <span aria-hidden="true">→</span></a></div></header>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-top">
+    <div class="brandrow"><span class="wordmark">POMPEA</span><span class="eyebrow">Guion UGC · 10 dic 2026</span></div>
+    <span class="eyebrow">Pol Morera · polmorera.es</span>
+  </div>
+  <h1>Empieza en la <span class="mark">primera capa.</span><span class="serif">Un vídeo de 30 segundos sobre no abandonar el gimnasio en enero, con la línea Team Sport.</span></h1>
+  <div class="revpanel" id="revpanel">
+    <div class="rp-top"><span class="eyebrow">Revisión</span><span class="rp-status" id="rp-status">0 de 1 vídeos aprobados</span></div>
+    <div class="rp-chips">
+      <a href="#v1" class="rp-chip" data-video="v1">Primera capa · <span class="rp-st">Pendiente</span></a>
+    </div>
+    <p class="rp-note" id="rp-note">Cargando la revisión…</p>
+  </div>
+</header>
+
+<section class="vid" id="v1">
+  <div class="vid-head">
+    <div class="num" aria-hidden="true">1</div>
+    <p class="eyebrow">UGC · 9:16 · 30 s</p>
+    <div><h2>Primera capa</h2><p class="serif">Me preparo para entrenar y enseño por qué empiezo por el bóxer</p></div>
+  </div>
+  <h3 class="sub">El vídeo, escena a escena</h3>
+  <div class="vtab"><table>
+    <colgroup><col class="c-ref"><col class="c-vis"><col class="c-voz"><col class="c-com"></colgroup>
+    <thead><tr><th>Referencia visual</th><th>Visual</th><th>Voz</th><th>Cambios</th></tr></thead>
+    <tbody>
+      <tr data-row="entrada"><td class="ref"><img src="/concepto-pompea/img/p1_entrada.jpg" alt="A cámara, preparando la bolsa de deporte" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Entrada</b>Vestuario</span><p>Sentado en el banco del vestuario, con la bolsa de deporte abierta. Mete las zapatillas y mira a cámara.</p></td><td class="voz"><blockquote>«La clave para no abandonar tus hábitos deportivos este año es hacértelo fácil desde el primer paso.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-1"><td class="ref"><img src="/concepto-pompea/img/p2_boxer.jpg" alt="Plano detalle del bóxer Team Sport y su slip interior" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>1</b>Vestuario · detalle</span><p>Saca el bóxer Team Sport de la bolsa y lo gira hacia cámara. Abre la cintura con dos dedos y enseña el slip interior integrado.</p></td><td class="voz"><blockquote>«La preparación empieza en la primera capa. Línea Team Sport de Pompea: el bóxer lleva un slip interior que sujeta. Soporte 2 en 1 sin rozaduras.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-2"><td class="ref"><img src="/concepto-pompea/img/p3_camiseta.jpg" alt="Se pone la camiseta técnica de manga larga" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>2</b>Vestuario</span><p>Se pone la camiseta técnica de manga larga Team Sport y se ajusta los puños. Plano medio.</p></td><td class="voz"><blockquote>«Y encima, la camiseta técnica: transpirable y se queda en su sitio.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="escena-3"><td class="ref"><img src="/concepto-pompea/img/p4_gym.jpg" alt="Tres clips en el gimnasio: pesas, carrera y estiramientos" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>3</b>Gimnasio</span><p>Tres clips cortos en movimiento: sentadilla con mancuernas, series de carrera y un estiramiento de zancada. Se ve que la ropa acompaña sin recolocarla.</p></td><td class="voz"><blockquote>«Hábitos reales para este año, sin pensar en lo que llevas puesto.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+      <tr data-row="cierre"><td class="ref"><img src="/concepto-pompea/img/p5_cierre.jpg" alt="Cierre a cámara al terminar el entreno" width="540" height="960" loading="lazy"></td><td class="vis"><span class="lb"><b>Cierre</b>Gimnasio</span><p>Termina el entreno, toalla al cuello, y mira a cámara. Al final, #TheRealComfort en pantalla.</p></td><td class="voz"><blockquote class="last">«Constancia, soporte y cero distracciones. Team Sport de Pompea.»</blockquote></td><td class="com"><ul class="cm-list"></ul><button type="button" class="cm-btn" disabled>Comentar</button><form class="cm-form" hidden><label>Tu nombre<input type="text" name="autor" maxlength="80" autocomplete="name" required></label><label>Comentario<textarea name="nota" rows="3" maxlength="1000" required></textarea></label><div class="cm-act"><button type="submit" class="cm-send">Guardar</button><button type="button" class="cm-cancel">Cancelar</button></div></form><p class="cm-msg" aria-live="polite"></p></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="box"><h3 class="sub" style="margin:0">Lo que pide el briefing, dentro</h3>
+      <ul class="must">
+        <li>El gancho y el cierre, tal cual los habéis escrito.</li>
+        <li>«Hábitos reales para este año», «Línea Team Sport de Pompea», «Soporte 2 en 1 sin rozaduras» y «La preparación empieza en la primera capa», literales.</li>
+        <li>#TheRealComfort en pantalla al final y en el copy.</li>
+        <li>Plano detalle del 2 en 1 y clips en movimiento entrenando.</li>
+        <li>Gimnasio y vestuario limpios; ambiente de invierno sin nada navideño.</li>
+        <li>Ni precios ni ofertas, tampoco en el copy.</li>
+      </ul></div>
+    <div class="box"><h3 class="sub" style="margin:0">Por qué funciona</h3><p>Los anuncios de ropa interior masculina que más duran enseñan la prenda de cerca y explican un detalle técnico en pocas palabras. Aquí el detalle es el slip interior, y se ve en el primer tercio del vídeo. El gancho habla del propósito de enero, no del producto, así que para a quien vuelve al gimnasio. Y el producto llega como la respuesta: empezar fácil desde la primera capa.</p></div>
+  </div>
+  <div class="three">
+    <div class="box"><h3 class="sub" style="margin:0">Vestuario</h3><p>Las dos prendas Team Sport en negro. Para el gimnasio, un pantalón corto o unas mallas lisas, sin logos.</p><div class="swatches" aria-hidden="true"><span class="sw" style="background:#111111"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#8A8A85"></span></div></div>
+    <div class="box"><h3 class="sub" style="margin:0">Quién sale</h3><p>Una sola persona en todo el vídeo, en el vestuario y en la sala del gimnasio.</p></div>
+    <div class="box"><h3 class="sub" style="margin:0">Edición</h3><p>Cortes secos, ritmo de Reel y subtítulos en blanco y negro. Sonido real del gimnasio y una música enérgica de fondo.</p></div>
+  </div>
+
+  <div class="review" id="review-v1" data-video="v1">
+    <div class="rv-head"><span class="eyebrow">Revisión del guion</span><span class="rv-chip" data-state="pending">Pendiente de revisar</span><span class="rv-who"></span></div>
+    <p class="rv-note" hidden></p>
+    <div class="rv-comments" hidden><p class="rv-c-title">Comentarios</p><ul></ul></div>
+    <div class="rv-actions">
+      <button type="button" class="btn ok" data-act="ok" id="btn-ok-v1" aria-pressed="false" disabled>Aprobar guion</button>
+      <button type="button" class="btn ch" data-act="changes" id="btn-ch-v1" aria-pressed="false" disabled>Pedir cambios</button>
+    </div>
+    <form class="rv-form" id="form-v1" hidden>
+      <label for="note-v1">¿Qué cambiarías?</label>
+      <textarea id="note-v1" maxlength="1000" rows="3"></textarea>
+      <div><button type="submit" class="btn ch" id="send-v1">Enviar cambios</button><button type="button" class="btn ghost" data-act="cancel" id="cancel-v1">Cancelar</button></div>
+    </form>
+    <p class="rv-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">Por qué este guion</p><h2>Lo que he visto en el sector</h2>
+  <p>He revisado los anuncios en vídeo de ropa interior y ropa deportiva masculina que están activos en España: cuánto tiempo llevan encendidos, a cuánta gente llegan y a qué edades.</p></div>
+  <div class="evid">
+    <article class="ev"><span class="big">73 días</span><h3>El detalle de cerca aguanta</h3><p>El anuncio de bóxers de hombre que más dura enseña la prenda en la mano, la cintura y el tejido, y explica sus ventajas una a una. Lleva encendido desde finales de septiembre, en ocho versiones.</p></article>
+    <article class="ev"><span class="big">693 mil</span><h3>Y llega lejos</h3><p>Ese mismo anuncio ha llegado a 693.000 personas en la UE. El grupo que más lo ve son los hombres de 35 a 54 años.</p></article>
+    <article class="ev"><span class="big">«Rozaduras»</span><h3>La palabra que se repite</h3><p>Las tiendas de deporte que explican la ropa interior técnica lo hacen igual: una persona a cámara, la prenda en la mano y el problema por su nombre.</p></article>
+    <article class="ev"><span class="big">0</span><h3>Nadie lo une al propósito de enero</h3><p>No he encontrado ningún anuncio que presente la ropa interior técnica como el primer paso para no abandonar el gimnasio. Ese hueco es para vosotros.</p></article>
+  </div>
+  <p class="note">Fuente: Biblioteca de anuncios de Meta (España, anuncios activos en vídeo, diciembre de 2026).</p>
+</section>
+
+<section id="necesito">
+  <div class="sec-head"><h2>Lo que necesito de vosotros</h2>
+  <p>Marca tu respuesta y me llega al momento.</p></div>
+  <div class="needs">
+    <div class="need" data-need="guiones" data-comment-target><b>OK al guion</b><span>Con los botones «Aprobar guion» o «Pedir cambios» de arriba.</span><p class="nd-sum" data-sum>0 de 1 aprobados</p><span class="bigcheck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+    <div class="need" data-need="detalle" data-comment-target><b>Plano del bóxer</b><span>¿Cómo preferís enseñar el 2 en 1?</span><div class="opts"><button type="button" class="opt" data-val="En la mano, a cámara" id="opt-detalle-0" aria-pressed="false" disabled>En la mano, a cámara</button><button type="button" class="opt" data-val="También puesto" id="opt-detalle-1" aria-pressed="false" disabled>También puesto</button></div><p class="nd-who"></p></div>
+    <div class="need" data-need="hashtag" data-comment-target><b>#TheRealComfort</b><span>¿Lo queréis también en la voz, o solo en pantalla y en el copy?</span><div class="opts"><button type="button" class="opt" data-val="Solo pantalla y copy" id="opt-hashtag-0" aria-pressed="false" disabled>Solo pantalla y copy</button><button type="button" class="opt" data-val="También en la voz" id="opt-hashtag-1" aria-pressed="false" disabled>También en la voz</button></div><p class="nd-who"></p></div>
+  </div>
+</section>
+
+<footer>
+  <span><b>Pol Morera</b> · +1.000 vídeos para +300 marcas · polmorera.es</span>
+  <span>Referencias visuales: montajes con fotos de Pol, fotos de producto de pompea.com e ilustraciones. Los textos y grafismos de pantalla son una guía.</span>
+</footer>
+</div>
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.querySelector('.sh-bg');v.removeAttribute('autoplay');v.pause();}}catch(e){}</script>
+<script src="/concepto-pompea/config.js?v=1"></script>
+<script src="/concepto-pompea/respuestas.js?v=1"></script>
+</body>
+</html>
