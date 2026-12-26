@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Short skits in English · Pol Morera</title>
+<meta name="description" content="Short, funny skits in English for brands, by Pol Morera. Campaigns with Gillette and Pepsi.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="https://media.polmorera.es/hero-bg-v3.webp">
+<style>
+:root{
+  --navy:#0D1B2A; --navy-2:#13263A; --blue:#4A90D9; --blue-deep:#2D6FB8; --steel:#8AAFCC;
+  --off:#F4F6F9; --ink:#0D1B2A; --muted:#4F6275; --line:#DCE4EC;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--navy); color:var(--off); font-family:Poppins, 'Helvetica Neue', Arial, sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
+img, video{display:block; max-width:100%}
+a{color:inherit}
+h1, h2, h3, p{margin:0}
+h1, h2, h3{text-wrap:balance}
+.wrap{max-width:1180px; margin:0 auto; padding-inline:var(--gut)}
+.eyebrow{font-weight:500; font-size:13px; letter-spacing:.25em; text-transform:uppercase; color:var(--steel)}
+
+/* Botón principal, como los de la web */
+.cta{display:inline-flex; align-items:center; gap:12px; background:var(--blue-deep); color:#fff; text-decoration:none;
+  font-weight:600; font-size:17px; line-height:1; padding:18px 26px; border-radius:999px;
+  box-shadow:0 10px 30px rgba(45,111,184,.35); transition:background .2s, transform .2s}
+.cta svg{width:20px; height:20px; transition:transform .2s}
+.cta:hover{background:var(--blue)}
+.cta:hover svg{transform:translateX(4px)}
+.cta:focus-visible, .play:focus-visible, .foot a:focus-visible, .brand:focus-visible{outline:3px solid var(--blue); outline-offset:4px}
+
+/* Cabecera: el mosaico de vídeos de la portada detrás de "Pol Morera" */
+.site-head{position:relative; overflow:hidden; background:var(--navy)}
+.sh-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.sh-shade{position:absolute; inset:0; background:linear-gradient(90deg, rgba(13,27,42,.86) 0%, rgba(13,27,42,.55) 55%, rgba(13,27,42,.35) 100%), linear-gradient(0deg, var(--navy) 0%, rgba(13,27,42,0) 35%)}
+.sh-in{position:relative; z-index:1; min-height:clamp(380px, 40vw, 500px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:18px; padding-block:64px 72px}
+.brand{color:var(--off); font-weight:700; font-size:clamp(48px, 9vw, 112px); line-height:1; letter-spacing:-.02em; text-decoration:none; text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.sh-sub{font-size:clamp(18px, 2.3vw, 26px); font-weight:500; color:#DCE6F0; max-width:36ch; line-height:1.35; text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.sh-sub b{color:#fff; font-weight:700}
+.sh-in .cta{margin-top:10px}
+
+/* Intro */
+.intro{padding-block:clamp(40px, 6vw, 72px) clamp(28px, 4vw, 44px); display:grid; gap:12px}
+.intro h2{font-size:clamp(30px, 4.4vw, 54px); line-height:1.08; font-weight:700; letter-spacing:-.01em}
+.hl{display:inline-block; background:var(--blue-deep); color:#fff; border-radius:10px; padding:.02em .22em; transform:rotate(-2deg); margin-top:.1em}
+
+/* Cierre */
+.close{border-top:1px solid rgba(138,175,204,.2); padding-block:clamp(44px, 6vw, 72px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px}
+.close h2{font-size:clamp(26px, 3.4vw, 40px); line-height:1.15; font-weight:700; max-width:22ch}
+.foot{padding-block:0 40px; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; font-size:14px; color:var(--steel)}
+.foot a{color:var(--off); text-decoration:none; font-weight:500}
+.foot a:hover{color:var(--blue)}
+
+
+/* Una campaña: marca + reto, y sus tres vídeos en fila */
+.camps{display:grid; gap:clamp(24px, 4vw, 44px); padding-bottom:clamp(48px, 7vw, 88px)}
+.camp{background:#fff; color:var(--ink); border-radius:24px; padding:clamp(18px, 3.6vw, 48px); box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.camp-head{display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:16px 40px; align-items:end; margin-bottom:clamp(20px, 3vw, 34px)}
+.camp-head h2{font-size:clamp(28px, 4vw, 46px); line-height:1.08; font-weight:700; letter-spacing:-.01em}
+.camp-head p{font-size:clamp(16px, 1.5vw, 18px); max-width:54ch}
+.camp-head p b{color:var(--blue-deep)}
+.row{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(8px, 2vw, 26px); margin:0; padding:0; list-style:none}
+.thumb{position:relative; display:block; width:100%; aspect-ratio:9/16; padding:0; border:0; border-radius:clamp(10px, 1.5vw, 18px); overflow:hidden; background:#0b1622; cursor:pointer}
+.thumb img{width:100%; height:100%; object-fit:cover; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.thumb i{position:absolute; left:clamp(8px, 1.3vw, 16px); bottom:clamp(8px, 1.3vw, 16px); display:grid; place-items:center; width:clamp(32px, 4.4vw, 52px); aspect-ratio:1; border-radius:50%; background:var(--blue-deep); color:#fff; transition:background .2s}
+.thumb i svg{width:34%; margin-left:8%}
+.thumb:hover img{transform:scale(1.03)}
+.thumb:hover i{background:var(--blue)}
+.thumb:focus-visible{outline:3px solid var(--blue); outline-offset:3px}
+.row h3{font-size:clamp(13px, 1.7vw, 20px); line-height:1.25; font-weight:700; margin-top:12px}
+.row p{font-size:15px; line-height:1.5; color:var(--muted); margin-top:4px}
+
+/* Reproductor */
+.player{border:0; padding:0; background:transparent; max-width:none; max-height:none; width:min(94vw, calc((100dvh - 96px) * 9 / 16)); overflow:visible}
+.player::backdrop{background:rgba(8,16,26,.9)}
+.player video{width:100%; aspect-ratio:9/16; border-radius:16px; background:#0b1622}
+.x{position:absolute; right:0; top:-46px; display:grid; place-items:center; width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:var(--ink); cursor:pointer}
+.x svg{width:16px; height:16px}
+.x:focus-visible{outline:3px solid var(--blue); outline-offset:3px}
+
+@media (max-width: 760px){
+  .camp-head{grid-template-columns:1fr; align-items:start}
+  .row p{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .cta, .cta svg, .thumb img, .thumb i{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <video class="sh-bg" autoplay muted loop playsinline preload="metadata" poster="https://media.polmorera.es/hero-bg-v3.webp" aria-hidden="true"><source src="https://media.polmorera.es/hero-bg-1080-v3.mp4" type="video/mp4"></video>
+  <div class="sh-shade" aria-hidden="true"></div>
+  <div class="wrap sh-in">
+    <a class="brand" href="https://polmorera.es/">Pol Morera</a>
+    <p class="sh-sub">I make <b>short skits in English</b> for brands. One simple idea, a bit of humour and your product in the middle of the joke.</p>
+    <a class="cta" href="https://polmorera.es/">See all my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="camps">
+    <section class="camp" aria-labelledby="t-gillette">
+      <div class="camp-head">
+        <h2 id="t-gillette">Campaign with Gillette</h2>
+        <p><b>The challenge:</b> make people laugh at a shave without saying a word, and keep the razor as the hero.</p>
+      </div>
+      <ul class="row">
+        <li><button class="thumb" type="button" data-v="gillette-1" aria-label="Play: Smooth shave, clumsy guy"><img src="https://media.polmorera.es/skits/gillette-1.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>Smooth shave, clumsy guy</h3><p>The shave goes perfectly. Everything after it, not so much.</p></li>
+        <li><button class="thumb" type="button" data-v="gillette-2" aria-label="Play: Never met a mirror he didn’t like"><img src="https://media.polmorera.es/skits/gillette-2.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>Never met a mirror he didn’t like</h3><p>One good shave and he checks himself out everywhere he goes.</p></li>
+        <li><button class="thumb" type="button" data-v="gillette-3" aria-label="Play: The finger test"><img src="https://media.polmorera.es/skits/gillette-3.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>The finger test</h3><p>Same finger, same cheek, before and after.</p></li>
+      </ul>
+    </section>
+
+    <section class="camp" aria-labelledby="t-pepsi">
+      <div class="camp-head">
+        <h2 id="t-pepsi">Campaign with Pepsi</h2>
+        <p><b>The challenge:</b> turn a flavour into a character. No dialogue, just attitude, a can of Pepsi Lime and a few words on screen.</p>
+      </div>
+      <ul class="row">
+        <li><button class="thumb" type="button" data-v="pepsi-1" aria-label="Play: The little fighter"><img src="https://media.polmorera.es/skits/pepsi-1.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>The little fighter</h3><p>If Pepsi Lime were a person, it would never back down.</p></li>
+        <li><button class="thumb" type="button" data-v="pepsi-2" aria-label="Play: People who drink Pepsi Lime"><img src="https://media.polmorera.es/skits/pepsi-2.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>People who drink Pepsi Lime</h3><p>A normal day at home, played like an action film.</p></li>
+        <li><button class="thumb" type="button" data-v="pepsi-3" aria-label="Play: The can picks the outfit"><img src="https://media.polmorera.es/skits/pepsi-3.webp" width="720" height="1280" alt="" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z"/></svg></i></button><h3>The can picks the outfit</h3><p>He tries on the looks. The can has the final say.</p></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <section class="close" aria-labelledby="t-close">
+    <h2 id="t-close">Want one for your brand?</h2>
+    <a class="cta" href="mailto:hello@polmorera.es?subject=Short%20skits">Write to me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <footer class="foot">
+    <span>Pol Morera · UGC creator</span>
+    <span><a href="https://polmorera.es/">polmorera.es</a> · <a href="mailto:hello@polmorera.es">hello@polmorera.es</a></span>
+  </footer>
+</main>
+
+<dialog class="player" aria-label="Video player">
+  <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
+<script>
+(function(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ var bg=document.querySelector('.sh-bg'); bg.removeAttribute('autoplay'); bg.pause(); } }catch(e){}
+  var d=document.querySelector('.player'), v=d.querySelector('video'), base='https://media.polmorera.es/skits/';
+  document.querySelectorAll('.thumb').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id=b.getAttribute('data-v');
+      v.poster=base+id+'.webp';
+      v.src=base+id+(innerWidth<760 ? '-720' : '')+'.mp4';
+      d.showModal();
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  });
+  d.querySelector('.x').addEventListener('click', function(){ d.close(); });
+  d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
+  d.addEventListener('close', function(){ if(d.open) return; v.pause(); v.removeAttribute('src'); v.load(); });
+})();
+</script>
+</body>
+</html>
