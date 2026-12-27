@@ -206,7 +206,7 @@ write("/login/", `<!doctype html><html lang="es"><head><meta charset="utf-8"><ti
 // Páginas de clientes (public/<slug>/index.html) para la sección «Propuestas» del panel
 {
   const pub = path.join(ROOT, "public");
-  const fuera = new Set(["panel", "curriculum"]);
+  const fuera = new Set(["panel", "curriculum", "test"]);
   const lista = fs.readdirSync(pub, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !fuera.has(d.name) && fs.existsSync(path.join(pub, d.name, "index.html")))
     .map((d) => {
