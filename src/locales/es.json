@@ -170,12 +170,12 @@
     "eyebrow": "08 / CONTACTO",
     "location": "Desde Barcelona para toda España. Voy a grabar a tu negocio.",
     "title": "Cuéntame tu proyecto",
-    "subtitle": "Te respondo en menos de 24 h en días laborables.",
+    "subtitle": "Respondemos en menos de 24 horas.",
     "email": "hello@polmorera.es",
     "form": {
       "submit": "Pedir presupuesto",
       "submitting": "Enviando...",
-      "success": "¡Mensaje enviado! Te respondo en menos de 24 h.",
+      "success": "¡Mensaje enviado! Respondemos en menos de 24 horas.",
       "fields": {
         "name": "Nombre y empresa",
         "email": "Email",
@@ -517,7 +517,7 @@
   },
   "thanks": {
     "h1": "¡Gracias!",
-    "always": "He recibido tu solicitud. Te respondo en menos de 24 h en días laborables.",
+    "always": "Hemos recibido tu solicitud. Respondemos en menos de 24 horas.",
     "proposal": "En 2 días laborables te digo qué 3 vídeos necesita tu negocio.",
     "home": "Volver a la portada"
   },
@@ -569,7 +569,7 @@
     "vsl_placeholder": "Aquí va el vídeo de presentación (VSL)",
     "vsl_aria": "Pol Morera explica los 3 vídeos que necesita tu negocio",
     "cta": "Quiero mi propuesta gratis",
-    "cta_note": "Gratis y sin compromiso. Te respondo en 2 días laborables.",
+    "cta_note": "Gratis y sin compromiso. Tu propuesta, en 2 días laborables.",
     "header_cta": "Propuesta gratis",
     "works": "Ver todos mis trabajos →",
     "proof": [

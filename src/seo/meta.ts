@@ -131,9 +131,9 @@ export const META: Record<Exclude<PageKey, "case-masterd" | "case-dogfy" | "case
   thanks: {
     title: { es: "Gracias | Pol Morera", en: "Thank you | Pol Morera", ca: "Gràcies | Pol Morera" },
     description: {
-      es: "He recibido tu solicitud. Te respondo en menos de 24 h en días laborables.",
-      en: "I've received your request. I'll reply within 24 h on working days.",
-      ca: "He rebut la teva sol·licitud. Et responc en menys de 24 h en dies laborables.",
+      es: "Hemos recibido tu solicitud. Respondemos en menos de 24 horas.",
+      en: "We've received your request. We reply within 24 hours.",
+      ca: "Hem rebut la teva sol·licitud. Responem en menys de 24 hores.",
     },
   },
 };

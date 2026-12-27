@@ -170,12 +170,12 @@
     "eyebrow": "08 / CONTACTE",
     "location": "Des de Barcelona per a tot Espanya. Vinc a gravar al teu negoci.",
     "title": "Explica'm el teu projecte",
-    "subtitle": "Et responc en menys de 24 h en dies laborables.",
+    "subtitle": "Responem en menys de 24 hores.",
     "email": "hello@polmorera.es",
     "form": {
       "submit": "Demanar pressupost",
       "submitting": "Enviant...",
-      "success": "Missatge enviat! Et respondré en menys de 24 h.",
+      "success": "Missatge enviat! Responem en menys de 24 hores.",
       "fields": {
         "name": "Nom i empresa",
         "email": "Email",
@@ -517,7 +517,7 @@
   },
   "thanks": {
     "h1": "Gràcies!",
-    "always": "He rebut la teva sol·licitud. Et responc en menys de 24 h en dies laborables.",
+    "always": "Hem rebut la teva sol·licitud. Responem en menys de 24 hores.",
     "proposal": "En 2 dies laborables et dic quins 3 vídeos necessita el teu negoci.",
     "home": "Tornar a la portada"
   },
@@ -569,7 +569,7 @@
     "vsl_placeholder": "Aquí va el vídeo de presentació (VSL)",
     "vsl_aria": "Pol Morera explica els 3 vídeos que necessita el teu negoci",
     "cta": "Vull la meva proposta gratis",
-    "cta_note": "Gratis i sense compromís. Et responc en 2 dies laborables.",
+    "cta_note": "Gratis i sense compromís. La teva proposta, en 2 dies laborables.",
     "header_cta": "Proposta gratis",
     "works": "Veure tots els meus treballs →",
     "proof": [

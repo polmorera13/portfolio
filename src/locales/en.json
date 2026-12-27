@@ -170,12 +170,12 @@
     "eyebrow": "08 / CONTACT",
     "location": "Based in Barcelona, working across Spain. I come to film at your business.",
     "title": "Tell me about your project",
-    "subtitle": "I reply within 24 h on working days.",
+    "subtitle": "We reply within 24 hours.",
     "email": "hello@polmorera.es",
     "form": {
       "submit": "Request a quote",
       "submitting": "Sending...",
-      "success": "Message sent! I'll reply within 24 h.",
+      "success": "Message sent! We reply within 24 hours.",
       "fields": {
         "name": "Name and company",
         "email": "Email",
@@ -517,7 +517,7 @@
   },
   "thanks": {
     "h1": "Thank you!",
-    "always": "I've received your request. I'll reply within 24 h on working days.",
+    "always": "We've received your request. We reply within 24 hours.",
     "proposal": "Within 2 working days I'll tell you which 3 videos your business needs.",
     "home": "Back to the home page"
   },
@@ -569,7 +569,7 @@
     "vsl_placeholder": "Your presentation video (VSL) goes here",
     "vsl_aria": "Pol Morera explains the 3 videos your business needs",
     "cta": "Get my free proposal",
-    "cta_note": "Free, no strings attached. I reply within 2 working days.",
+    "cta_note": "Free, no strings attached. Your proposal within 2 working days.",
     "header_cta": "Free proposal",
     "works": "See all my work →",
     "proof": [
