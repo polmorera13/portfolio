@@ -515,10 +515,14 @@
     "home": "Tornar a la portada"
   },
   "notfound": {
-    "h1": "Aquesta pàgina no existeix",
-    "text": "Potser l'enllaç està malament o la pàgina s'ha mogut.",
+    "eyebrow": "Error 404 · Presa fallida",
+    "h1": "Talleu! Aquesta pàgina no ha entrat al muntatge.",
+    "text": "Potser l'enllaç està malament o l'hem moguda. Tornem a la portada o gravem alguna cosa junts.",
     "home": "Anar a la portada",
-    "contact": "Contactar"
+    "contact": "Contactar",
+    "caption": "I aquesta pàgina?",
+    "take": "PRESA 404",
+    "alt": "Això sí que ha entrat al muntatge final:"
   },
   "footer_cols": {
     "services": "Serveis",

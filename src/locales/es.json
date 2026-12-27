@@ -515,10 +515,14 @@
     "home": "Volver a la portada"
   },
   "notfound": {
-    "h1": "Esta página no existe",
-    "text": "Puede que el enlace esté mal o que la página se haya movido.",
+    "eyebrow": "Error 404 · Toma fallida",
+    "h1": "¡Corten! Esta página no ha entrado en el montaje.",
+    "text": "Puede que el enlace esté mal o que la hayamos movido. Volvemos a la portada o grabamos algo juntos.",
     "home": "Ir a la portada",
-    "contact": "Contactar"
+    "contact": "Contactar",
+    "caption": "¿Y esta página?",
+    "take": "TOMA 404",
+    "alt": "Esto sí ha entrado en el montaje final:"
   },
   "footer_cols": {
     "services": "Servicios",

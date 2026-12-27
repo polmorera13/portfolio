@@ -515,10 +515,14 @@
     "home": "Back to the home page"
   },
   "notfound": {
-    "h1": "This page doesn't exist",
-    "text": "The link may be wrong or the page may have moved.",
+    "eyebrow": "Error 404 · Blooper",
+    "h1": "Cut! This page didn't make the final edit.",
+    "text": "The link may be wrong or the page may have moved. Head back to the home page, or let's shoot something together.",
     "home": "Go to the home page",
-    "contact": "Get in touch"
+    "contact": "Get in touch",
+    "caption": "Wait, what page?",
+    "take": "TAKE 404",
+    "alt": "This did make the final cut:"
   },
   "footer_cols": {
     "services": "Services",
