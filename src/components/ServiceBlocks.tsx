@@ -58,6 +58,25 @@ export function RelatedCases({ slugs }: { slugs: string[] }) {
   );
 }
 
+/** Tarjetas de título y texto (páginas "Creador UGC hombre" y "Creador UGC en Barcelona"). */
+export function TextCards({ title, items, cols }: { title: string; items: { t: string; d: string; href?: string }[]; cols: 3 | 4 }) {
+  return (
+    <section className="max-w-content mx-auto section-padding py-10 lg:py-14 flex flex-col gap-6">
+      <h2 className="text-off-white font-bold text-2xl lg:text-3xl">{title}</h2>
+      <div className={`grid grid-cols-1 gap-4 ${cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+        {items.map((it) => (
+          <div key={it.t} className="rounded-2xl border border-off-white/10 bg-charcoal/50 p-6 flex flex-col gap-2">
+            <h3 className="text-off-white font-bold text-lg leading-snug">
+              {it.href ? <a href={it.href} className="text-brand-blue hover:text-off-white transition-colors">{it.t} →</a> : it.t}
+            </h3>
+            <p className="text-off-white/85" style={{ fontSize: "16px", lineHeight: 1.6 }}>{it.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Enlace a la página "Creador UGC hombre" (portada, Sobre mí y servicios). */
 export function UgcMaleLink({ textKey, className = "" }: { textKey: "links.ugc_male_about" | "links.ugc_male_svc"; className?: string }) {
   const { t } = useTranslation();

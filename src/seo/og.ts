@@ -55,6 +55,8 @@ export function ogText(key: PageKey, lang: Locale): OgText {
     title = t.guide.h1;
   } else if (key === "ugc-male") {
     title = t.ugcpage.crumb;
+  } else if (key === "ugc-barcelona") {
+    title = t.bcnpage.h1;
   } else if (key === "cases") {
     title = t.casespage.h1;
   } else if (key === "about") {

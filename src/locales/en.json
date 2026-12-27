@@ -328,7 +328,9 @@
     "more_about": "More about me →",
     "ugc_male_about": "What I do as a male UGC creator →",
     "ugc_male_svc": "Looking for a male UGC creator? →",
-    "guide": "What is UGC: a guide →"
+    "guide": "What is UGC: a guide →",
+    "ugc_bcn": "UGC creator in Barcelona →",
+    "ugc_male_page": "Male UGC creator in Spain →"
   },
   "svcpage": {
     "examples": "Examples",
@@ -538,11 +540,12 @@
     "all_cases": "All case studies",
     "agency_case": "Communications agency",
     "ugc_male": "Male UGC creator",
-    "guide": "What is UGC (guide)"
+    "guide": "What is UGC (guide)",
+    "ugc_bcn": "UGC creator in Barcelona"
   },
   "ugcpage": {
     "crumb": "Male UGC creator",
-    "h1": "Male UGC creator for your brand",
+    "h1": "Male UGC creator in Spain",
     "intro": "I'm Pol Morera, a male UGC creator in Spain. I was one of the first UGC creators in the country and the first male one. I film videos where I talk about your product the way a customer would, for your ads, your social media and your website. I write the script, I film, and my team edits it.",
     "main_aria": "Pol Morera, male UGC creator, in a video for {{brand}}",
     "when_title": "When does a male UGC creator make sense?",
@@ -560,7 +563,59 @@
       "food delivery: Just Eat."
     ],
     "who_title": "You choose who's on camera",
-    "who_text": "Usually it's me. If your campaign needs another man of a different age, or a woman, I work with my network of actors and actresses of different ages and profiles. We decide together based on the tone of the campaign and who you're selling to."
+    "who_text": "Usually it's me. If your campaign needs another man of a different age, or a woman, I work with my network of actors and actresses of different ages and profiles. We decide together based on the tone of the campaign and who you're selling to.",
+    "types_title": "What UGC videos I can film for you",
+    "types": [
+      {
+        "t": "Recommendation to camera",
+        "d": "I explain what problem your product solves, talking the way one of your customers would."
+      },
+      {
+        "t": "Demonstration",
+        "d": "I show how it's used and what it does, so people understand it before they buy."
+      },
+      {
+        "t": "Answer to a question",
+        "d": "I answer a question your customers ask, to camera, like in the video I made for AXA."
+      },
+      {
+        "t": "Several openings for the same ad",
+        "d": "I film different hooks so you can test which one works best: 3 ads with 3 hooks make 9 versions."
+      }
+    ],
+    "why_title": "What my videos have achieved",
+    "why_text": "Over 1,000 videos for more than 300 brands. The main creative in a series for MasterD got 390 conversions on TikTok Ads in 3 months, and Dogfy Diet's leads had a 15% conversion rate."
+  },
+  "bcnpage": {
+    "crumb": "UGC creator in Barcelona",
+    "h1": "UGC creator in Barcelona",
+    "intro": "I'm Pol Morera, a UGC creator in Barcelona. I film videos where a real person talks about your product or your business the way a customer would, for your ads, your social media and your website. I write the script, I film, and my team edits it.",
+    "main_aria": "Pol Morera, UGC creator in Barcelona, in a video for {{brand}}",
+    "ways_title": "I come to your business, or you send me the product",
+    "ways": [
+      {
+        "t": "I film at your business",
+        "d": "If you have premises, a shop, a clinic or an office in or around Barcelona, I come and film there. Travel is included in the quote."
+      },
+      {
+        "t": "I film with your product",
+        "d": "You send it to me and I film it. I write the script and you review it before we film."
+      },
+      {
+        "t": "I film on the street",
+        "d": "Street questions and interviews, like the ones I've done for Ecoembes."
+      }
+    ],
+    "what_title": "What videos I can make for your brand",
+    "what": {
+      "svc-ads": "UGC videos for Instagram, Facebook and TikTok, with several versions to see which one works best.",
+      "svc-social": "A topic plan and monthly packs so you can post consistently.",
+      "svc-corporate": "A video that explains what your company does in a minute."
+    },
+    "lang_title": "In Spanish, Catalan or English",
+    "lang_text": "I speak all three, so we choose the one that works best for who you sell to: Spanish for the whole of Spain, Catalan or Spanish for local customers, or English if you sell abroad.",
+    "who_title": "Who you'll be working with",
+    "who_text": "I was one of the first UGC creators in Spain. I trained at UPC and UOC, and in 2023 I filmed my first video, for Decathlon. Since then I've made over 1,000 videos for more than 300 brands, such as Just Eat, Revolut and Daikin."
   },
   "landing": {
     "eyebrow": "Pol Morera · UGC creator and video producer",

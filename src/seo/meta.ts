@@ -54,14 +54,26 @@ export const META: Record<Exclude<PageKey, "case-masterd" | "case-dogfy" | "case
   },
   "ugc-male": {
     title: {
-      es: "UGC hombre: creador UGC masculino para tu marca · Pol Morera",
-      en: "Male UGC creator in Spain for your brand · Pol Morera",
-      ca: "Creador UGC home per a la teva marca · Pol Morera",
+      es: "Creador UGC hombre en España: vídeos para tu marca | Pol Morera",
+      en: "Male UGC creator in Spain for your brand | Pol Morera",
+      ca: "Creador UGC home a Espanya: vídeos per a la teva marca | Pol Morera",
     },
     description: {
-      es: "Vídeos UGC con un creador hombre para tus anuncios y tus redes: guion, grabación y edición en toda España. Y si necesitas otro perfil, mi red de actores.",
+      es: "Creador UGC hombre para tus anuncios y tus redes: guion, grabación y edición en toda España. Más de 1.000 vídeos para más de 300 marcas.",
       en: "UGC videos with a male creator for your ads and social media: script, filming and editing across Spain. Need another profile? I have a network of actors.",
       ca: "Vídeos UGC amb un creador home per als teus anuncis i xarxes: guió, gravació i edició a tot Espanya. I si cal un altre perfil, la meva xarxa d'actors.",
+    },
+  },
+  "ugc-barcelona": {
+    title: {
+      es: "Creador UGC en Barcelona | Vídeos para marcas · Pol Morera",
+      en: "UGC creator in Barcelona | Videos for brands · Pol Morera",
+      ca: "Creador UGC a Barcelona | Vídeos per a marques · Pol Morera",
+    },
+    description: {
+      es: "Creador UGC en Barcelona: voy a grabar a tu negocio o me envías el producto. Vídeos para anuncios, redes y web, en castellano, catalán o inglés.",
+      en: "UGC creator in Barcelona: I film at your business or you send me the product. Videos for ads, social media and web, in English, Spanish or Catalan.",
+      ca: "Creador UGC a Barcelona: vinc a gravar al teu negoci o m'envies el producte. Vídeos per a anuncis, xarxes i web, en català, castellà o anglès.",
     },
   },
   "guide-ugc": {
@@ -90,14 +102,14 @@ export const META: Record<Exclude<PageKey, "case-masterd" | "case-dogfy" | "case
   },
   about: {
     title: {
-      es: "Sobre Pol Morera, creador UGC hombre en España",
-      en: "About Pol Morera, male UGC creator in Spain",
-      ca: "Sobre Pol Morera, creador UGC home a Espanya",
+      es: "Sobre mí | Pol Morera, creador UGC y productor de vídeo",
+      en: "About me | Pol Morera, UGC creator and video producer",
+      ca: "Sobre mi | Pol Morera, creador UGC i productor de vídeo",
     },
     description: {
-      es: "Pol Morera (Pol Morera de Frutos), creador UGC hombre en España y productor de vídeo en Barcelona. Más de 1.000 vídeos para más de 300 marcas.",
-      en: "Pol Morera (Pol Morera de Frutos), male UGC creator in Spain and video producer in Barcelona. 1,000+ videos for 300+ brands.",
-      ca: "Pol Morera (Pol Morera de Frutos), creador UGC home a Espanya i productor de vídeo a Barcelona. Més de 1.000 vídeos per a més de 300 marques.",
+      es: "La historia de Pol Morera (Pol Morera de Frutos): del primer vídeo para Decathlon en 2023 a más de 1.000 vídeos para más de 300 marcas, desde Barcelona.",
+      en: "The story of Pol Morera (Pol Morera de Frutos): from a first video for Decathlon in 2023 to 1,000+ videos for 300+ brands, based in Barcelona.",
+      ca: "La història de Pol Morera (Pol Morera de Frutos): del primer vídeo per a Decathlon el 2023 a més de 1.000 vídeos per a més de 300 marques, des de Barcelona.",
     },
   },
   privacy: {
@@ -167,6 +179,12 @@ export const BUSINESS_DESCRIPTION: Translated = {
 export const UGC_MALE_SERVICE = {
   name: { es: "Creador UGC hombre", en: "Male UGC creator", ca: "Creador UGC home" } as Translated,
   serviceType: { es: "UGC hombre", en: "Male UGC", ca: "UGC home" } as Translated,
+};
+
+/** Servicio de la página "Creador UGC en Barcelona" (JSON-LD). */
+export const UGC_BCN_SERVICE = {
+  name: { es: "Creador UGC en Barcelona", en: "UGC creator in Barcelona", ca: "Creador UGC a Barcelona" } as Translated,
+  serviceType: { es: "Vídeos UGC", en: "UGC videos", ca: "Vídeos UGC" } as Translated,
 };
 
 export const SERVICE_TYPES: Record<"svc-ads" | "svc-social" | "svc-corporate", Translated> = {

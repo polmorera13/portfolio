@@ -3,7 +3,7 @@ import en from "../locales/en.json";
 import ca from "../locales/ca.json";
 import type { Locale } from "../types";
 import { LOCALES, NOINDEX_PAGES, SITE_URL, CASE_PAGES, pageUrl, type PageKey } from "../routes";
-import { META, OG_LOCALE, PERSON, BUSINESS_DESCRIPTION, SERVICE_TYPES, UGC_MALE_SERVICE } from "./meta";
+import { META, OG_LOCALE, PERSON, BUSINESS_DESCRIPTION, SERVICE_TYPES, UGC_MALE_SERVICE, UGC_BCN_SERVICE } from "./meta";
 import { CASE_DETAILS } from "../data/caseDetails";
 import { privacyPolicy, legalNotice } from "../data/legal";
 import { ogImageUrl, ogText, OG_WIDTH, OG_HEIGHT } from "./og";
@@ -47,6 +47,7 @@ function crumbLabel(key: PageKey, lang: Locale): string {
     case "svc-social": return t.nav.svc_social;
     case "svc-corporate": return t.nav.svc_corporate;
     case "ugc-male": return t.ugcpage.crumb;
+    case "ugc-barcelona": return t.bcnpage.crumb;
     case "guide-ugc": return t.guide.crumb;
     case "cases": return t.nav.cases;
     case "about": return t.aboutpage.h1;
@@ -191,18 +192,21 @@ function structuredData(key: PageKey, lang: Locale, title: string, description: 
       ],
     });
   }
-  if (key === "ugc-male") {
+  if (key === "ugc-male" || key === "ugc-barcelona") {
+    const bcn = key === "ugc-barcelona";
+    const service = bcn ? UGC_BCN_SERVICE : UGC_MALE_SERVICE;
+    const spain = { "@type": "Country", name: "España" };
     return jsonLd({
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "Service",
-          name: UGC_MALE_SERVICE.name[lang],
-          serviceType: UGC_MALE_SERVICE.serviceType[lang],
+          name: service.name[lang],
+          serviceType: service.serviceType[lang],
           description,
           url,
-          provider: { "@id": PERSON_ID },
-          areaServed: { "@type": "Country", name: "España" },
+          provider: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: SITE_URL },
+          areaServed: bcn ? [{ "@type": "City", name: "Barcelona" }, spain] : spain,
         },
         breadcrumbList(key, lang),
         ...videoNodes(videos, lang),
@@ -310,10 +314,10 @@ export function buildHead(route: HeadRoute): { html: string; lang: Locale } {
       `<link rel="preload" as="image" type="image/webp" href="${MEDIA}/hero-bg-mobile-v3.webp" media="(orientation: portrait)" fetchpriority="high" />`,
       `<link rel="preload" as="image" type="image/webp" href="${MEDIA}/hero-bg-v3.webp" media="(orientation: landscape)" fetchpriority="high" />`,
     );
-  } else if ((CASE_PAGES.includes(key) || key === "ugc-male") && route.videos?.length) {
+  } else if ((CASE_PAGES.includes(key) || key === "ugc-male" || key === "ugc-barcelona") && route.videos?.length) {
     // Casos: los dos primeros pósters (los vídeos van de dos en dos o más en la primera pantalla);
     // "Creador UGC hombre": el del vídeo principal
-    const n = key === "ugc-male" ? 1 : 2;
+    const n = CASE_PAGES.includes(key) ? 2 : 1;
     for (const v of route.videos.slice(0, n)) {
       const href = v.posterUrl || v.thumbnailUrl;
       if (href) lines.push(`<link rel="preload" as="image" href="${href}" fetchpriority="high" />`);

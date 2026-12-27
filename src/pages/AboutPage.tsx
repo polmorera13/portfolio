@@ -6,7 +6,6 @@ import CtaBlock from "../components/CtaBlock";
 import RotatingPhotos from "../components/RotatingPhotos";
 import { aboutHeroPhotos, aboutStoryPhotos } from "../data/aboutPhotos";
 import LogoMarquee from "../sections/LogoMarquee";
-import { UgcMaleLink } from "../components/ServiceBlocks";
 import type { Locale } from "../types";
 
 export const PROFILES = [
@@ -60,6 +59,7 @@ export default function AboutPage() {
             <h2 className="text-off-white font-bold" style={{ fontSize: "clamp(22px, 2.4vw, 32px)", lineHeight: 1.2 }}>{t("about.title")}</h2>
             <p className="text-steel-blue" style={{ fontSize: "clamp(17px, 1.6vw, 20px)", lineHeight: 1.6 }}>{t("about.p1")}</p>
             <p className="text-steel-blue" style={{ fontSize: "clamp(17px, 1.6vw, 20px)", lineHeight: 1.6 }}>{t("about.p2")}</p>
+            <a href={pageHref("ugc-male", l)} className="self-start text-brand-blue font-semibold text-lg hover:text-off-white transition-colors">{t("links.ugc_male_page")}</a>
           </div>
           <div className="w-full max-w-[400px] mx-auto lg:mx-0">
             <RotatingPhotos photos={aboutHeroPhotos(t)} className="w-full rounded-xl" style={{ aspectRatio: "4/5" }} priority thumbs={false} interval={3500} />
@@ -77,7 +77,7 @@ export default function AboutPage() {
           {(t("aboutpage.story", { returnObjects: true }) as string[]).map((p, i) => (
             <p key={i} className="text-off-white/90" style={{ fontSize: "18px", lineHeight: 1.65 }}>{p}</p>
           ))}
-          <UgcMaleLink textKey="links.ugc_male_about" className="text-lg mt-2" />
+          <a href={pageHref("ugc-barcelona", l)} className="self-start text-brand-blue font-semibold text-lg mt-2 hover:text-off-white transition-colors">{t("links.ugc_bcn")}</a>
         </div>
       </section>
 

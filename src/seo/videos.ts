@@ -6,6 +6,7 @@ import type { InitialData } from "../lib/initialData";
 import { CASE_DETAILS, caseDetailFor } from "../data/caseDetails";
 import { serviceFiles } from "../data/services";
 import { UGC_MALE_MAIN, ugcMaleExamples } from "../data/ugcMale";
+import { UGC_BCN_MAIN, ugcBarcelonaExamples } from "../data/ugcBarcelona";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Vídeos de cada página (casos y servicios), para que Google pueda indexarlos:
@@ -60,16 +61,20 @@ const SVC_OF: Partial<Record<PageKey, "ads" | "organic" | "corporate">> = {
 
 /** Vídeos indexables de una página: todos los del caso, el principal del servicio o los de "Creador UGC hombre". */
 export function pageVideos(key: PageKey, lang: Locale, data: InitialData | null): PageVideo[] {
-  if (key === "ugc-male") {
-    const description = `${tl(lang, "ugcpage.h1")}. ${firstSentence(tl(lang, "ugcpage.intro"))}`;
+  if (key === "ugc-male" || key === "ugc-barcelona") {
+    const bcn = key === "ugc-barcelona";
+    const ns = bcn ? "bcnpage" : "ugcpage";
+    const first = bcn ? UGC_BCN_MAIN : UGC_MALE_MAIN;
+    const examples = bcn ? ugcBarcelonaExamples(data) : ugcMaleExamples(data);
+    const description = `${tl(lang, `${ns}.h1`)}. ${firstSentence(tl(lang, `${ns}.intro`))}`;
     const main: PageVideo = {
-      file: UGC_MALE_MAIN.file,
-      poster: UGC_MALE_MAIN.poster,
+      file: first.file,
+      poster: first.poster,
       vertical: true,
-      name: tl(lang, "ugcpage.main_aria").replace("{{brand}}", UGC_MALE_MAIN.brand),
+      name: tl(lang, `${ns}.main_aria`).replace("{{brand}}", first.brand),
       description,
     };
-    return [main, ...ugcMaleExamples(data).map((v) => ({ file: v.file, poster: v.poster, vertical: true, name: videoName(v.brand, null, lang), description }))];
+    return [main, ...examples.map((v) => ({ file: v.file, poster: v.poster, vertical: true, name: videoName(v.brand, null, lang), description }))];
   }
   const detail = CASE_DETAILS.find((d) => d.page === key);
   if (detail) {

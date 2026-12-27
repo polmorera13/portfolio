@@ -46,7 +46,7 @@ export const UGC_MALE_FAQ: FAQItem[] = [
       ca: "Què és un creador UGC home (male UGC creator)?",
     },
     answer: {
-      es: "Es un creador de contenido que graba vídeos UGC (una persona real hablando de un producto como lo haría un cliente) y que es hombre. En inglés se dice \"male UGC creator\". Es lo que hago yo.",
+      es: "Es un creador de contenido que graba vídeos UGC (una persona real hablando de un producto como lo haría un cliente) y que es hombre. También se le llama creador UGC masculino y, en inglés, \"male UGC creator\". Es lo que hago yo.",
       en: "It's a content creator who films UGC videos (a real person talking about a product the way a customer would) and who is a man. In Spanish it's called \"creador UGC hombre\". It's what I do.",
       ca: "És un creador de contingut que grava vídeos UGC (una persona real parlant d'un producte com ho faria un client) i que és home. En anglès es diu \"male UGC creator\". És el que faig jo.",
     },

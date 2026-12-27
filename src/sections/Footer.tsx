@@ -18,6 +18,7 @@ export default function Footer() {
         { label: t("nav.svc_social"), href: pageHref("svc-social", lang) },
         { label: t("nav.svc_corporate"), href: pageHref("svc-corporate", lang) },
         { label: t("footer_cols.ugc_male"), href: pageHref("ugc-male", lang) },
+        { label: t("footer_cols.ugc_bcn"), href: pageHref("ugc-barcelona", lang) },
         { label: t("footer_cols.guide"), href: pageHref("guide-ugc", lang) },
       ],
     },

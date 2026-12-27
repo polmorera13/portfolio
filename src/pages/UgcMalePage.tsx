@@ -12,7 +12,7 @@ import CtaBlock from "../components/CtaBlock";
 import FaqList from "../components/FaqList";
 import VideoPlayer from "../components/VideoPlayer";
 import ServiceVideo from "../components/ServiceVideo";
-import { ProcessSteps, RelatedCases } from "../components/ServiceBlocks";
+import { ProcessSteps, RelatedCases, TextCards } from "../components/ServiceBlocks";
 import type { Locale } from "../types";
 
 /** Creador UGC hombre: /creador-ugc-hombre/, /en/male-ugc-creator-spain/, /ca/creador-ugc-home/. */
@@ -26,6 +26,7 @@ export default function UgcMalePage() {
   const names = pageVideos("ugc-male", l, data).map((v) => v.name);
   const faqs = [...UGC_MALE_FAQ, ...faqItems.filter((f) => f.question.es === "¿Cuánto cuesta?")];
   const when = t("ugcpage.when", { returnObjects: true }) as string[];
+  const types = t("ugcpage.types", { returnObjects: true }) as { t: string; d: string }[];
   const sectors = t("ugcpage.sectors", { returnObjects: true }) as string[];
 
   return (
@@ -82,6 +83,8 @@ export default function UgcMalePage() {
         </ul>
       </section>
 
+      <TextCards title={t("ugcpage.types_title")} items={types} cols={4} />
+
       {/* Tú decides quién sale */}
       <section className="max-w-content mx-auto section-padding py-10 lg:py-14 flex flex-col gap-4">
         <h2 className="text-off-white font-bold text-2xl lg:text-3xl">{t("ugcpage.who_title")}</h2>
@@ -109,12 +112,18 @@ export default function UgcMalePage() {
         </section>
       )}
 
-      <section className="max-w-content mx-auto section-padding pb-4">
-        <a href={pageHref("guide-ugc", l)} className="text-brand-blue font-semibold hover:text-off-white transition-colors">{t("links.guide")}</a>
+      {/* Resultados publicados en los casos */}
+      <section className="max-w-content mx-auto section-padding py-10 lg:py-14 flex flex-col gap-4">
+        <h2 className="text-off-white font-bold text-2xl lg:text-3xl">{t("ugcpage.why_title")}</h2>
+        <p className="text-steel-blue max-w-3xl" style={{ fontSize: "18px", lineHeight: 1.6 }}>{t("ugcpage.why_text")}</p>
+        <p className="flex flex-wrap gap-x-8 gap-y-2">
+          <a href={pageHref("ugc-barcelona", l)} className="text-brand-blue font-semibold hover:text-off-white transition-colors">{t("links.ugc_bcn")}</a>
+          <a href={pageHref("guide-ugc", l)} className="text-brand-blue font-semibold hover:text-off-white transition-colors">{t("links.guide")}</a>
+        </p>
       </section>
 
       <ProcessSteps />
-      <RelatedCases slugs={["masterd"]} />
+      <RelatedCases slugs={["masterd", "dogfy"]} />
 
       {/* Preguntas */}
       <section className="max-w-content mx-auto section-padding py-10 lg:py-14">
