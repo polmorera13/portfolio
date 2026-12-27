@@ -123,9 +123,11 @@
   }
 
   // ── Cálculos ──────────────────────────────────────────────────────────────
+  // Las facturas anuladas o sustituidas se ven en la lista, pero no suman en ningún total
+  const cuenta = (f) => !f.no_suma;
   function porMes(y) {
     const m = Array.from({ length: 12 }, () => ({ base: 0, iva: 0, irpf: 0, gastos: 0, ivaSop: 0, cobrado: 0 }));
-    for (const f of D.facturas) if (anioDe(f.fecha) === y) {
+    for (const f of D.facturas) if (cuenta(f) && anioDe(f.fecha) === y) {
       const i = Number(f.fecha.slice(5, 7)) - 1; if (!(i >= 0 && i <= 11)) continue;
       m[i].base += +f.base || 0; m[i].iva += +f.iva || 0; m[i].irpf += +f.irpf || 0;
       if (f.cobrada) m[i].cobrado += +f.total || 0;
@@ -137,7 +139,7 @@
     return m;
   }
   const suma = (arr, k) => arr.reduce((a, x) => a + (x[k] || 0), 0);
-  const pendientes = () => D.facturas.filter((f) => !f.cobrada && !f.rectificativa).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const pendientes = () => D.facturas.filter((f) => cuenta(f) && !f.cobrada && !f.rectificativa).sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   // ── Inicio ────────────────────────────────────────────────────────────────
   let modoChart = "mes";
@@ -151,7 +153,7 @@
     const mq = m.slice(q * 3, q * 3 + 3);
     const ivaQ = suma(mq, "iva") - suma(mq, "ivaSop");
     const delta = factPrev ? ((fact - factPrev) / factPrev) * 100 : null;
-    const nFact = D.facturas.filter((f) => anioDe(f.fecha) === anio).length;
+    const nFact = D.facturas.filter((f) => cuenta(f) && anioDe(f.fecha) === anio).length;
     return `
     <div class="kpis">
       <div class="kpi" style="--c:var(--blue)"><span class="k">Facturado ${anio}</span><span class="v num">${eur(fact)}</span>
@@ -203,7 +205,7 @@
     const out = [];
     for (const f of pendientes()) {
       const d = -dias(f.fecha);
-      out.push({ cls: d > 45 ? "red" : "", icon: "clock", t: `${f.numero ? "Factura " + f.numero : "Factura"} · ${esc(cliNombre(f.cliente))}`, s: `Sin cobrar desde hace ${d} días`, r: eur2(f.total), go: ["facturas", f.id] });
+      out.push({ cls: d > 45 ? "red" : "", icon: "clock", t: `${f.numero ? "Factura " + f.numero : "Factura"} · ${esc(cliNombre(f.cliente))}`, s: `Sin cobrar desde hace ${d} días`, r: eur2(f.total), go: ["facturas", f.id], cobro: f.id });
     }
     for (const k of D.contratos) if (k.derechos_hasta) {
       const d = dias(k.derechos_hasta);
@@ -212,11 +214,11 @@
     for (const p of D.proyectos) if (p.estado === "entregado" && !p.factura)
       out.push({ cls: "blue", icon: "euro", t: `Sin facturar · ${esc(p.titulo)}`, s: esc(cliNombre(p.cliente)), r: p.importe ? eur(p.importe) : "", go: ["proyectos", p.id] });
     if (!out.length) return `<div class="vacio">Todo al día ✨</div>`;
-    return out.slice(0, 12).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span></div>`).join("");
+    return out.slice(0, 12).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Cobrada</button>` : ""}</div>`).join("");
   }
   function ranking() {
     const tot = {};
-    for (const f of D.facturas) if (anioDe(f.fecha) === anio) {
+    for (const f of D.facturas) if (cuenta(f) && anioDe(f.fecha) === anio) {
       const c = cli(f.cliente); const k = c?.padre && cli(c.padre) ? c.padre : f.cliente || "?";
       tot[k] = (tot[k] || 0) + (+f.base || 0);
     }
@@ -254,26 +256,30 @@
   }
   function totalCliente(id, y) {
     const ids = [id, ...D.clientes.filter((h) => h.padre === id).map((h) => h.id)];
-    return D.facturas.filter((f) => ids.includes(f.cliente) && (!y || anioDe(f.fecha) === y)).reduce((a, f) => a + (+f.base || 0), 0);
+    return D.facturas.filter((f) => cuenta(f) && ids.includes(f.cliente) && (!y || anioDe(f.fecha) === y)).reduce((a, f) => a + (+f.base || 0), 0);
   }
 
   // ── Facturas ──────────────────────────────────────────────────────────────
+  function interruptor(f) {
+    if (!cuenta(f) || f.rectificativa) return `<span class="pill mut" title="${esc(f.nota || "")}">${cuenta(f) ? "Rectif." : "Anulada"}</span>`;
+    const tarde = !f.cobrada && -dias(f.fecha) > 45;
+    return `<button class="sw ${f.cobrada ? "on" : tarde ? "tarde" : ""}" role="switch" aria-checked="${!!f.cobrada}" aria-label="Factura ${esc(f.numero)} cobrada" data-cobro="${f.id}"><i></i><span>${f.cobrada ? "Sí" : "No"}</span></button>`;
+  }
   function vFacturas() {
     const F = filtros.facturas, q = F.q.toLowerCase();
     const lista = D.facturas.filter((f) => anioDe(f.fecha) === anio)
-      .filter((f) => F.estado === "todas" || (F.estado === "pend" ? !f.cobrada : f.cobrada))
+      .filter((f) => F.estado === "todas" || (cuenta(f) && !f.rectificativa && (F.estado === "pend" ? !f.cobrada : f.cobrada)))
       .filter((f) => !q || [f.numero, cliNombre(f.cliente), f.etiqueta, f.concepto, f.referencia].join(" ").toLowerCase().includes(q))
       .sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.numero).localeCompare(String(a.numero)));
-    const t = (k) => lista.reduce((a, f) => a + (+f[k] || 0), 0);
+    const t = (k) => lista.filter(cuenta).reduce((a, f) => a + (+f[k] || 0), 0);
     return `<div class="filtros"><input class="inp" id="fq" placeholder="Buscar cliente, número, concepto…" value="${esc(F.q)}">
       <span class="seg" id="fEstado">${[["todas", "Todas"], ["pend", "Pendientes"], ["cob", "Cobradas"]].map(([k, n]) => `<button data-e="${k}" class="${F.estado === k ? "on" : ""}">${n}</button>`).join("")}</span></div>
-    <div class="tw"><table class="tabla"><thead><tr><th>Nº</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="r">Base</th><th class="r">Total</th><th>Estado</th><th></th></tr></thead><tbody>
-    ${lista.map((f) => `<tr class="clic" data-col="facturas" data-id="${f.id}"><td class="num"><b>${esc(f.numero)}</b></td><td class="num">${fdate(f.fecha)}</td>
-      <td>${esc(cliNombre(f.cliente))}${f.etiqueta ? `<div class="sub">${esc(f.etiqueta)}</div>` : ""}</td><td>${esc(f.concepto || "")}</td>
+    <div class="tw"><table class="tabla"><thead><tr><th>Cobrada</th><th>Nº</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="r">Base</th><th class="r">Total</th><th></th></tr></thead><tbody>
+    ${lista.map((f) => `<tr class="clic${cuenta(f) ? "" : " nosuma"}" data-col="facturas" data-id="${f.id}"><td class="cob">${interruptor(f)}</td><td class="num"><b>${esc(f.numero)}</b></td><td class="num" title="${fdate(f.fecha)}">${fdate(f.fecha).slice(0, 5)}</td>
+      <td class="cl" title="${esc(cliNombre(f.cliente))}">${esc(f.etiqueta || cliNombre(f.cliente))}${f.etiqueta && f.etiqueta !== cliNombre(f.cliente) ? `<div class="sub">${esc(cliNombre(f.cliente))}</div>` : ""}</td><td class="conc" title="${esc(f.concepto || "")}">${esc(f.concepto || "")}</td>
       <td class="r num">${eur2(f.base)}</td><td class="r num">${eur2(f.total)}</td>
-      <td><button class="pill ${f.cobrada ? "ok" : -dias(f.fecha) > 45 ? "bad" : "warn"}" data-cobro="${f.id}" title="Cambiar estado">${f.cobrada ? "Cobrada" : "Pendiente"}</button></td>
       <td>${f.doc ? `<button class="docb" data-doc="${f.doc}">${ic("file")}PDF</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="8"><div class="vacio">No hay facturas con estos filtros</div></td></tr>`}
-    </tbody>${lista.length ? `<tfoot><tr><td colspan="4">${lista.length} facturas</td><td class="r num">${eur2(t("base"))}</td><td class="r num">${eur2(t("total"))}</td><td colspan="2"></td></tr></tfoot>` : ""}</table></div>`;
+    </tbody>${lista.length ? `<tfoot><tr><td colspan="5">${lista.length} facturas</td><td class="r num">${eur2(t("base"))}</td><td class="r num">${eur2(t("total"))}</td><td></td></tr></tfoot>` : ""}</table></div>`;
   }
 
   // ── Gastos ────────────────────────────────────────────────────────────────
@@ -318,8 +324,12 @@
     V.querySelectorAll("[data-cobro]").forEach((b) => b.addEventListener("click", async (ev) => {
       ev.stopPropagation();
       const f = D.facturas.find((x) => x.id === b.dataset.cobro); const cobrada = !f.cobrada;
-      Object.assign(f, await api(`/api/negocio/facturas/${f.id}`, { method: "PUT", body: { cobrada, fecha_cobro: cobrada ? hoy() : "" } }));
-      toast(cobrada ? "Marcada como cobrada" : "Marcada como pendiente"); pinta();
+      b.disabled = true;
+      try {
+        Object.assign(f, await api(`/api/negocio/facturas/${f.id}`, { method: "PUT", body: { cobrada, fecha_cobro: cobrada ? hoy() : "" } }));
+        toast(`Factura ${f.numero}: ${cobrada ? "cobrada" : "pendiente"}`);
+      } catch (e) { toast("No se ha guardado: " + e.message); }
+      const y = window.scrollY, tw = $(".tw")?.scrollLeft || 0; pinta(); window.scrollTo(0, y); if ($(".tw")) $(".tw").scrollLeft = tw;
     }));
     const fq = $("#fq"); if (fq) { fq.addEventListener("input", () => { filtros.facturas.q = fq.value; const pos = fq.selectionStart; pinta(); const n = $("#fq"); n.focus(); n.setSelectionRange(pos, pos); }); }
     const gq = $("#gq"); if (gq) { gq.addEventListener("input", () => { filtros.gastos.q = gq.value; const pos = gq.selectionStart; pinta(); const n = $("#gq"); n.focus(); n.setSelectionRange(pos, pos); }); }
@@ -382,7 +392,7 @@
       ["concepto", "Concepto", "text", "full"], ["referencia", "Referencia (OC, contrato, campaña)", "text", "full"],
       ["base", "Base imponible", "number"], ["iva", "IVA (€)", "number"], ["irpf", "IRPF retenido (€)", "number"], ["total", "Total factura", "number"],
       ["cobrada", "Cobrada", "check"], ["fecha_cobro", "Fecha de cobro", "date"], ["proyecto", "Proyecto", "proy"], ["doc", "PDF", "doc", "full"]],
-    gastos: [["fecha", "Fecha", "date"], ["proveedor", "Proveedor"], ["concepto", "Concepto", "text", "full"], ["categoria", "Categoría", ["Software:Software", "Gestoría:Gestoría", "Autónomos:Autónomos", "Equipo:Equipo", "Viajes:Viajes", "Comidas:Comidas", "Colaboradores:Colaboradores", "Publicidad:Publicidad", "Otros:Otros"]],
+    gastos: [["fecha", "Fecha", "date"], ["proveedor", "Proveedor"], ["concepto", "Concepto", "text", "full"], ["categoria", "Categoría", ["Software:Software", "Gestoría:Gestoría", "Autónomos:Autónomos", "Equipo:Equipo", "Viajes:Viajes", "Comidas:Comidas", "Colaboradores:Colaboradores", "Publicidad:Publicidad", "Internet y teléfono:Internet y teléfono", "Formación:Formación", "Otros:Otros"]],
       ["total", "Total con IVA", "number"], ["iva_pct", "IVA %", ["21:21 %", "10:10 %", "4:4 %", "0:0 %"]], ["doc", "PDF", "doc", "full"]],
     contratos: [["titulo", "Contrato", "text", "full"], ["cliente", "Cliente", "cli"], ["fecha", "Fecha de firma", "date"], ["importe", "Importe (sin IVA)", "number"],
       ["derechos_desde", "Derechos desde", "date"], ["derechos_hasta", "Derechos hasta", "date"], ["canales", "Canales (orgánico, paid…)", "text", "full"], ["doc", "PDF", "doc", "full"], ["notas", "Notas", "textarea", "full"]],
@@ -512,7 +522,7 @@
     const ps = D.proyectos.filter((p) => ids.includes(p.cliente));
     const ks = D.contratos.filter((k) => ids.includes(k.cliente));
     const y = new Date().getFullYear();
-    const pend = fs.filter((f) => !f.cobrada).reduce((a, f) => a + (+f.total || 0), 0);
+    const pend = fs.filter((f) => cuenta(f) && !f.rectificativa && !f.cobrada).reduce((a, f) => a + (+f.total || 0), 0);
     $("#fTitulo").textContent = c.nombre;
     $("#fCuerpo").innerHTML = `
       <div class="stats"><div><small>${y}</small><b class="num">${eur(totalCliente(id, y))}</b></div><div><small>${y - 1}</small><b class="num">${eur(totalCliente(id, y - 1))}</b></div><div><small>Pendiente</small><b class="num">${eur(pend)}</b></div></div>

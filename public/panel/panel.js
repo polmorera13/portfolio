@@ -51,6 +51,7 @@
   $("#salir").addEventListener("click", salir);
 
   // ── Cambiar la contraseña ────────────────────────────────────────────────
+  if ($("#claveDlg")) {
   const dlg = $("#claveDlg");
   function modoClave(conCodigo) {
     $("#cActualL").hidden = conCodigo; $("#cCodigoL").hidden = !conCodigo;
@@ -76,6 +77,7 @@
     } catch (err) { if (token) $("#cErr").textContent = err.message; else dlg.close(); }
     btn.disabled = false;
   });
+  }
 
   // ── Dictado por voz (Chrome, Edge, Safari) ──────────────────────────────
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

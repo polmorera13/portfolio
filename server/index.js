@@ -1233,8 +1233,8 @@ const NEG_COLS = {
   clientes: ["nombre", "tipo", "padre", "cif", "direccion", "pais", "contactos", "notas", "color"],
   proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato"],
   facturas: ["numero", "fecha", "cliente", "etiqueta", "concepto", "referencia", "base", "iva", "irpf", "total",
-    "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen", "cantidad", "mencion", "archivo", "generada"],
-  gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc"],
+    "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen", "cantidad", "mencion", "archivo", "generada", "no_suma", "nota"],
+  gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc", "ref", "nota"],
   contratos: ["titulo", "cliente", "proyecto", "fecha", "derechos_desde", "derechos_hasta", "canales", "importe", "doc", "notas"],
 };
 const NEG_ESTADOS = ["propuesta", "confirmado", "produccion", "entregado", "facturado", "cobrado", "perdido"];
@@ -1284,7 +1284,7 @@ function negLimpia(col, body, previo = {}) {
       }));
     } else if (["importe", "base", "iva", "irpf", "total", "iva_pct", "piezas", "cantidad"].includes(k)) {
       const n = Number(v); out[k] = Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
-    } else if (["cobrada", "rectificativa", "generada"].includes(k)) {
+    } else if (["cobrada", "rectificativa", "generada", "no_suma"].includes(k)) {
       out[k] = !!v;
     } else {
       out[k] = str(v, k === "notas" || k === "concepto" ? 4000 : 300);
