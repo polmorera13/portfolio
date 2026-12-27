@@ -65,7 +65,7 @@
   const iniciales = (n) => String(n || "?").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
   const ESTADOS = [
-    ["propuesta", "Propuesta", "#8AAFCC"], ["confirmado", "Confirmado", "#9B8AFB"], ["produccion", "En producción", "#F2B449"],
+    ["propuesta", "Propuesta", "#7F95AB"], ["confirmado", "Confirmado", "#7A62D9"], ["produccion", "En producción", "#D9940F"],
     ["entregado", "Entregado", "#4A90D9"], ["facturado", "Facturado", "#26A5A5"], ["cobrado", "Cobrado", "#3DBE84"],
   ];
 
@@ -157,50 +157,50 @@
     const nFact = D.facturas.filter((f) => cuenta(f) && anioDe(f.fecha) === anio).length;
     return `
     <div class="kpis">
-      <div class="kpi" style="--c:var(--blue)"><span class="k">Facturado ${anio}</span><span class="v num">${eur(fact)}</span>
+      <div class="kpi k-fact"><span class="k">Facturado ${anio}</span><span class="v num">${eur(fact)}</span>
         <span class="d">${delta === null ? `${nFact} facturas` : `<b class="${delta >= 0 ? "up" : "dn"}">${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta).toFixed(0)} %</b> vs. ${anio - 1} a la misma fecha`}</span></div>
-      <div class="kpi" style="--c:var(--bad)"><span class="k">Gastos ${anio} (sin IVA)</span><span class="v num">${eur(gas)}</span><span class="d">${D.gastos.filter((g) => anioDe(g.fecha) === anio).length} gastos</span></div>
-      <div class="kpi" style="--c:var(--ok)"><span class="k">Beneficio ${anio}</span><span class="v num">${eur(neto)}</span><span class="d">facturado − gastos, antes de IRPF</span></div>
-      <div class="kpi" style="--c:var(--warn)"><span class="k">Pendiente de cobro</span><span class="v num">${eur(pendTot)}</span><span class="d">${pend.length} factura${pend.length === 1 ? "" : "s"}</span></div>
-      <div class="kpi" style="--c:var(--vio)"><span class="k">IVA a pagar · ${q + 1}T ${anio}</span><span class="v num">${eur(ivaQ)}</span><span class="d">repercutido − soportado (orientativo)</span></div>
+      <div class="kpi k-gast"><span class="k">Gastos ${anio} (sin IVA)</span><span class="v num">${eur(gas)}</span><span class="d">${D.gastos.filter((g) => anioDe(g.fecha) === anio).length} gastos</span></div>
+      <div class="kpi k-bene"><span class="k">Beneficio ${anio}</span><span class="v num">${eur(neto)}</span><span class="d">facturado − gastos, antes de IRPF</span></div>
+      <div class="kpi k-pend"><span class="k">Pendiente de cobro</span><span class="v num">${eur(pendTot)}</span><span class="d">${pend.length} factura${pend.length === 1 ? "" : "s"}</span></div>
+      <div class="kpi k-iva"><span class="k">IVA a pagar · ${q + 1}T ${anio}</span><span class="v num">${eur(ivaQ)}</span><span class="d">repercutido − soportado (orientativo)</span></div>
     </div>
-    <div class="card">
-      <h3>Facturación y gastos por mes <span class="seg" id="segChart"><button data-m="mes" class="${modoChart === "mes" ? "on" : ""}">Mes</button><button data-m="comp" class="${modoChart === "comp" ? "on" : ""}">vs. ${anio - 1}</button></span></h3>
-      <div class="chart-wrap" id="chartWrap">${chartMeses(m, mp)}</div>
-      <div class="legend">${modoChart === "mes"
-        ? `<span style="--c:var(--blue)">Facturado (base)</span><span style="--c:var(--bad)">Gastos (sin IVA)</span><span style="--c:var(--ok)">Beneficio</span>`
-        : `<span style="--c:var(--blue)">${anio}</span><span style="--c:var(--line2)">${anio - 1}</span>`}</div>
-    </div>
-    <div class="g2">
-      <div class="card"><h3>Requiere tu atención</h3><div class="alist">${atencion()}</div></div>
+    <div class="g2 mitad">
+      <div class="card"><h3>Por mes <span class="seg" id="segChart"><button data-m="mes" class="${modoChart === "mes" ? "on" : ""}">Mes</button><button data-m="comp" class="${modoChart === "comp" ? "on" : ""}">vs. ${anio - 1}</button></span></h3>
+        <div class="chart-wrap" id="chartWrap"></div>
+        <div class="legend">${modoChart === "mes"
+          ? `<span style="--c:#3B82D0">Facturado</span><span style="--c:#E8857B">Gastos</span><span style="--c:#1E9E63">Beneficio</span>`
+          : `<span style="--c:#3B82D0">${anio}</span><span style="--c:#BFD0E1">${anio - 1}</span>`}</div>
+      </div>
       <div class="card"><h3>Mejores clientes <small>${anio}</small></h3><div class="rank">${ranking()}</div></div>
-    </div>`;
+    </div>
+    <div class="card"><h3>Requiere tu atención</h3><div class="alist">${atencion()}</div></div>`;
   }
-  function chartMeses(m, mp) {
-    const W = 880, H = 260, L = 46, B = 26, T = 10, cw = (W - L - 8) / 12;
+  // Se dibuja al tamaño real del hueco: así es bajita y el texto no crece con la pantalla
+  function chartMeses(m, mp, W, H) {
+    const L = 34, B = 20, T = 6, cw = (W - L - 8) / 12;
     const vals = modoChart === "mes" ? m.flatMap((x) => [x.base, x.gastos]) : [...m.map((x) => x.base), ...mp.map((x) => x.base)];
     const max = Math.max(500, ...vals) * 1.12;
-    const step = [250, 500, 1000, 2000, 2500, 5000, 10000].find((s) => max / s <= 5) || 20000;
+    const step = [250, 500, 1000, 2000, 2500, 5000, 10000].find((s) => max / s <= 3.5) || 20000;
     const y = (v) => T + (H - T - B) * (1 - v / max);
     let g = `<g class="grid">`;
     for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W - 4}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? v / 1000 + "k" : v}</text>`;
     g += `</g>`;
     let bars = "", pts = [], hits = "";
     m.forEach((x, i) => {
-      const cx = L + i * cw + cw / 2, bw = Math.min(16, cw / 3.2);
+      const cx = L + i * cw + cw / 2, bw = Math.min(11, cw / 3.2);
       if (modoChart === "mes") {
-        bars += `<rect class="bar-i" x="${cx - bw - 1}" y="${y(x.base)}" width="${bw}" height="${Math.max(0, y(0) - y(x.base))}" rx="3"/>`;
-        bars += `<rect class="bar-g" x="${cx + 1}" y="${y(x.gastos)}" width="${bw}" height="${Math.max(0, y(0) - y(x.gastos))}" rx="3"/>`;
+        bars += `<rect class="bar-i" x="${cx - bw - 1}" y="${y(x.base)}" width="${bw}" height="${Math.max(0, y(0) - y(x.base))}" rx="2"/>`;
+        bars += `<rect class="bar-g" x="${cx + 1}" y="${y(x.gastos)}" width="${bw}" height="${Math.max(0, y(0) - y(x.gastos))}" rx="2"/>`;
         pts.push([cx, y(Math.max(0, x.base - x.gastos))]);
       } else {
-        bars += `<rect class="bar-p" x="${cx - bw - 1}" y="${y(mp[i].base)}" width="${bw}" height="${Math.max(0, y(0) - y(mp[i].base))}" rx="3"/>`;
-        bars += `<rect class="bar-i" x="${cx + 1}" y="${y(x.base)}" width="${bw}" height="${Math.max(0, y(0) - y(x.base))}" rx="3"/>`;
+        bars += `<rect class="bar-p" x="${cx - bw - 1}" y="${y(mp[i].base)}" width="${bw}" height="${Math.max(0, y(0) - y(mp[i].base))}" rx="2"/>`;
+        bars += `<rect class="bar-i" x="${cx + 1}" y="${y(x.base)}" width="${bw}" height="${Math.max(0, y(0) - y(x.base))}" rx="2"/>`;
       }
-      bars += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${MESES[i]}</text>`;
+      bars += `<text x="${cx}" y="${H - 5}" text-anchor="middle">${cw < 30 ? MESES[i][0] : MESES[i]}</text>`;
       hits += `<rect class="hit" data-i="${i}" x="${L + i * cw}" y="${T}" width="${cw}" height="${H - T - B}"/>`;
     });
-    const ln = pts.length ? `<polyline class="ln" points="${pts.map((p) => p.join(",")).join(" ")}"/>${pts.map(([a, b]) => `<circle class="pt" cx="${a}" cy="${b}" r="3"/>`).join("")}` : "";
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica mensual">${g}${bars}${ln}${hits}</svg><div class="tip" id="tip" hidden></div>`;
+    const ln = pts.length ? `<polyline class="ln" points="${pts.map((p) => p.join(",")).join(" ")}"/>${pts.map(([a, b]) => `<circle class="pt" cx="${a}" cy="${b}" r="2.2"/>`).join("")}` : "";
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Gráfica mensual">${g}${bars}${ln}${hits}</svg><div class="tip" id="tip" hidden></div>`;
   }
   function atencion() {
     const out = [];
@@ -215,7 +215,7 @@
     for (const p of D.proyectos) if (p.estado === "entregado" && !p.factura)
       out.push({ cls: "blue", icon: "euro", t: `Sin facturar · ${esc(p.titulo)}`, s: esc(cliNombre(p.cliente)), r: p.importe ? eur(p.importe) : "", go: ["proyectos", p.id] });
     if (!out.length) return `<div class="vacio">Todo al día ✨</div>`;
-    return out.slice(0, 12).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Cobrada</button>` : ""}</div>`).join("");
+    return out.slice(0, 12).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Marcar cobrada</button>` : ""}</div>`).join("");
   }
   function ranking() {
     const tot = {};
@@ -223,7 +223,7 @@
       const c = cli(f.cliente); const k = c?.padre && cli(c.padre) ? c.padre : f.cliente || "?";
       tot[k] = (tot[k] || 0) + (+f.base || 0);
     }
-    const arr = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const arr = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 5);
     if (!arr.length) return `<div class="vacio">Aún no hay facturas en ${anio}</div>`;
     const max = arr[0][1];
     return arr.map(([id, v]) => `<div class="row" data-cli="${esc(id)}"><span>${esc(cliNombre(id))}</span><b class="num">${eur(v)}</b><div class="bar"><i style="width:${(v / max) * 100}%"></i></div></div>`).join("");
@@ -339,7 +339,9 @@
     // Tooltip de la gráfica
     const wrap = $("#chartWrap");
     if (wrap) {
-      const m = porMes(anio), mp = porMes(anio - 1), tip = $("#tip");
+      const m = porMes(anio), mp = porMes(anio - 1);
+      wrap.innerHTML = chartMeses(m, mp, Math.max(260, wrap.clientWidth), innerWidth < 900 ? 130 : 150);
+      const tip = $("#tip");
       wrap.querySelectorAll(".hit").forEach((h) => {
         h.addEventListener("mouseenter", () => {
           const i = +h.dataset.i, x = m[i];
