@@ -12,3 +12,5 @@ Página aislada (noindex) que se publica en https://polmorera.es/test/. No compa
 Para cambiarla: `npm install && npm run build` en esta carpeta y subir lo que cambie en `public/test/`.
 Las imágenes se cachean 30 días: si una cambia, cámbiale el número del nombre.
 Para quitarla: borrar `lab/test-3d/` y `public/test/`.
+
+Revisión de estilo (Hallmark y Unslop): `node build.mjs --revision=ruta/index.html` genera una copia sin minificar para `sloplint.mjs`. El fallo 56 es conocido: los dos bloques fijos son la misma escena encadenada.

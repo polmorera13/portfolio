@@ -39,7 +39,7 @@ export const pagina = ({ css, main }) => `<!doctype html>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/test/fonts/poppins-700.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/test/fonts/poppins-400.woff2">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/test/img/fija-portada-2-800.webp" imagesrcset="/test/img/fija-portada-2-800.webp 800w, /test/img/fija-portada-2-1300.webp 1300w" imagesizes="(max-width: 860px) 130vw, 70vw">
-<script>(function(d){var c=navigator.connection;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))d.classList.add("pin")})(document.documentElement)</script>
+<script>(function(d){var c=navigator.connection;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))d.classList.add("js","pin")})(document.documentElement)</script>
 <style>${css}</style>
 </head>
 <body>
@@ -76,7 +76,7 @@ export const pagina = ({ css, main }) => `<!doctype html>
   <ul class="pista" id="pista" tabindex="0" aria-label="Vídeos hechos para marcas">
     ${TRAB.map(([m, t, f]) => `<li class="ficha"><div class="cara"><img src="${M}/thumbs/${f}-480.webp" srcset="${M}/thumbs/${f}-320.webp 320w, ${M}/thumbs/${f}-480.webp 480w" sizes="(max-width: 860px) 62vw, 290px" width="480" height="853" loading="lazy" decoding="async" alt="Fotograma del vídeo para ${m}"><button class="ver" type="button" data-v="${M}/v720/${f}-web.mp4" aria-label="Ver el vídeo para ${m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="penumbra"></span></div><p><b>${m}</b> ${t}</p></li>`).join("\n    ")}
   </ul>
-  <div class="logos" role="img" aria-label="Marcas con las que he trabajado: ${LOGOS.map((l) => l[0]).join(", ")}"><div class="cinta" aria-hidden="true">${LOGOS.map((l) => logo(l, 1)).join("")}${LOGOS.map((l) => logo(l, 1)).join("")}</div></div>
+  <div class="logos" role="img" aria-label="Marcas con las que he trabajado: ${LOGOS.map((l) => l[0]).join(", ")}"><div class="ancho" aria-hidden="true">${LOGOS.map((l) => logo(l, 1)).join("")}</div></div>
 </section>
 
 <section id="casos" class="casos">
@@ -103,13 +103,13 @@ export const pagina = ({ css, main }) => `<!doctype html>
 
 <section id="dudas" class="claro dudas"><div class="ancho rej2"><h2>Lo que me preguntan antes de empezar</h2><div>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div></section>
 
-<section id="cierre" class="cierre"><div class="ancho rej3"><div class="texto2"><h2>Ahora, tu negocio.</h2><p class="entra">Te digo qué 3 vídeos necesita. Gratis y en 2 días.</p><div class="ctas">${boton()}</div><p class="nota">Respondemos en menos de 24 horas. Desde Barcelona para toda España.</p></div>
+<section id="cierre" class="cierre"><div class="ancho rej3"><div class="texto2"><h2>Ahora, tu negocio</h2><p class="entra">Te digo qué 3 vídeos necesita. Gratis y en 2 días.</p><div class="ctas">${boton()}</div><p class="nota">Respondemos en menos de 24 horas. Desde Barcelona para toda España.</p></div>
   <div class="caja" id="caja-cierre"><img class="fija" src="/test/img/fija-cierre-2.webp" width="900" height="900" loading="lazy" decoding="async" alt=""></div></div></section>
 </main>
-<footer class="pie"><div class="ancho"><p>© 2026 Pol Morera Productions · Barcelona</p><p><a href="mailto:hello@polmorera.es">hello@polmorera.es</a><a href="/">Web actual</a><a href="/politica-privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a></p></div></footer>
+<footer class="pie"><div class="ancho"><p>© 2026 Pol Morera Productions, Barcelona</p><p><a href="mailto:hello@polmorera.es">hello@polmorera.es</a><a href="/">Web actual</a><a href="/politica-privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a></p></div></footer>
 <div class="franja" aria-hidden="true"></div>
 <div class="barra" id="barra" inert><p>Te digo qué 3 vídeos necesita tu negocio. Gratis y en 2 días.</p>${boton()}</div>
-<script type="module" src="/test/${main}"></script>
+<script type="module" src="/test/${main}" onerror="document.documentElement.classList.remove('pin')"></script>
 </body>
 </html>
 `;

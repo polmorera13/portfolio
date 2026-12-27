@@ -73,7 +73,9 @@ if (!quieto) {
   pista.addEventListener("scroll", pg, { passive: true }); addEventListener("resize", pg); gira();
 }
 const mueve = (n) => { const w = fichas[1].offsetLeft - fichas[0].offsetLeft; pista.scrollBy({ left: n * w, behavior: quieto ? "auto" : "smooth" }); };
-$("#antes").addEventListener("click", () => mueve(-1)); $("#despues").addEventListener("click", () => mueve(1));
+const bA = $("#antes"), bD = $("#despues"), topes = () => { const x = pista.scrollLeft, f = pista.scrollWidth - pista.clientWidth; for (const [b, no, otro] of [[bA, x < 8, bD], [bD, x > f - 8, bA]]) if (b.disabled !== no) { const tenia = document.activeElement === b; b.disabled = no; if (no && tenia) otro.focus({ preventScroll: true }); } };
+pista.addEventListener("scroll", topes, { passive: true }); addEventListener("resize", topes); topes();
+bA.addEventListener("click", () => mueve(-1)); bD.addEventListener("click", () => mueve(1));
 const para = () => $$("#pista video").forEach((v) => { const b = v.closest(".cara"); v.pause(); v.remove(); b.classList.remove("viendo"); });
 $$("#pista .ver").forEach((b) => b.addEventListener("click", () => {
   para(); const cara = b.closest(".cara"), f = b.closest(".ficha"), v = document.createElement("video");

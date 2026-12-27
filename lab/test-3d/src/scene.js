@@ -297,7 +297,9 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
       cartas.forEach(({ g, a, b }) => {
         const { c, f, n } = g.userData, r = tramo(nu, n * 0.045, 0.6 + n * 0.045), cen = Math.sin(r * Math.PI);
         g.position.set((c - 1) * sepX * esc * r, (1 - f) * sepY * esc * r, cen * 0.3 - n * 0.001); g.scale.setScalar(mix(1.08, esc, tramo(nu, 0, 0.55)));
-        g.rotation.y = (1 - r) * 0 + cen * (c - 1) * 0.7; g.rotation.x = cen * (f - 1) * -0.4; const v = n === 0 ? 1 : tramo(nu, 0.02, 0.1); a.u.op.value = b.u.op.value = v;
+        g.rotation.y = (1 - r) * 0 + cen * (c - 1) * 0.7; g.rotation.x = cen * (f - 1) * -0.4; const v = n === 0 ? 1 : tramo(nu, 0.02, 0.1); a.u.op.value = v;
+        // El rótulo sale cuando su tarjeta ya está en su sitio: nunca cruza la cara de otra
+        b.u.op.value = tramo(nu, 0.58 + n * 0.045, 0.64 + n * 0.045); b.visible = b.u.op.value > 0;
       });
       nueve.rotation.set(s.my * 0.12, s.mx * 0.22, 0);
       encuadra(cx, cy, alto);
