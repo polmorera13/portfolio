@@ -78,7 +78,12 @@ export function crearEscena({ lienzo, marcas, horizontales, atlas, estado, reduc
   const gLente = new THREE.CylinderGeometry(0.036, 0.036, 0.016, 28).rotateX(Math.PI / 2);
   const mCuerpo = new THREE.MeshPhysicalMaterial({ color: "#2b4058", metalness: 0.95, roughness: 0.26, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const mLente = new THREE.MeshPhysicalMaterial({ color: "#05080d", metalness: 0.2, roughness: 0.05, clearcoat: 1 });
-  const mCristal = new THREE.MeshPhysicalMaterial({ color: "#000", roughness: 0.06, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.045, specularIntensity: 0.4 });
+  // brillo del cristal: una franja diagonal que se desplaza al girar el móvil
+  const mCristal = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: "varying vec2 u;varying float g;void main(){u=uv;vec3 n=normalize(normalMatrix*vec3(0.,0.,1.));g=n.x*1.5+n.y*.7;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader: "varying vec2 u;varying float g;void main(){float d=u.x*.8+u.y*.55-.75-g;float f=smoothstep(.2,0.,abs(d))*.13+smoothstep(.05,0.,abs(d-.3))*.07;gl_FragColor=vec4(vec3(.8,.9,1.)*f,1.);}",
+  });
 
   const texturas = new Map();
   const foto = (url) => {
