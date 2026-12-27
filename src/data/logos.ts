@@ -61,7 +61,7 @@ export const logos: LogoItem[] = [
   { name: "Kit Digital", file: "/logos/kitdigital.webp", width: 360, height: 103 },
   { name: "El Método Rico", file: "/logos/metodorico.webp", width: 360, height: 72 },
   { name: "QuéComparo.es", file: "/logos/quecomparo.webp", width: 306, height: 116, scale: 0.9 },
-  { name: "Wala", file: "/logos/wala.webp", width: 116, height: 116, scale: 0.85 },
+  { name: "Wala", file: "/logos/wala-2.webp", width: 249, height: 86 },
   { name: "Roamless", file: "/logos/roamless.webp", width: 360, height: 63 },
   { name: "Murwal", file: "/logos/murwal.webp", width: 360, height: 58 },
   { name: "Nordy", file: "/logos/nordy.webp", width: 360, height: 104 },
