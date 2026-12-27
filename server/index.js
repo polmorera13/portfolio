@@ -8,6 +8,7 @@ import { promisify } from "node:util";
 import fs from "node:fs/promises";
 import fss from "node:fs";
 import path from "node:path";
+import nodeCryptoTop from "node:crypto";
 
 const execFileP = promisify(execFile);
 
@@ -207,11 +208,49 @@ function requireAuth(req, res, next) {
 // ── Routes ────────────────────────────────────────────────────────────────────
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
+// ── Seguridad básica ────────────────────────────────────────────────────────
+// IP real del visitante: Traefik AÑADE la IP que ve al final de X-Forwarded-For, así que
+// la buena es la última (la primera la puede inventar el propio navegador).
+function clientIp(req) {
+  const xff = String(req.headers["x-forwarded-for"] || "").split(",").map((x) => x.trim()).filter(Boolean);
+  return xff.length ? xff[xff.length - 1] : String(req.socket?.remoteAddress || "");
+}
+// Freno a intentos de contraseña por IP: max fallos → bloqueo de minutos
+function makeFreno(max, minutos) {
+  const m = new Map();
+  return {
+    bloqueado(ip) { const f = m.get(ip); return !!(f && f.hasta > Date.now()); },
+    fallo(ip) {
+      const f = m.get(ip) || { n: 0, hasta: 0 };
+      f.n += 1;
+      if (f.n >= max) { f.n = 0; f.hasta = Date.now() + minutos * 60 * 1000; }
+      m.set(ip, f);
+    },
+    ok(ip) { m.delete(ip); },
+  };
+}
+function igualSeguro(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !a || !b) return false;
+  const ha = nodeCryptoTop.createHash("sha256").update(a).digest();
+  const hb = nodeCryptoTop.createHash("sha256").update(b).digest();
+  return nodeCryptoTop.timingSafeEqual(ha, hb);
+}
+const frenoAdmin = makeFreno(8, 15);
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
+
 app.post("/api/login", (req, res) => {
+  const ip = clientIp(req);
+  if (frenoAdmin.bloqueado(ip)) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
   const { password } = req.body || {};
-  if (password !== ADMIN_PASSWORD) {
+  if (!igualSeguro(password, ADMIN_PASSWORD)) {
+    frenoAdmin.fallo(ip);
     return res.status(401).json({ error: "invalid" });
   }
+  frenoAdmin.ok(ip);
   const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "30d" });
   res.json({ token });
 });
@@ -846,21 +885,18 @@ function panelPassOk(cfg, pass) {
 }
 
 // Freno a los intentos de contraseña (por IP): 8 fallos → 15 minutos fuera
-const panelFallos = new Map();
+const frenoPanel = makeFreno(8, 15);
 app.post("/api/panel/login", async (req, res) => {
-  const ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
-  const f = panelFallos.get(ip) || { n: 0, hasta: 0 };
-  if (f.hasta > Date.now()) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
+  const ip = clientIp(req);
+  if (frenoPanel.bloqueado(ip)) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
   const cfg = await panelConfig();
   const pw = req.body?.password;
-  const adminOk = typeof pw === "string" && pw.length > 0 && pw === ADMIN_PASSWORD;
+  const adminOk = igualSeguro(pw, ADMIN_PASSWORD);
   if (!adminOk && !panelPassOk(cfg, pw)) {
-    f.n += 1;
-    if (f.n >= 8) { f.n = 0; f.hasta = Date.now() + 15 * 60 * 1000; }
-    panelFallos.set(ip, f);
+    frenoPanel.fallo(ip);
     return res.status(401).json({ error: "contraseña incorrecta" });
   }
-  panelFallos.delete(ip);
+  frenoPanel.ok(ip);
   res.json({ token: jwt.sign({ role: "panel" }, JWT_SECRET, { expiresIn: "30d" }) });
 });
 
@@ -1136,6 +1172,248 @@ app.get("/api/panel/agente/resueltos", requireAgente, async (_req, res) => {
 });
 app.get("/api/panel/agente/tareas", requireAgente, async (_req, res) => {
   res.json((await panelRead()).tareas);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NEGOCIO (polmorera.es/panel/negocio): CRM de Pol — clientes, proyectos, facturas,
+// gastos, contratos y derechos. Más protegido que el resto del panel:
+//  · contraseña del panel + código de 6 cifras de la app del móvil (TOTP, RFC 6238)
+//  · sesión de 12 h, con "cerrar todas las sesiones" (versión de sesión en config)
+//  · los PDF viven en /data/negocio/docs (fuera de /data/media: nunca son públicos)
+//    y solo se descargan con sesión
+//  · registro de accesos en /data/negocio/accesos.log
+// Datos: /data/negocio/negocio.json · Secreto TOTP y versión de sesión en
+// /data/panel/config.json (negocio_totp, negocio_sv). El agente del PC (x-agente)
+// puede dar de alta registros y subir PDF, y descargar una copia de seguridad.
+// ─────────────────────────────────────────────────────────────────────────────
+const NEG_DIR = process.env.NEGOCIO_DIR || path.join(path.dirname(HERO_PATH), "negocio");
+const NEG_DATA = path.join(NEG_DIR, "negocio.json");
+const NEG_DOCS = path.join(NEG_DIR, "docs");
+const NEG_LOG = path.join(NEG_DIR, "accesos.log");
+const NEG_COLS = {
+  clientes: ["nombre", "tipo", "padre", "cif", "direccion", "pais", "contactos", "notas", "color"],
+  proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato"],
+  facturas: ["numero", "fecha", "cliente", "etiqueta", "concepto", "referencia", "base", "iva", "irpf", "total",
+    "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen"],
+  gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc"],
+  contratos: ["titulo", "cliente", "proyecto", "fecha", "derechos_desde", "derechos_hasta", "canales", "importe", "doc", "notas"],
+};
+const NEG_ESTADOS = ["propuesta", "confirmado", "produccion", "entregado", "facturado", "cobrado", "perdido"];
+const negUpload = multer({ dest: "/tmp/uploads", limits: { fileSize: 25 * 1024 * 1024 } });
+let negQueue = Promise.resolve();
+
+async function negRead() {
+  try {
+    const d = JSON.parse(await fs.readFile(NEG_DATA, "utf8"));
+    for (const c of Object.keys(NEG_COLS)) if (!Array.isArray(d[c])) d[c] = [];
+    if (!d.docs || typeof d.docs !== "object") d.docs = {};
+    return d;
+  } catch {
+    return { clientes: [], proyectos: [], facturas: [], gastos: [], contratos: [], docs: {} };
+  }
+}
+function negUpdate(fn) {
+  const job = negQueue.then(async () => {
+    const d = await negRead();
+    const out = await fn(d);
+    await fs.mkdir(NEG_DIR, { recursive: true });
+    const tmp = NEG_DATA + ".tmp";
+    await fs.writeFile(tmp, JSON.stringify(d, null, 1), "utf8");
+    await fs.rename(tmp, NEG_DATA);
+    return out;
+  });
+  negQueue = job.catch(() => {});
+  return job;
+}
+async function negLog(req, evento) {
+  try {
+    await fs.mkdir(NEG_DIR, { recursive: true });
+    const ua = String(req.headers["user-agent"] || "").slice(0, 120).replace(/[\r\n\t]/g, " ");
+    await fs.appendFile(NEG_LOG, `${new Date().toISOString()}\t${clientIp(req)}\t${evento}\t${ua}\n`);
+  } catch {}
+}
+// Limpia un registro: solo los campos permitidos y con tipos sensatos
+function negLimpia(col, body, previo = {}) {
+  const out = { ...previo };
+  for (const k of NEG_COLS[col]) {
+    if (!(k in (body || {}))) continue;
+    const v = body[k];
+    if (v === null) { out[k] = null; continue; }
+    if (k === "contactos") {
+      out[k] = (Array.isArray(v) ? v : []).slice(0, 20).map((c) => ({
+        nombre: str(c?.nombre, 120), email: str(c?.email, 160), tel: str(c?.tel, 40), rol: str(c?.rol, 80),
+      }));
+    } else if (["importe", "base", "iva", "irpf", "total", "iva_pct", "piezas"].includes(k)) {
+      const n = Number(v); out[k] = Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+    } else if (["cobrada", "rectificativa"].includes(k)) {
+      out[k] = !!v;
+    } else {
+      out[k] = str(v, k === "notas" || k === "concepto" ? 4000 : 300);
+    }
+  }
+  if (col === "proyectos" && out.estado && !NEG_ESTADOS.includes(out.estado)) out.estado = "propuesta";
+  return out;
+}
+
+// ── TOTP (Google Authenticator, Authy…) sin dependencias ─────────────────────
+function b32decode(s) {
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  for (const ch of String(s).replace(/=+$/, "").toUpperCase().replace(/\s/g, "")) {
+    const i = A.indexOf(ch); if (i < 0) continue; bits += i.toString(2).padStart(5, "0");
+  }
+  const out = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2));
+  return Buffer.from(out);
+}
+function totpAt(secret, counter) {
+  const buf = Buffer.alloc(8);
+  buf.writeBigUInt64BE(BigInt(counter));
+  const h = nodeCryptoTop.createHmac("sha1", b32decode(secret)).update(buf).digest();
+  const o = h[h.length - 1] & 15;
+  const n = ((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3];
+  return String(n % 1e6).padStart(6, "0");
+}
+// Devuelve el contador usado (para no aceptar el mismo código dos veces) o -1
+function totpCheck(secret, code, ultimo = -1) {
+  if (!secret || !/^\d{6}$/.test(String(code || ""))) return -1;
+  const now = Math.floor(Date.now() / 30000);
+  for (const d of [0, -1, 1]) {
+    const c = now + d;
+    if (c > ultimo && igualSeguro(totpAt(secret, c), String(code))) return c;
+  }
+  return -1;
+}
+
+const frenoNegocio = makeFreno(5, 30);
+app.post("/api/negocio/login", async (req, res) => {
+  const ip = clientIp(req);
+  if (frenoNegocio.bloqueado(ip)) { negLog(req, "bloqueado"); return res.status(429).json({ error: "Demasiados intentos. Espera 30 minutos." }); }
+  const cfg = await panelConfig();
+  if (!cfg.negocio_totp) return res.status(503).json({ error: "Falta activar la doble verificación." });
+  const passOk = igualSeguro(req.body?.password, ADMIN_PASSWORD) || panelPassOk(cfg, req.body?.password);
+  const usado = passOk ? totpCheck(cfg.negocio_totp, req.body?.codigo, cfg.negocio_totp_ultimo ?? -1) : -1;
+  if (!passOk || usado < 0) {
+    frenoNegocio.fallo(ip);
+    negLog(req, passOk ? "codigo_incorrecto" : "contraseña_incorrecta");
+    return res.status(401).json({ error: "Contraseña o código incorrectos." });
+  }
+  frenoNegocio.ok(ip);
+  // Guarda el último código usado (no se puede reutilizar)
+  try {
+    const c2 = await panelConfig(); c2.negocio_totp_ultimo = usado;
+    await fs.writeFile(PANEL_CONFIG + ".tmp", JSON.stringify(c2, null, 1)); await fs.rename(PANEL_CONFIG + ".tmp", PANEL_CONFIG);
+  } catch {}
+  negLog(req, "entrada");
+  res.json({ token: jwt.sign({ role: "negocio", sv: cfg.negocio_sv || 0 }, JWT_SECRET, { expiresIn: "12h" }) });
+});
+async function requireNegocio(req, res, next) {
+  const h = req.headers.authorization || "";
+  try {
+    const p = jwt.verify(h.startsWith("Bearer ") ? h.slice(7) : "", JWT_SECRET);
+    const cfg = await panelConfig();
+    if (p.role !== "negocio" || (p.sv || 0) !== (cfg.negocio_sv || 0)) throw new Error("x");
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  } catch {
+    res.status(401).json({ error: "sesión caducada" });
+  }
+}
+app.post("/api/negocio/cerrar-sesiones", requireNegocio, async (req, res) => {
+  const cfg = await panelConfig();
+  cfg.negocio_sv = (cfg.negocio_sv || 0) + 1;
+  await fs.writeFile(PANEL_CONFIG + ".tmp", JSON.stringify(cfg, null, 1)); await fs.rename(PANEL_CONFIG + ".tmp", PANEL_CONFIG);
+  negLog(req, "cerrar_todas");
+  res.json({ ok: true });
+});
+app.get("/api/negocio/datos", requireNegocio, async (_req, res) => res.json(await negRead()));
+app.get("/api/negocio/accesos", requireNegocio, async (_req, res) => {
+  try {
+    const t = await fs.readFile(NEG_LOG, "utf8");
+    res.json(t.trim().split("\n").slice(-40).reverse().map((l) => { const [ts, ip, ev] = l.split("\t"); return { ts, ip, ev }; }));
+  } catch { res.json([]); }
+});
+
+// Alta, cambio y borrado de cualquier colección
+async function negGuardar(col, id, body) {
+  return negUpdate((d) => {
+    if (id) {
+      const i = d[col].findIndex((x) => x.id === id);
+      if (i < 0) return null;
+      d[col][i] = { ...negLimpia(col, body, d[col][i]), id, cambiado: panelNow() };
+      return d[col][i];
+    }
+    const nuevo = { ...negLimpia(col, body), id: panelId(), creado: panelNow() };
+    d[col].push(nuevo);
+    return nuevo;
+  });
+}
+app.post("/api/negocio/:col", requireNegocio, async (req, res) => {
+  if (!NEG_COLS[req.params.col]) return res.status(404).end();
+  res.json(await negGuardar(req.params.col, null, req.body));
+});
+app.put("/api/negocio/:col/:id", requireNegocio, async (req, res) => {
+  if (!NEG_COLS[req.params.col]) return res.status(404).end();
+  const r = await negGuardar(req.params.col, req.params.id, req.body);
+  r ? res.json(r) : res.status(404).json({ error: "no existe" });
+});
+app.delete("/api/negocio/:col/:id", requireNegocio, async (req, res) => {
+  const col = req.params.col;
+  if (!NEG_COLS[col]) return res.status(404).end();
+  const ok = await negUpdate((d) => { const n = d[col].length; d[col] = d[col].filter((x) => x.id !== req.params.id); return d[col].length < n; });
+  negLog(req, `borrar_${col}`);
+  res.json({ ok });
+});
+
+// PDF: se guardan con id aleatorio; el nombre original solo en negocio.json
+async function negGuardarDoc(file) {
+  if (!file) throw new Error("sin archivo");
+  const okTipo = /\.(pdf|png|jpe?g|docx?|xlsx?)$/i.test(file.originalname || "");
+  if (!okTipo) { await fs.rm(file.path, { force: true }); throw new Error("tipo no permitido"); }
+  const id = nodeCryptoTop.randomBytes(12).toString("hex");
+  await fs.mkdir(NEG_DOCS, { recursive: true });
+  await fs.copyFile(file.path, path.join(NEG_DOCS, id));
+  await fs.rm(file.path, { force: true });
+  const nombre = str(Buffer.from(file.originalname, "latin1").toString("utf8"), 200);
+  await negUpdate((d) => { d.docs[id] = { nombre, size: file.size, subido: panelNow() }; });
+  return { id, nombre };
+}
+app.post("/api/negocio-docs", requireNegocio, negUpload.single("archivo"), async (req, res) => {
+  try { res.json(await negGuardarDoc(req.file)); } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.get("/api/negocio-docs/:id", requireNegocio, async (req, res) => {
+  if (!/^[a-f0-9]{24}$/.test(req.params.id)) return res.status(404).end();
+  const d = await negRead();
+  const meta = d.docs[req.params.id];
+  const p = path.join(NEG_DOCS, req.params.id);
+  if (!meta || !fss.existsSync(p)) return res.status(404).end();
+  negLog(req, `ver_doc ${meta.nombre}`);
+  const pdf = /\.pdf$/i.test(meta.nombre);
+  res.setHeader("Content-Type", pdf ? "application/pdf" : "application/octet-stream");
+  res.setHeader("Content-Disposition", `${pdf ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(meta.nombre)}`);
+  fss.createReadStream(p).pipe(res);
+});
+
+// ── Agente del PC: alta/actualización por clave natural, subida de PDF y copia ─
+app.post("/api/negocio/agente/upsert", requireAgente, async (req, res) => {
+  const { col, clave, item } = req.body || {};
+  if (!NEG_COLS[col] || !item) return res.status(400).json({ error: "col/item" });
+  const r = await negUpdate((d) => {
+    const i = clave ? d[col].findIndex((x) => String(x[clave] ?? "") === String(item[clave] ?? "") && item[clave] != null) : -1;
+    if (i >= 0) { d[col][i] = { ...negLimpia(col, item, d[col][i]), cambiado: panelNow() }; return d[col][i]; }
+    const n = { ...negLimpia(col, item), id: panelId(), creado: panelNow() }; d[col].push(n); return n;
+  });
+  res.json(r);
+});
+app.post("/api/negocio/agente/doc", requireAgente, negUpload.single("archivo"), async (req, res) => {
+  try { res.json(await negGuardarDoc(req.file)); } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.get("/api/negocio/agente/copia", requireAgente, async (_req, res) => res.json(await negRead()));
+app.get("/api/negocio/agente/doc/:id", requireAgente, async (req, res) => {
+  if (!/^[a-f0-9]{24}$/.test(req.params.id)) return res.status(404).end();
+  const p = path.join(NEG_DOCS, req.params.id);
+  if (!fss.existsSync(p)) return res.status(404).end();
+  res.download(p, req.params.id);
 });
 
 app.listen(PORT, () => console.log(`API on :${PORT}`));
