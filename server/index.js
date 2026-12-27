@@ -1231,7 +1231,7 @@ const NEG_DOCS = path.join(NEG_DIR, "docs");
 const NEG_LOG = path.join(NEG_DIR, "accesos.log");
 const NEG_COLS = {
   clientes: ["nombre", "tipo", "padre", "cif", "direccion", "pais", "contactos", "notas", "color"],
-  proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato", "ref", "email_para", "email_cc"],
+  proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato", "ref", "email_para", "email_cc", "logo"],
   facturas: ["numero", "fecha", "cliente", "etiqueta", "concepto", "referencia", "base", "iva", "irpf", "total",
     "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen", "cantidad", "mencion", "archivo", "generada", "no_suma", "nota"],
   gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc", "ref", "nota"],
@@ -1247,9 +1247,11 @@ async function negRead() {
     for (const c of Object.keys(NEG_COLS)) if (!Array.isArray(d[c])) d[c] = [];
     if (!d.docs || typeof d.docs !== "object") d.docs = {};
     if (!Array.isArray(d.borradores)) d.borradores = [];
+    if (!d.logos || typeof d.logos !== "object") d.logos = {};
+    if (!d.ajustes || typeof d.ajustes !== "object") d.ajustes = {};
     return d;
   } catch {
-    return { clientes: [], proyectos: [], facturas: [], gastos: [], contratos: [], docs: {}, borradores: [] };
+    return { clientes: [], proyectos: [], facturas: [], gastos: [], contratos: [], docs: {}, borradores: [], logos: {}, ajustes: {} };
   }
 }
 function negUpdate(fn) {
@@ -1402,65 +1404,73 @@ function pdfFactura(f, emisor, clienteBloque) {
     const doc = new PDFDocument({ size: [975.74, 1380.39], margin: 0, info: { Title: `Factura ${f.numero}`, Author: emisor.nombre } });
     const chunks = [];
     doc.on("data", (c) => chunks.push(c)); doc.on("end", () => resolve(Buffer.concat(chunks))); doc.on("error", reject);
-    // Mismo tamaño de página y coordenadas que los PDF de la plantilla original
-    const AZUL = "#B4C6E7", AZUL2 = "#D9E1F2";
+    // Calcado de los PDF que salen de «PLANTILLA FACTURA.xlsx»: mismas coordenadas (y = línea base del texto)
+    const AZUL = "#B4C6E7", AZUL2 = "#D9E1F2", GRIS = "#222222";
     const R = "Helvetica", B = "Helvetica-Bold";
-    const txt = (s, x, y, o = {}) => doc.font(o.b ? B : R).fontSize(o.s || 11).fillColor(o.c || "#000").text(String(s ?? ""), x, y, { lineBreak: false, ...o.opt });
+    const ancho = (t, o) => doc.font(o.b ? B : R).fontSize(o.s || 11).widthOfString(t);
+    // al: "i" izquierda (x = borde izquierdo) · "d" derecha (x = borde derecho) · "c" centro (x = centro)
+    const txt = (t, x, y, o = {}) => {
+      t = String(t ?? ""); let s = o.s || 11;
+      if (o.max) while (s > (o.min || 8) && ancho(t, { ...o, s }) > o.max) s -= 0.25;
+      const w = ancho(t, { ...o, s });
+      doc.fillColor(o.c || "#000").text(t, o.al === "d" ? x - w : o.al === "c" ? x - w / 2 : x, y, { lineBreak: false, baseline: "alphabetic" });
+    };
     const box = (x, y, w, h, fill) => { if (fill) doc.rect(x, y, w, h).fill(fill); doc.lineWidth(1).strokeColor("#000").rect(x, y, w, h).stroke(); };
+    // Un texto largo se parte en líneas (cada una ocupa una fila de la tabla)
+    const partir = (t, max, o) => {
+      const out = []; let l = "";
+      for (const p of String(t || "").split(/\s+/).filter(Boolean)) { const n = l ? l + " " + p : p; if (l && ancho(n, o) > max) { out.push(l); l = p; } else l = n; }
+      if (l) out.push(l); return out;
+    };
     // Cabecera
     doc.rect(64.35, 122.58, 385.06, 58.23).fill(AZUL);
-    txt(emisor.nombre, 64.35, 143, { b: true, s: 18, opt: { width: 385.06, align: "center" } });
-    txt("F A C T U R A", 600, 147, { b: true, s: 20, opt: { width: 278, align: "right" } });
+    txt(emisor.nombre, 257.25, 157.8, { b: true, s: 18.1, al: "c" });
+    txt("F A C T U R A", 879.6, 162.9, { b: true, s: 20.1, al: "d" });
     // Emisor
-    txt(`CIF/ NIF: ${emisor.nif}`, 66, 198, { b: true });
-    (emisor.direccion || []).forEach((l, i) => txt(l, 66, 216 + i * 17));
+    txt(`CIF/ NIF: ${emisor.nif}`, 66.7, 208.9, { b: true, s: 12 });
+    (emisor.direccion || []).forEach((l, i) => txt(l, 66.7, 228 + i * 16.9, { s: 12 }));
     // Cliente (derecha)
-    clienteBloque.forEach((l, i) => txt(l.t, 450, 234 + i * 14.5, { b: l.b, opt: { width: 447, align: "right" } }));
+    clienteBloque.forEach((l, i) => txt(l.t, 897.2, 244.6 + i * 14.6, { b: l.b, s: 12, c: GRIS, al: "d", max: 440 }));
     // Tabla pequeña: fecha / nº / cliente
-    const cols1 = [64.35, 153, 241.1, 414.8];
     box(64.35, 388.2, 350.4, 20.3, AZUL2); box(64.35, 408.5, 350.4, 24.1);
     [153, 241.1].forEach((x) => doc.moveTo(x, 388.2).lineTo(x, 432.6).stroke());
-    ["Fecha", "Nº Factura", "Cliente"].forEach((h, i) => txt(h, cols1[i], 394, { b: true, s: 10, opt: { width: cols1[i + 1] - cols1[i], align: "center" } }));
+    [["Fecha", 109.3], ["Nº Factura", 197.95], ["Cliente", 328.65]].forEach(([h, x]) => txt(h, x, 402, { b: true, s: 10, al: "c" }));
     const [y4, m4, d4] = f.fecha.split("-");
-    txt(`${d4}/${m4}/${y4}`, cols1[0], 416, { s: 10, opt: { width: 88.6, align: "center" } });
-    txt(f.numero, cols1[1], 416, { s: 10, opt: { width: 88.1, align: "center" } });
-    txt(f.etiqueta, 243, 416, { s: 10, opt: { width: 170, ellipsis: true } });
+    txt(`${d4}/${m4}/${y4}`, 109.45, 424, { s: 10, al: "c" });
+    txt(f.numero, 197.85, 424.2, { al: "c" });
+    txt(f.etiqueta, 243.4, 424, { s: 10, max: 168, min: 6.5 });
     // Tabla de conceptos
     const X = [64.35, 489.5, 552, 615, 728.5, 899.6];
     box(64.35, 472.8, 835.2, 18.1, AZUL2);
     box(64.35, 490.9, 835.2, 266.3);
     box(64.35, 757.2, 835.2, 15.6);
     X.slice(1, -1).forEach((x) => doc.moveTo(x, 472.8).lineTo(x, 772.8).stroke());
-    ["CONCEPTO / DESCRIPCIÓN", "CANTIDAD", "BASE", "IVA", "IMPORTE TOTAL"].forEach((h, i) => txt(h, X[i], 477, { b: true, s: 10, opt: { width: X[i + 1] - X[i], align: "center" } }));
-    let y = 496;
-    const lineas = [{ t: f.concepto, cant: f.cantidad, base: f.base, iva: f.iva }];
-    if (f.referencia) lineas.push({ t: "Ref.: " + f.referencia });
-    lineas.forEach((l) => {
-      txt(l.t, X[0] + 4, y, { s: 11, opt: { width: X[1] - X[0] - 8, align: "center", ellipsis: true } });
-      if (l.base !== undefined) {
-        txt(String(l.cant), X[1], y, { s: 11, opt: { width: X[2] - X[1], align: "center" } });
-        txt(fmtEs(l.base), X[2], y, { s: 11, opt: { width: X[3] - X[2] - 6, align: "right" } });
-        txt(f.iva ? fmtEs(l.iva) : "-", X[3], y, { s: 11, opt: { width: X[4] - X[3] - 6, align: "right" } });
-        txt(fmtEs(l.base + l.iva), X[4], y, { s: 11, opt: { width: X[5] - X[4] - 6, align: "right" } });
-      }
-      y += 19;
-    });
-    txt("TOTAL", X[0], 760, { b: true, s: 11, opt: { width: X[1] - X[0], align: "center" } });
-    txt(String(f.cantidad), X[1], 760, { b: true, s: 11, opt: { width: X[2] - X[1], align: "center" } });
-    txt(fmtEs(f.base), X[2], 760, { b: true, s: 11, opt: { width: X[3] - X[2] - 6, align: "right" } });
-    txt(f.iva ? fmtEs(f.iva) : "-", X[3], 760, { b: true, s: 11, opt: { width: X[4] - X[3] - 6, align: "right" } });
-    txt(fmtEs(f.base + f.iva), X[4], 760, { b: true, s: 11, opt: { width: X[5] - X[4] - 6, align: "right" } });
+    [["CONCEPTO / DESCRIPCIÓN", 277.35], ["CANTIDAD", 521.25], ["BASE", 584.35], ["IVA", 672.7], ["IMPORTE TOTAL", 814.45]].forEach(([h, x]) => txt(h, x, 485.4, { b: true, s: 10, al: "c" }));
+    const fila = (i) => 504.3 + i * 19.085;
+    const conc = [...partir(f.concepto, 415, {}), ...partir(f.referencia ? "Ref.: " + f.referencia : "", 415, {})].slice(0, 14);
+    conc.forEach((t, i) => txt(t, 277.3, fila(i) - 0.4, { al: "c", max: 418 }));
+    // Importes: los ceros se ven como un guion, igual que en la plantilla
+    const imp = (v, i, xNum, xGuion, y, o = {}) => txt(v ? fmtEs(v) : "-", v ? xNum : xGuion, y, { ...o, al: "d" });
+    for (let i = 0; i < 14; i++) {
+      if (i === 0) { txt(String(f.cantidad), 521.35, fila(0), { al: "c" }); imp(f.base, 0, 609.6, 597, fila(0), { max: 55 }); }
+      imp(i ? 0 : f.iva, i, 722.9, 710.6, fila(i)); imp(i ? 0 : f.base + f.iva, i, 893.7, 881.4, fila(i));
+    }
+    txt("TOTAL", 277.3, 768.7, { b: true, al: "c" });
+    txt(String(f.cantidad), 521.35, 769.1, { b: true, al: "c" });
+    imp(f.base, 0, 609.6, 597, 769.1, { b: true, max: 55 }); imp(f.iva, 0, 722.9, 710.6, 769.1, { b: true }); imp(f.base + f.iva, 0, 893.7, 881.4, 769.1, { b: true });
     // Pago
     [["Forma de pago:", emisor.forma_pago || "Transferencia"], ["Banco:", emisor.banco], ["IBAN:", emisor.iban]].forEach(([k, v], i) => {
-      txt(k, 66, 815 + i * 27, { b: true, s: 10 }); txt(v, 155, 815 + i * 27, { s: 10 });
+      txt(k, 66.3, 823.6 + i * 27.15, { b: true, s: 10 }); txt(v, 155.2, 823.6 + i * 27.15, { s: 10 });
     });
     // Totales
-    [["Base Imponible", fmtEs(f.base) + " €"], ["IVA", f.iva ? fmtEs(f.iva) + " €" : "-   €"], ["IRPF", f.irpf ? "- " + fmtEs(f.irpf) + " €" : "-   €"], ["Total factura (Eur)", fmtEs(f.total) + " €", true]].forEach(([k, v, b], i) => {
-      const yy = 814 + i * 27;
-      txt(k, 617, yy, { b: !!b, s: 11 }); txt(v, 760, yy, { b: !!b, s: 11, opt: { width: 136, align: "right" } });
-      doc.lineWidth(1).moveTo(615, yy + 14).lineTo(899.6, yy + 14).stroke();
+    [["Base Imponible", f.base], ["IVA", f.iva], ["IRPF", f.irpf], ["Total factura (Eur)", f.total]].forEach(([k, v], i) => {
+      const yy = 823.8 + i * 27.15, b = i === 3;
+      txt(k, 617.4, yy, { b });
+      if (v) txt(fmtEs(v) + " €", 893.7, yy, { b, al: "d" }); else { txt("-", 872.2, yy, { al: "d" }); txt("€", 893.7, yy, { al: "d" }); }
+      if (i === 2 && v) txt("-", 730.8, yy);
+      doc.lineWidth(1).strokeColor("#000").moveTo(615, yy + 4.3).lineTo(899.6, yy + 4.3).stroke();
     });
-    if (f.mencion) doc.font(R).fontSize(10).fillColor("#000").text(f.mencion, 66, 1040, { width: 830 });
+    if (f.mencion) doc.font(R).fontSize(10).fillColor("#000").text(f.mencion, 66.3, 1035, { width: 830 });
     doc.rect(64.35, 1168.1, 835.23, 13.77).fill(AZUL);
     doc.end();
   });
@@ -1474,7 +1484,7 @@ async function generarFactura(req, res) {
     const cliente = datos.clientes.find((c) => c.id === b.cliente);
     if (!cliente) return res.status(400).json({ error: "Elige un cliente." });
     const fiscal = cliente.padre ? (datos.clientes.find((c) => c.id === cliente.padre) || cliente) : cliente;
-    const concepto = str(b.concepto, 160).trim(), referencia = str(b.referencia, 160).trim();
+    const concepto = str(b.concepto, 160).trim(), referencia = str(b.referencia, 160).trim().replace(/^ref\.?\s*:\s*/i, "");
     if (!concepto) return res.status(400).json({ error: "Falta el concepto." });
     if (!referencia) return res.status(400).json({ error: "Falta la referencia (OC, contrato o campaña)." });
     const base = Math.round((Number(b.base) || 0) * 100) / 100;
@@ -1484,9 +1494,11 @@ async function generarFactura(req, res) {
     const fecha = /^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "") ? b.fecha : new Date().toISOString().slice(0, 10);
     const etiqueta = str(b.etiqueta, 80).trim() || (cliente.padre ? `${cliente.nombre} x ${fiscal.nombre}` : cliente.nombre);
     const bloque = [{ t: fiscal.nombre, b: true }, ...String(fiscal.direccion || "").split("\n").map((t) => t.trim()).filter(Boolean).map((t) => ({ t }))];
-    if (fiscal.cif) bloque.push({ t: ((fiscal.pais || "España") === "España" && !/^(CIF|NIF)/i.test(fiscal.cif) ? "CIF " : "") + fiscal.cif, b: true });
+    // Etiqueta del número fiscal: CIF en España, VAT si empieza por el país (IE…, PL…), «Company Number» si es solo un número
+    const rotulo = /[:]|^(CIF|NIF|VAT)/i.test(fiscal.cif || "") ? "" : (fiscal.pais || "España") === "España" ? "CIF: " : /^[A-Z]{2}[ -]?\w/.test(fiscal.cif || "") ? "VAT: " : /^\d+$/.test(fiscal.cif || "") ? "Company Number: " : "";
+    if (fiscal.cif) bloque.push({ t: rotulo + fiscal.cif, b: true });
     const oc = (referencia.match(/\bAOC\d+\b/) || [])[0];
-    if (oc) bloque.push({ t: "OC: " + oc });
+    if (oc) bloque.push({ t: oc, b: true });
     // Número: el siguiente al mayor que exista (nunca se reutiliza), reservado dentro de la cola
     const factura = await negUpdate(async (d) => {
       const max = d.facturas.filter((x) => !x.rectificativa).reduce((m, x) => Math.max(m, parseInt(x.numero, 10) || 0), 0);
@@ -1500,7 +1512,7 @@ async function generarFactura(req, res) {
       await fs.writeFile(path.join(NEG_DOCS, id), pdf);
       const archivo = nombreArchivoFactura(numero, etiqueta);
       d.docs[id] = { nombre: archivo, size: pdf.length, subido: panelNow() };
-      const reg = { ...negLimpia("facturas", { ...f, doc: id, cobrada: false, archivo, generada: true, proyecto: b.proyecto || "" }), id: panelId(), creado: panelNow() };
+      const reg = { ...negLimpia("facturas", { ...f, doc: id, cobrada: false, archivo, generada: true, proyecto: b.proyecto || "" }), id: panelId(), creado: panelNow(), copia: { estado: "pendiente", pedido: panelNow() } };
       d.facturas.push(reg);
       if (b.proyecto) { const p = d.proyectos.find((x) => x.id === b.proyecto); if (p) { p.factura = reg.id; if (["entregado", "produccion", "confirmado"].includes(p.estado)) p.estado = "facturado"; } }
       return reg;
@@ -1529,10 +1541,11 @@ app.post("/api/negocio/borradores", requireNegocio, async (req, res) => {
   const asunto = str(b.asunto, 200).replace(/[\r\n]+/g, " ").trim();
   if (!asunto) return res.status(400).json({ error: "Falta el asunto." });
   const out = await negUpdate((d) => {
-    const ids = (Array.isArray(b.facturas) ? b.facturas : []).slice(0, 20).map(String);
+    const ids = (Array.isArray(b.facturas) ? b.facturas : []).slice(0, 80).map(String);
     const facturas = d.facturas.filter((f) => ids.includes(f.id) && f.doc);
     if (!facturas.length || facturas.length !== new Set(ids).size) return { error: "Elige facturas que tengan PDF." };
     const reg = { id: panelId(), creado: panelNow(), estado: "pendiente", para, cc, asunto, texto: str(b.texto, 6000), facturas: facturas.map((f) => f.id), proyecto: str(b.proyecto, 60) };
+    if (/^\d{4}-\d{2}$/.test(b.mes || "")) { reg.mes = b.mes; d.ajustes.gestor = { ...(d.ajustes.gestor || {}), email: para.join(", "), cc: cc.join(", ") }; }
     d.borradores = [...d.borradores, reg].slice(-300);
     // Recuerda el destinatario para la próxima vez
     const p = d.proyectos.find((x) => x.id === reg.proyecto);
@@ -1561,6 +1574,52 @@ app.post("/api/negocio/agente/borradores/:id", requireAgente, async (req, res) =
   });
   res.status(ok ? 200 : 404).json({ ok });
 });
+
+// ── Copia de cada factura en el ordenador de Pol y en su Drive (la hace el agente del PC) ──
+app.post("/api/negocio/facturas/:id/guardar", requireNegocio, async (req, res) => {
+  const r = await negUpdate((d) => {
+    const f = d.facturas.find((x) => x.id === req.params.id && x.doc); if (!f) return null;
+    f.copia = { estado: "pendiente", pedido: panelNow() }; return f;
+  });
+  r ? res.json(r) : res.status(404).json({ error: "Esta factura no tiene PDF." });
+});
+app.get("/api/negocio/facturas/:id", requireNegocio, async (req, res) => {
+  const f = (await negRead()).facturas.find((x) => x.id === req.params.id);
+  f ? res.json(f) : res.status(404).json({ error: "no existe" });
+});
+// «sin_drive» = guardada en el ordenador, pero Drive aún no está conectado: se reintenta sola
+app.get("/api/negocio/agente/copias", requireAgente, async (_req, res) => {
+  const d = await negRead();
+  res.json(d.facturas.filter((f) => f.doc && ["pendiente", "sin_drive"].includes(f.copia?.estado)).map((f) => ({
+    id: f.id, numero: f.numero, fecha: f.fecha, rectificativa: !!f.rectificativa, doc: f.doc, estado: f.copia.estado, pedido: f.copia.pedido,
+    nombre: f.archivo || d.docs[f.doc]?.nombre || `Factura${f.numero}.pdf`,
+  })));
+});
+app.post("/api/negocio/agente/copias/:id", requireAgente, async (req, res) => {
+  const b = req.body || {};
+  const ok = await negUpdate((d) => {
+    const f = d.facturas.find((x) => x.id === req.params.id); if (!f) return false;
+    f.copia = { pedido: f.copia?.pedido, estado: ["hecho", "sin_drive", "error"].includes(b.estado) ? b.estado : "error", carpeta: str(b.carpeta, 120), error: str(b.error, 300), hecho: panelNow() };
+    return true;
+  });
+  res.status(ok ? 200 : 404).json({ ok });
+});
+app.post("/api/negocio/agente/ajustes", requireAgente, async (req, res) => {
+  const g = req.body?.gestor || {};
+  await negUpdate((d) => { d.ajustes.gestor = { nombre: str(g.nombre, 80), email: str(g.email, 200), cc: str(g.cc, 200) }; });
+  res.json({ ok: true });
+});
+
+// ── Logos de los proyectos (imagen pequeña guardada en los datos privados) ───
+async function guardarLogo(req, res) {
+  const data = String(req.body?.data || "");
+  if (data.length > 80000 || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(data)) return res.status(400).json({ error: "El logo no es una imagen válida." });
+  const id = nodeCryptoTop.createHash("sha256").update(data).digest("hex").slice(0, 16);
+  await negUpdate((d) => { d.logos[id] = data; });
+  res.json({ id });
+}
+app.post("/api/negocio/logos", requireNegocio, guardarLogo);
+app.post("/api/negocio/agente/logos", requireAgente, guardarLogo);
 
 app.post("/api/negocio/:col", requireNegocio, async (req, res) => {
   if (!NEG_COLS[req.params.col]) return res.status(404).end();

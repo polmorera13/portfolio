@@ -33,6 +33,9 @@
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     alert: '<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4M12 17v.5"/>',
     file: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/>',
+    folder: '<path d="M3 6h6l2 2.5h10V19H3z"/>',
+    send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    phone: '<path d="M6 3h3l1.5 5-2 1.5a11 11 0 0 0 6 6l1.5-2 5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>',
     euro: '<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/>',
   };
   const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ""}</svg>`;
@@ -66,6 +69,8 @@
   const colorDe = (c) => c?.color || COLORES[[...String(c?.nombre || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0) % COLORES.length];
   const iniciales = (n) => String(n || "?").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
+  // Logo del proyecto (o sus iniciales si aún no tiene)
+  const logoDe = (p, cls = "") => { const l = p && D.logos?.[p.logo]; return l ? `<span class="lgo ${cls}"><img src="${esc(l)}" alt=""></span>` : `<span class="lgo ini ${cls}" style="--c:${colorDe(cli(p?.cliente))}">${esc(iniciales(p?.titulo))}</span>`; };
   const ESTADOS = [
     ["propuesta", "Propuesta", "#7F95AB"], ["confirmado", "Confirmado", "#7A62D9"], ["produccion", "En producción", "#D9940F"],
     ["entregado", "Entregado", "#4A90D9"], ["facturado", "Facturado", "#26A5A5"], ["cobrado", "Cobrado", "#3DBE84"],
@@ -111,14 +116,19 @@
   const NUEVO = { inicio: ["generar", "Nueva factura"], proyectos: ["proyectos", "Nuevo proyecto"], clientes: ["clientes", "Nuevo cliente"], facturas: ["generar", "Nueva factura"], gastos: ["gastos", "Nuevo gasto"], contratos: ["contratos", "Nuevo contrato"] };
   $("#nav").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]"); if (!b) return;
-    vista = b.dataset.v; proyAbierto = null; $$("#nav button").forEach((x) => x.classList.toggle("on", x === b)); pinta(); window.scrollTo(0, 0);
+    ir(b.dataset.v);
   });
+  function ir(v, f) {
+    vista = v; proyAbierto = null; if (v === "facturas" && f) filtros.facturas.estado = f;
+    $$("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v)); pinta(); window.scrollTo(0, 0);
+  }
   $("#anio").addEventListener("change", (e) => { anio = Number(e.target.value); pinta(); });
   $("#nuevo").addEventListener("click", () => (NUEVO[vista][0] === "generar" || (vista === "proyectos" && proyAbierto) ? abrirGenerar(proyAbierto && vista === "proyectos" ? proy(proyAbierto) : null) : abrirFicha(NUEVO[vista][0])));
   function pinta() {
     $("#vTitulo").textContent = TITULOS[vista];
     $("#nuevoTxt").textContent = NUEVO[vista][1];
     $("#anio").hidden = ["proyectos", "clientes", "contratos"].includes(vista);
+    $("#cab").hidden = vista !== "inicio"; if (vista === "inicio") pintaCab();
     if (vista === "proyectos" && proyAbierto) $("#nuevoTxt").textContent = "Nueva factura";
     const V = { inicio: vInicio, proyectos: vProyectos, clientes: vClientes, facturas: vFacturas, gastos: vGastos, contratos: vContratos };
     $("#vista").innerHTML = V[vista]();
@@ -167,20 +177,47 @@
       <div class="kpi k-pend"><span class="k">Pendiente de cobro</span><span class="v num">${eur(pendTot)}</span><span class="d">${pend.length} factura${pend.length === 1 ? "" : "s"}</span></div>
       <div class="kpi k-iva"><span class="k">IVA a pagar · ${q + 1}T ${anio}</span><span class="v num">${eur(ivaQ)}</span><span class="d">repercutido − soportado (orientativo)</span></div>
     </div>
-    <div class="g2 mitad">
+    <div class="ini2">
       <div class="card"><h3>Por mes <span class="seg" id="segChart"><button data-m="mes" class="${modoChart === "mes" ? "on" : ""}">Mes</button><button data-m="comp" class="${modoChart === "comp" ? "on" : ""}">vs. ${anio - 1}</button></span></h3>
         <div class="chart-wrap" id="chartWrap"></div>
         <div class="legend">${modoChart === "mes"
           ? `<span style="--c:#3B82D0">Facturado</span><span style="--c:#E8857B">Gastos</span><span style="--c:#1E9E63">Beneficio</span>`
           : `<span style="--c:#3B82D0">${anio}</span><span style="--c:#BFD0E1">${anio - 1}</span>`}</div>
       </div>
-      <div class="card"><h3>Mejores clientes <small>${anio}</small></h3><div class="rank">${ranking()}</div></div>
+      <div class="card"><h3>Por cobrar <button class="enl" data-ver="facturas" data-f="pend">Ver las ${pend.length}</button></h3><div class="lin">${porCobrar(pend)}</div></div>
     </div>
-    <div class="card"><h3>Requiere tu atención</h3><div class="alist">${atencion()}</div></div>`;
+    <section class="sec"><h3>Últimos proyectos <button class="enl" data-ver="proyectos">Ver todos</button></h3><div class="ptiles">${ultimosProyectos()}</div></section>
+    <div class="ini3">
+      <div class="card"><h3>Derechos que caducan</h3><div class="lin">${derechosCerca()}</div></div>
+      <div class="card"><h3>Mejores clientes <small>${anio}</small></h3><div class="rank">${ranking()}</div></div>
+      <div class="card"><h3>Gestor</h3>${tarjetaGestor()}</div>
+    </div>`;
+  }
+  function pintaCab() {
+    const h = new Date(), i = h.getMonth(), x = porMes(h.getFullYear())[i];
+    $("#cabTxt").textContent = `Negocio · ${h.getDate()} de ${MES_ES[i]} de ${h.getFullYear()}`;
+    $("#cabMes").innerHTML = x.base ? `En ${MES_ES[i]} llevas <b class="num">${eur(x.base)}</b> facturados` : `Aún no hay facturas en ${MES_ES[i]}`;
+  }
+  // Las 4 que más tiempo llevan sin cobrar
+  function porCobrar(pend) {
+    return pend.slice(0, 4).map((f) => { const d = -dias(f.fecha), p = proy(f.proyecto); return `<div class="li" data-go="facturas:${f.id}">${logoDe(p || { titulo: f.etiqueta || cliNombre(f.cliente), cliente: f.cliente }, "s")}<span class="t"><b>${esc(f.etiqueta || cliNombre(f.cliente))}</b><span>${esc(f.numero)} · hace ${d} días</span></span><b class="num">${eur(f.total)}</b><button class="btn-cob" data-cobro="${f.id}" aria-label="Marcar cobrada la factura ${esc(f.numero)}">Ya cobrada</button></div>`; }).join("") || `<div class="vacio">Todo cobrado</div>`;
+  }
+  function ultimosProyectos() {
+    return D.proyectos.map((p) => ({ p, r: resumenProy(p) })).sort((a, b) => String(b.r.ult).localeCompare(String(a.r.ult))).slice(0, 6)
+      .map(({ p, r }) => `<button class="ptile" data-go="proyectos:${p.id}">${logoDe(p, "g")}<b>${esc(p.titulo.split(" · ")[0])}</b><span class="${r.pend.length ? "debe" : ""}">${r.pend.length ? eur(r.pendTot) + " por cobrar" : r.fs.length ? "Todo cobrado" : "Sin facturas"}</span></button>`).join("") || `<div class="vacio">Aún no hay proyectos</div>`;
+  }
+  function derechosCerca() {
+    return D.contratos.filter((k) => k.derechos_hasta && dias(k.derechos_hasta) >= -15 && dias(k.derechos_hasta) <= 90).sort((a, b) => a.derechos_hasta.localeCompare(b.derechos_hasta)).slice(0, 5)
+      .map((k) => { const d = dias(k.derechos_hasta); return `<div class="li" data-go="contratos:${k.id}"><span class="t"><b>${esc(k.titulo || cliNombre(k.cliente))}</b><span>${fdate(k.derechos_hasta)}</span></span><span class="pill ${d < 0 ? "bad" : d <= 30 ? "warn" : "ok"}">${d < 0 ? "Caducado" : d === 0 ? "Hoy" : `${d} día${d === 1 ? "" : "s"}`}</span></div>`; }).join("") || `<div class="vacio">Nada caduca en los próximos 3 meses</div>`;
+  }
+  function tarjetaGestor() {
+    const h = new Date();
+    return `<div class="lin">${[1, 0].map((n) => { const d = new Date(h.getFullYear(), h.getMonth() - n, 1), ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, b = envioGestor(ym);
+      return `<div class="li" style="cursor:default"><span class="t"><b>${mesTxt(ym)[0].toUpperCase() + mesTxt(ym).slice(1)}</b><span>${delMes(ym).length} facturas${b ? ` · borrador del ${fdate(b.creado.slice(0, 10))}` : ""}</span></span><button class="btn btn-s" data-gestor="${ym}">${b ? "Repetir" : "Preparar"}</button></div>`; }).join("")}</div>`;
   }
   // Se dibuja al tamaño real del hueco: así es bajita y el texto no crece con la pantalla
   function chartMeses(m, mp, W, H) {
-    const L = 34, B = 20, T = 6, cw = (W - L - 8) / 12;
+    const L = 34, B = 22, T = 8, cw = (W - L - 8) / 12;
     const vals = modoChart === "mes" ? m.flatMap((x) => [x.base, x.gastos]) : [...m.map((x) => x.base), ...mp.map((x) => x.base)];
     const max = Math.max(500, ...vals) * 1.12;
     const step = [250, 500, 1000, 2000, 2500, 5000, 10000].find((s) => max / s <= 3.5) || 20000;
@@ -190,7 +227,7 @@
     g += `</g>`;
     let bars = "", pts = [], hits = "";
     m.forEach((x, i) => {
-      const cx = L + i * cw + cw / 2, bw = Math.min(11, cw / 3.2);
+      const cx = L + i * cw + cw / 2, bw = Math.min(13, cw / 3.2);
       if (modoChart === "mes") {
         bars += `<rect class="bar-i" x="${cx - bw - 1}" y="${y(x.base)}" width="${bw}" height="${Math.max(0, y(0) - y(x.base))}" rx="2"/>`;
         bars += `<rect class="bar-g" x="${cx + 1}" y="${y(x.gastos)}" width="${bw}" height="${Math.max(0, y(0) - y(x.gastos))}" rx="2"/>`;
@@ -204,21 +241,6 @@
     });
     const ln = pts.length ? `<polyline class="ln" points="${pts.map((p) => p.join(",")).join(" ")}"/>${pts.map(([a, b]) => `<circle class="pt" cx="${a}" cy="${b}" r="2.2"/>`).join("")}` : "";
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Gráfica mensual">${g}${bars}${ln}${hits}</svg><div class="tip" id="tip" hidden></div>`;
-  }
-  function atencion() {
-    const out = [];
-    for (const f of pendientes().slice(0, 8)) {
-      const d = -dias(f.fecha);
-      out.push({ cls: d > 45 ? "red" : "", icon: "clock", t: `${f.numero ? "Factura " + f.numero : "Factura"} · ${esc(cliNombre(f.cliente))}`, s: `Sin cobrar desde hace ${d} días`, r: eur2(f.total), go: ["facturas", f.id], cobro: f.id });
-    }
-    for (const k of D.contratos) if (k.derechos_hasta) {
-      const d = dias(k.derechos_hasta);
-      if (d >= -15 && d <= 60) out.push({ cls: d < 0 ? "red" : "", icon: "alert", t: `Derechos · ${esc(k.titulo || cliNombre(k.cliente))}`, s: d < 0 ? `Caducaron hace ${-d} días` : `Caducan en ${d} días (${fdate(k.derechos_hasta)})`, r: "", go: ["contratos", k.id] });
-    }
-    for (const p of D.proyectos) if (p.estado === "entregado" && !facturasDe(p.id).length)
-      out.push({ cls: "blue", icon: "euro", t: `Sin facturar · ${esc(p.titulo)}`, s: esc(cliNombre(p.cliente)), r: p.importe ? eur(p.importe) : "", go: ["proyectos", p.id] });
-    if (!out.length) return `<div class="vacio">Todo al día ✨</div>`;
-    return out.slice(0, 16).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Marcar cobrada</button>` : ""}</div>`).join("");
   }
   function ranking() {
     const tot = {};
@@ -255,7 +277,7 @@
       .sort((a, b) => String(b.r.ult).localeCompare(String(a.r.ult)));
     return cab + (lista.length ? `<div class="plista">${lista.map(({ p, r }) => {
       const [, n, c] = estadoDe(p);
-      return `<button class="pfila" data-proy="${p.id}"><span class="av" style="--c:${colorDe(cli(p.cliente))}">${iniciales(p.titulo)}</span>
+      return `<button class="pfila" data-proy="${p.id}">${logoDe(p)}
         <span class="pt"><b>${esc(p.titulo)}</b><span>${esc(pagador(p)?.nombre || "Sin cliente")}</span></span>
         <span class="pe" style="--c:${c}">${n}</span>
         <span class="pn"><b class="num">${r.fs.length}</b> factura${r.fs.length === 1 ? "" : "s"}</span>
@@ -269,7 +291,7 @@
       const tot = ps.reduce((a, { p, r }) => a + (r.base || +p.importe || 0), 0);
       return `<div class="col" data-estado="${k}"><div class="col-h"><span class="c" style="--c:${c}">${n} · ${ps.length}</span><small class="num">${tot ? eur(tot) : ""}</small></div>
         ${ps.map(({ p, r }) => `<div class="pcard" draggable="true" data-id="${p.id}">
-          <span class="cl"><span class="av" style="--c:${colorDe(cli(p.cliente))};width:20px;height:20px;border-radius:6px;font-size:9px">${iniciales(p.titulo)}</span>${esc(pagador(p)?.nombre || "")}</span>
+          ${logoDe(p, "s")}<span class="cl">${esc(pagador(p)?.nombre || "")}</span>
           <b>${esc(p.titulo)}</b>
           <span class="ft"><span>${p.entrega ? "Entrega " + fdate(p.entrega) : r.fs.length ? r.fs.length + (r.fs.length === 1 ? " factura" : " facturas") : ""}</span><span class="imp num">${r.base || p.importe ? eur(r.base || p.importe) : ""}</span></span></div>`).join("") || `<div class="vacio" style="padding:10px;font-size:12.5px">Arrastra aquí</div>`}
       </div>`;
@@ -281,7 +303,7 @@
     return `<div class="phead"><button class="btn btn-s" id="pVolver">← Proyectos</button><span style="flex:1"></span>
         <select id="pEstado" aria-label="Estado">${ESTADOS.map(([k, n]) => `<option value="${k}" ${k === (p.estado || "propuesta") ? "selected" : ""}>${n}</option>`).join("")}</select>
         <button class="btn btn-s" id="pEditar">Editar</button></div>
-      <div class="ptit"><span class="av" style="--c:${colorDe(cli(p.cliente))}">${iniciales(p.titulo)}</span><div><h2>${esc(p.titulo)}</h2>${c ? `<button class="enl" data-cli="${c.id}">${esc(c.nombre)}</button>` : `<span class="sub">Sin cliente asignado</span>`}${p.entrega ? `<span class="sub"> · entrega ${fdate(p.entrega)}</span>` : ""}</div></div>
+      <div class="ptit">${logoDe(p, "g")}<div><h2>${esc(p.titulo)}</h2>${c ? `<button class="enl" data-cli="${c.id}">${esc(c.nombre)}</button>` : `<span class="sub">Sin cliente asignado</span>`}${p.entrega ? `<span class="sub"> · entrega ${fdate(p.entrega)}</span>` : ""}</div></div>
       <div class="kpis">
         <div class="kpi k-fact"><span class="k">Facturado</span><span class="v num">${eur(r.base)}</span><span class="d">${r.fs.length} factura${r.fs.length === 1 ? "" : "s"}, sin IVA</span></div>
         <div class="kpi k-pend"><span class="k">Por cobrar</span><span class="v num">${eur(r.pendTot)}</span><span class="d">${r.pend.length ? r.pend.length + (r.pend.length === 1 ? " factura" : " facturas") : "todo cobrado"}</span></div>
@@ -337,6 +359,74 @@
       try { Object.assign(f, await api(`/api/negocio/facturas/${f.id}`, { method: "PUT", body: { proyecto: p.id } })); toast(`Factura ${f.numero} añadida`); pinta(); lista(); } catch (err) { toast(err.message); b.disabled = false; }
     });
   }
+  // Pide el borrador, espera a que el ordenador lo cree y lo cuenta en la ficha
+  async function crearBorrador(body, alPedir) {
+    let b = await api("/api/negocio/borradores", { body });
+    D.borradores = [...(D.borradores || []), b]; alPedir?.(b);
+    const pon = (t, d, i) => { $("#fCuerpo").innerHTML = `<div class="g-ok">${ic(i)}<b>${t}</b><p class="g-nota">${d}</p></div>`; };
+    pon("Creando el borrador…", "Tarda unos segundos.", "clock"); pinta();
+    const box = $("#fCuerpo").firstElementChild;
+    for (let i = 0; i < 20 && b.estado === "pendiente"; i++) { await new Promise((ok) => setTimeout(ok, 3000)); b = await api("/api/negocio/borradores/" + b.id); }
+    Object.assign(D.borradores.find((x) => x.id === b.id) || {}, b); pinta();
+    if (!box.isConnected) return b.estado === "hecho" && toast("Borrador listo en tu correo");
+    if (b.estado === "hecho") pon("Borrador listo", "Lo tienes en Borradores de hello@polmorera.es. Revísalo y envíalo tú.", "check");
+    else if (b.estado === "error") pon("No se ha podido crear", esc(b.error || ""), "alert");
+    else pon("En cola", "Tu ordenador está apagado o sin conexión. El borrador se creará en cuanto se encienda.", "clock");
+  }
+  // ── Gestor: todas las facturas emitidas de un mes en un borrador ──────────
+  const MES_CA = ["de gener", "de febrer", "de març", "d'abril", "de maig", "de juny", "de juliol", "d'agost", "de setembre", "d'octubre", "de novembre", "de desembre"];
+  const MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const mesTxt = (ym) => `${MES_ES[+ym.slice(5) - 1]} ${ym.slice(0, 4)}`;
+  const delMes = (ym) => D.facturas.filter((f) => f.fecha.slice(0, 7) === ym).sort((a, b) => !!a.rectificativa - !!b.rectificativa || String(a.numero).localeCompare(String(b.numero), "es", { numeric: true }));
+  const envioGestor = (ym) => (D.borradores || []).filter((b) => b.mes === ym && b.estado !== "error").slice(-1)[0];
+  // Hasta el día 20 lo normal es enviar el mes pasado; después, el actual
+  const mesGestor = () => { const h = new Date(), d = new Date(h.getFullYear(), h.getMonth() - (h.getDate() < 20 ? 1 : 0), 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+  function abrirGestor(ym = mesGestor()) {
+    const meses = [...new Set([ym, ...D.facturas.map((f) => f.fecha.slice(0, 7))])].sort().reverse().slice(0, 18);
+    const g = D.ajustes?.gestor || {}, todas = delMes(ym), fs = todas.filter((f) => f.doc), sin = todas.filter((f) => !f.doc), prev = envioGestor(ym);
+    const norm = fs.filter((f) => !f.rectificativa), rect = fs.filter((f) => f.rectificativa), mes = MES_CA[+ym.slice(5) - 1], n1 = norm[0]?.numero, n2 = norm[norm.length - 1]?.numero;
+    const quins = [norm.length === 1 ? `la ${n1}` : norm.length ? `de la ${n1} a la ${n2}` : "", rect.length ? `${rect.length === 1 ? "la rectificativa" : "les rectificatives"} ${rect.map((f) => f.numero).join(", ")}` : ""].filter(Boolean).join(", i ");
+    const texto = `Hola${g.nombre ? " " + g.nombre : ""},\n\nT'adjunto les factures emeses ${mes}${quins ? `: ${quins}` : ""}.\n\nQualsevol cosa em dius.\n\nGràcies!`;
+    $("#fTitulo").textContent = "Facturas para el gestor";
+    $("#fCuerpo").innerHTML = `<form id="sForm"><div class="fg">
+      <label class="full">Mes<select id="sMes">${meses.map((m) => `<option value="${m}" ${m === ym ? "selected" : ""}>${mesTxt(m)} · ${delMes(m).length} facturas${envioGestor(m) ? " · borrador hecho" : ""}</option>`).join("")}</select></label>
+      ${prev ? `<div class="full g-fiscal">Ya hiciste un borrador de este mes el ${fdate(prev.creado.slice(0, 10))}, con ${prev.facturas.length} facturas.</div>` : ""}
+      ${sin.length ? `<div class="full g-fiscal mal">Sin PDF, no se adjuntan: ${sin.map((f) => esc(f.numero)).join(", ")}</div>` : ""}
+      <label class="full">Para<input name="para" required value="${esc(g.email)}" placeholder="gestor@empresa.com"></label>
+      <label class="full">Copia (opcional)<input name="cc" value="${esc(g.cc)}"></label>
+      <label class="full">Asunto<input name="asunto" required maxlength="200" value="${esc(`Factures emeses ${mes} ${ym.slice(0, 4)} - Pol Morera`)}"></label>
+      <label class="full">Texto<textarea name="texto" style="min-height:170px">${esc(texto)}</textarea></label>
+      <div class="full"><span class="flab">${fs.length} PDF · base ${eur2(fs.filter(cuenta).reduce((a, f) => a + (+f.base || 0), 0))}</span><div class="chips">${fs.map((f) => `<span class="chip">${esc(f.numero)} · ${esc(f.etiqueta || cliNombre(f.cliente))}</span>`).join("")}</div></div></div>
+      <p class="g-nota">Se guarda en Borradores de hello@polmorera.es, con tu firma y los PDF. No se envía solo.</p>
+      <div class="f-acc"><span></span><button class="btn btn-p" ${fs.length ? "" : "disabled"}>Dejar en borradores</button></div></form>`;
+    abrir();
+    $("#sMes").addEventListener("change", (e) => abrirGestor(e.target.value));
+    $("#sForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const btn = e.submitter; btn.disabled = true; btn.textContent = "Creando…";
+      try {
+        const v = Object.fromEntries(new FormData(e.target).entries());
+        await crearBorrador({ ...v, facturas: fs.map((f) => f.id), mes: ym }, (b) => { D.ajustes = { ...D.ajustes, gestor: { ...g, email: b.para.join(", "), cc: b.cc.join(", ") } }; });
+      } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Dejar en borradores"; }
+    });
+  }
+  // ── Copia de la factura en el ordenador y en Drive ────────────────────────
+  function copiaHtml(f) {
+    const c = f.copia, est = c?.estado, ok = est === "hecho" || est === "sin_drive";
+    const fila = (n, st, t) => `<span class="cp ${st}">${ic(st === "ok" ? "check" : st === "mal" ? "alert" : "clock")}<span><b>${n}</b>${t}</span></span>`;
+    return (c ? fila("Ordenador", ok ? "ok" : est === "error" ? "mal" : "", ok ? esc("FACTURES/" + c.carpeta) : est === "error" ? esc(c.error || "No se ha podido guardar") : "En cola: se guarda en cuanto el ordenador esté encendido")
+      + fila("Drive", est === "hecho" ? "ok" : est === "error" ? "mal" : "", est === "hecho" ? esc("FACTURES/" + c.carpeta) : est === "sin_drive" ? "Falta conectar Google Drive en el ordenador. Se subirá sola" : est === "error" ? "Sin guardar" : "En cola") : "")
+      + (est === "pendiente" || est === "sin_drive" ? "" : `<button type="button" class="btn" data-copia>${ic("folder")}${c ? "Volver a guardar" : "Guardar en ordenador y Drive"}</button>`);
+  }
+  function engancharCopia(box, f) {
+    if (!box) return;
+    const pon = () => { box.innerHTML = copiaHtml(f); box.querySelector("[data-copia]")?.addEventListener("click", async (e) => { e.target.disabled = true; try { Object.assign(f, await api(`/api/negocio/facturas/${f.id}/guardar`, { body: {} })); esperar(); } catch (err) { toast(err.message); e.target.disabled = false; } }); };
+    const esperar = async () => {
+      pon();
+      for (let i = 0; i < 20 && f.copia?.estado === "pendiente" && box.isConnected; i++) { await new Promise((ok) => setTimeout(ok, 3000)); try { f.copia = (await api("/api/negocio/facturas/" + f.id)).copia; } catch { return; } }
+      if (box.isConnected) pon();
+    };
+    esperar();
+  }
   // Borrador de correo con las facturas elegidas (lo crea el ordenador de Pol en hello@; nunca se envía solo)
   function abrirBorrador(p, ids) {
     const fs = ids.map((i) => D.facturas.find((f) => f.id === i)).sort((a, b) => a.fecha.localeCompare(b.fecha));
@@ -360,18 +450,7 @@
       e.preventDefault(); const btn = e.submitter; btn.disabled = true; btn.textContent = "Creando…";
       const v = Object.fromEntries(new FormData(e.target).entries());
       try {
-        let b = await api("/api/negocio/borradores", { body: { ...v, facturas: fs.map((f) => f.id), proyecto: p.id } });
-        D.borradores = [...(D.borradores || []), b]; p.email_para = b.para.join(", "); p.email_cc = b.cc.join(", ");
-        const pon = (t, d, i) => { $("#fCuerpo").innerHTML = `<div class="g-ok">${ic(i)}<b>${t}</b><p class="g-nota">${d}</p></div>`; };
-        pon("Creando el borrador…", "Tarda unos segundos.", "clock"); pinta();
-        const box = $("#fCuerpo").firstElementChild;
-        for (let i = 0; i < 20 && b.estado === "pendiente"; i++) { await new Promise((ok) => setTimeout(ok, 3000)); b = await api("/api/negocio/borradores/" + b.id); }
-        Object.assign(D.borradores.find((x) => x.id === b.id), b);
-        if (proyAbierto === p.id && vista === "proyectos") pinta();
-        if (!box.isConnected) return b.estado === "hecho" && toast("Borrador listo en tu correo");
-        if (b.estado === "hecho") pon("Borrador listo", "Lo tienes en Borradores de hello@polmorera.es.", "check");
-        else if (b.estado === "error") pon("No se ha podido crear", esc(b.error || ""), "alert");
-        else pon("En cola", "Tu ordenador está apagado o sin conexión. El borrador se creará en cuanto se encienda.", "clock");
+        await crearBorrador({ ...v, facturas: fs.map((f) => f.id), proyecto: p.id }, (b) => { p.email_para = b.para.join(", "); p.email_cc = b.cc.join(", "); });
       } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Dejar en borradores"; }
     });
   }
@@ -385,6 +464,7 @@
       const nF = D.facturas.filter((f) => f.cliente === c.id || hijos.some((h) => h.id === f.cliente)).length;
       return `<div class="ccard" data-cli="${c.id}"><div class="hd"><span class="av" style="--c:${colorDe(c)}">${iniciales(c.nombre)}</span><span class="nm"><b>${esc(c.nombre)}</b><span>${{ agencia: "Agencia", marca: "Marca", directo: "Cliente directo" }[c.tipo] || "Cliente"}${c.pais && c.pais !== "España" ? " · " + esc(c.pais) : ""}</span></span></div>
         ${hijos.length ? `<div class="chips">${hijos.map((h) => `<span class="chip">${esc(h.nombre)}</span>`).join("")}</div>` : ""}
+        ${(() => { const k = (c.contactos || [])[0]; return k ? `<div class="cmail">${ic("mail")}<span>${esc(k.email || k.nombre)}</span>${(c.contactos || []).some((x) => x.tel) ? ic("phone") : ""}</div>` : `<div class="cmail no">Sin contacto</div>`; })()}
         <div class="st"><span>Total facturado <b class="num">${eur(totalCliente(c.id))}</b></span><span>${nF} fact.</span></div></div>`;
     }).join("")}</div>`;
   }
@@ -407,7 +487,7 @@
       .sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.numero).localeCompare(String(a.numero)));
     const t = (k) => lista.filter(cuenta).reduce((a, f) => a + (+f[k] || 0), 0);
     return `<div class="filtros"><input class="inp" id="fq" placeholder="Buscar cliente, número, concepto…" value="${esc(F.q)}">
-      <span class="seg" id="fEstado">${[["todas", "Todas"], ["pend", "Pendientes"], ["cob", "Cobradas"]].map(([k, n]) => `<button data-e="${k}" class="${F.estado === k ? "on" : ""}">${n}</button>`).join("")}</span></div>
+      <span class="seg" id="fEstado">${[["todas", "Todas"], ["pend", "Pendientes"], ["cob", "Cobradas"]].map(([k, n]) => `<button data-e="${k}" class="${F.estado === k ? "on" : ""}">${n}</button>`).join("")}</span><button class="btn" data-gestor>${ic("send")}Preparar para el gestor</button></div>
     <div class="tw"><table class="tabla"><thead><tr><th>Cobrada</th><th>Nº</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="r">Base</th><th class="r">Total</th><th></th></tr></thead><tbody>
     ${lista.map((f) => `<tr class="clic${cuenta(f) ? "" : " nosuma"}" data-col="facturas" data-id="${f.id}"><td class="cob">${interruptor(f)}</td><td class="num"><b>${esc(f.numero)}</b></td><td class="num" title="${fdate(f.fecha)}">${fdate(f.fecha).slice(0, 5)}</td>
       <td class="cl" title="${esc(cliNombre(f.cliente))}">${esc(f.etiqueta || cliNombre(f.cliente))}${f.etiqueta && f.etiqueta !== cliNombre(f.cliente) ? `<div class="sub">${esc(cliNombre(f.cliente))}</div>` : ""}</td><td class="conc" title="${esc(f.concepto || "")}">${esc(f.concepto || "")}</td>
@@ -459,6 +539,8 @@
   function enganchar() {
     const V = $("#vista");
     engancharProyectos(V);
+    V.querySelectorAll("[data-gestor]").forEach((e) => e.addEventListener("click", () => abrirGestor(e.dataset.gestor || undefined)));
+    V.querySelectorAll("[data-ver]").forEach((e) => e.addEventListener("click", () => ir(e.dataset.ver, e.dataset.f)));
     V.querySelectorAll("[data-go]").forEach((e) => e.addEventListener("click", () => irA(e.dataset.go)));
     V.querySelectorAll("[data-cli]").forEach((e) => e.addEventListener("click", () => fichaCliente(e.dataset.cli)));
     V.querySelectorAll("tr.clic,.kc").forEach((e) => e.addEventListener("click", (ev) => { if (ev.target.closest("button")) return; abrirFicha(e.dataset.col, e.dataset.id); }));
@@ -481,7 +563,7 @@
     const wrap = $("#chartWrap");
     if (wrap) {
       const m = porMes(anio), mp = porMes(anio - 1);
-      wrap.innerHTML = chartMeses(m, mp, Math.max(260, wrap.clientWidth), innerWidth < 900 ? 130 : 150);
+      wrap.innerHTML = chartMeses(m, mp, Math.max(260, wrap.clientWidth), innerWidth < 900 ? 170 : 210);
       const tip = $("#tip");
       wrap.querySelectorAll(".hit").forEach((h) => {
         h.addEventListener("mouseenter", () => {
@@ -529,8 +611,8 @@
   const opcClientes = (sel, soloTop) => `<option value="">—</option>` + [...D.clientes].filter((c) => !soloTop || !c.padre).sort((a, b) => a.nombre.localeCompare(b.nombre)).map((c) => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.nombre)}${c.padre && cli(c.padre) ? " (" + esc(cli(c.padre).nombre) + ")" : ""}</option>`).join("");
   const CAMPOS = {
     clientes: [["nombre", "Nombre o razón social", "text", "full"], ["tipo", "Tipo", ["directo:Cliente directo", "agencia:Agencia", "marca:Marca"]], ["padre", "Agencia (si es una marca)", "cliTop"],
-      ["cif", "CIF / NIF / VAT"], ["pais", "País"], ["direccion", "Dirección fiscal", "textarea", "full"], ["notas", "Notas", "textarea", "full"]],
-    proyectos: [["titulo", "Proyecto", "text", "full"], ["cliente", "Cliente", "cli"], ["marca", "Marca"], ["estado", "Estado", ESTADOS.map(([k, n]) => k + ":" + n)],
+      ["cif", "CIF / NIF / VAT"], ["pais", "País"], ["direccion", "Dirección fiscal", "textarea", "full"], ["contactos", "Personas de contacto", "contactos", "full"], ["notas", "Notas", "textarea", "full"]],
+    proyectos: [["titulo", "Proyecto", "text", "full"], ["logo", "Logo", "logo", "full"], ["cliente", "Cliente", "cli"], ["marca", "Marca"], ["estado", "Estado", ESTADOS.map(([k, n]) => k + ":" + n)],
       ["importe", "Importe (sin IVA)", "number"], ["entrega", "Fecha de entrega", "date"], ["piezas", "Nº de vídeos", "number"], ["notas", "Notas", "textarea", "full"]],
     facturas: [["numero", "Número"], ["fecha", "Fecha", "date"], ["cliente", "Cliente", "cli"], ["etiqueta", "Etiqueta (ej. Yadea x AT)"],
       ["concepto", "Concepto", "text", "full"], ["referencia", "Referencia (OC, contrato, campaña)", "text", "full"],
@@ -549,18 +631,39 @@
     if (tipo === "cli" || tipo === "cliTop") return `<label class="${cls}">${lab}<select name="${k}">${opcClientes(v, tipo === "cliTop")}</select></label>`;
     if (tipo === "proy") return `<label class="${cls}">${lab}<select name="${k}"><option value="">—</option>${[...D.proyectos].sort((a, b) => a.titulo.localeCompare(b.titulo)).map((p) => `<option value="${p.id}" ${p.id === v ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label>`;
     if (Array.isArray(tipo)) return `<label class="${cls}">${lab}<select name="${k}">${tipo.map((o) => { const [val, t] = o.split(":"); return `<option value="${val}" ${String(v ?? "") === val ? "selected" : ""}>${t}</option>`; }).join("")}</select></label>`;
+    if (tipo === "logo") return `<label class="${cls}">${lab}<span class="flogo"><span class="lgo g" id="fLogo">${D.logos?.[v] ? `<img src="${esc(D.logos[v])}" alt="">` : ""}</span><input type="hidden" name="logo" value="${esc(v || "")}"><input type="file" id="fLogoFile" accept="image/*"></span></label>`;
+    if (tipo === "contactos") return `<div class="full fcont"><span class="flab">${lab}</span><div id="fCont">${((v || []).length ? v : [{}]).map(filaContacto).join("")}</div><button type="button" class="btn btn-s" id="fContMas">${ic("plus")}Añadir persona</button></div>`;
     if (tipo === "doc") return `<label class="${cls}">${lab}<input type="hidden" name="doc" value="${esc(v || "")}"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${v ? `<button type="button" class="docb" data-doc="${esc(v)}">${ic("file")}${esc(D.docs[v]?.nombre || "Ver PDF")}</button>` : `<span class="sub" style="color:var(--mut2)">Sin documento</span>`}<input type="file" name="archivo" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" style="width:auto;padding:6px"></span></label>`;
     return `<label class="${cls}">${lab}<input type="${tipo}" name="${k}" value="${esc(v ?? "")}" ${tipo === "number" ? 'step="0.01"' : ""}></label>`;
+  }
+  const ROLES = ["Facturación", "CC", "Proyecto"];
+  const filaContacto = (c = {}) => `<div class="fcf"><input data-k="nombre" placeholder="Nombre" aria-label="Nombre" value="${esc(c.nombre)}"><select data-k="rol" aria-label="Para qué">${[...new Set([...ROLES, c.rol].filter(Boolean))].map((o) => `<option ${o === (c.rol || "Proyecto") ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><input data-k="email" type="email" placeholder="Correo" aria-label="Correo" value="${esc(c.email)}"><input data-k="tel" type="tel" placeholder="Teléfono" aria-label="Teléfono" value="${esc(c.tel)}"></div>`;
+  const leerContactos = () => $$("#fCont .fcf").map((f) => Object.fromEntries($$("[data-k]", f).map((i) => [i.dataset.k, i.value.trim()]))).filter((c) => c.nombre || c.email || c.tel);
+  // Reduce el logo en el navegador antes de guardarlo (así pesa muy poco)
+  async function subirLogo(file) {
+    const url = URL.createObjectURL(file), img = new Image();
+    try { await new Promise((ok, mal) => { img.onload = ok; img.onerror = () => mal(new Error("No se puede leer esa imagen")); img.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
+    const w = img.naturalWidth || 260, h = img.naturalHeight || 120, k = Math.min(260 / w, 120 / h), cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k)); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    const data = cv.toDataURL("image/webp", 0.9), { id } = await api("/api/negocio/logos", { body: { data } });
+    (D.logos ||= {})[id] = data; return id;
   }
   function abrirFicha(col, id, ini = {}) {
     const r = id ? D[col].find((x) => x.id === id) : { estado: "propuesta", tipo: "directo", iva_pct: 21, fecha: hoy(), pais: "España", ...ini };
     if (!r) return;
     $("#fTitulo").textContent = (id ? "Editar " : "Nuevo ") + NOMBRE[col];
     $("#fCuerpo").innerHTML = `<form id="fForm"><div class="fg">${CAMPOS[col].map((c) => campo(c, r[c[0]])).join("")}</div>
+      ${col === "facturas" && id && r.doc ? `<div class="copia" id="fCopia">${copiaHtml(r)}</div>` : ""}
       <div class="f-acc">${id ? `<button type="button" class="btn btn-d" id="fBorrar">Borrar</button>` : "<span></span>"}<button class="btn btn-p">Guardar</button></div></form>`;
     abrir();
     const form = $("#fForm");
     form.querySelectorAll("[data-doc]").forEach((b) => b.addEventListener("click", () => verDoc(b.dataset.doc)));
+    if (col === "facturas" && id) engancharCopia($("#fCopia"), r);
+    $("#fContMas")?.addEventListener("click", () => { $("#fCont").insertAdjacentHTML("beforeend", filaContacto()); $("#fCont").lastElementChild.querySelector("input").focus(); });
+    $("#fLogoFile")?.addEventListener("change", async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try { const l = await subirLogo(file); form.elements.logo.value = l; $("#fLogo").innerHTML = `<img src="${esc(D.logos[l])}" alt="">`; } catch (err) { toast(err.message); }
+    });
     // Factura: el total se calcula solo si cambias base / IVA / IRPF
     if (col === "facturas") {
       const calc = () => { const n = (k) => parseFloat(form.elements[k].value) || 0; form.elements.total.value = (n("base") + n("iva") - n("irpf")).toFixed(2); };
@@ -574,6 +677,7 @@
         const body = {};
         for (const [k, , tipo] of CAMPOS[col]) {
           if (tipo === "doc") continue;
+          if (tipo === "contactos") { body[k] = leerContactos(); continue; }
           const el = form.elements[k]; if (!el) continue;
           body[k] = tipo === "check" ? el.checked : tipo === "number" ? (el.value === "" ? 0 : Number(el.value)) : el.value;
         }
@@ -652,7 +756,8 @@
         $("#fTitulo").textContent = "Factura " + f.numero + " creada";
         $("#fCuerpo").innerHTML = `<div class="g-ok">${ic("invoice")}<b>${esc(f.archivo)}</b><span class="num">${eur2(f.total)}</span></div>
           <button class="btn btn-p" id="gVer">Ver el PDF</button><button class="btn" id="gBajar">Descargar</button>${pf ? `<button class="btn" id="gCorreo">${ic("mail")}Dejar borrador en el correo</button>` : ""}
-          <p class="g-nota">Tu ordenador la guardará en la carpeta de facturas emitidas del mes en cuanto esté encendido.</p>`;
+          <div class="copia" id="gCopia"></div>`;
+        engancharCopia($("#gCopia"), D.facturas.find((x) => x.id === f.id) || f);
         $("#gVer").addEventListener("click", () => verDoc(f.doc)); $("#gCorreo")?.addEventListener("click", () => abrirBorrador(pf, [f.id])); $("#gBajar").addEventListener("click", () => bajarDoc(f.doc, f.archivo));
       } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Generar factura"; }
     });
@@ -676,6 +781,7 @@
       <div class="stats"><div><small>${y}</small><b class="num">${eur(totalCliente(id, y))}</b></div><div><small>${y - 1}</small><b class="num">${eur(totalCliente(id, y - 1))}</b></div><div><small>Pendiente</small><b class="num">${eur(pend)}</b></div></div>
       ${c.cif || c.direccion ? `<div class="sub" style="color:var(--mut);font-size:13px;white-space:pre-line">${esc([c.cif, c.direccion, c.pais].filter(Boolean).join("\n"))}</div>` : ""}
       ${c.notas ? `<div style="font-size:13.5px;white-space:pre-line">${esc(c.notas)}</div>` : ""}
+      <div class="f-sec">Contacto</div><div class="mini">${(c.contactos || []).map((k) => `<div class="cont"><span><b>${esc(k.nombre || k.rol || "Contacto")}</b>${k.nombre ? `<small>${esc(k.rol || "")}</small>` : ""}</span>${k.email ? `<a href="mailto:${esc(encodeURI(k.email))}">${ic("mail")}${esc(k.email)}</a>` : ""}${k.tel ? `<a href="tel:${esc(k.tel.replace(/[^+\d]/g, ""))}">${ic("phone")}${esc(k.tel)}</a>` : ""}</div>`).join("") || `<div class="vacio">Sin correo ni teléfono todavía. Añádelos en «Editar datos del cliente».</div>`}</div>
       <div class="f-sec">Proyectos</div><div class="mini">${ps.map((p) => `<div class="it" data-go="proyectos:${p.id}"><span>${esc(p.titulo)}</span><span class="pill mut">${ESTADOS.find((e) => e[0] === p.estado)?.[1] || ""}</span></div>`).join("") || `<div class="vacio">—</div>`}</div>
       <div class="f-sec">Contratos</div><div class="mini">${ks.map((k) => `<div class="it" data-go="contratos:${k.id}"><span>${esc(k.titulo)}</span><span class="sub">${k.derechos_hasta ? "hasta " + fdate(k.derechos_hasta) : ""}</span></div>`).join("") || `<div class="vacio">—</div>`}</div>
       <div class="f-sec">Facturas (${fs.length})</div><div class="mini">${fs.slice(0, 40).map((f) => `<div class="it" data-go="facturas:${f.id}"><span>${esc(f.numero)} · ${fdate(f.fecha)} · ${esc(cliNombre(f.cliente))}</span><b class="num">${eur2(f.total)}</b></div>`).join("") || `<div class="vacio">—</div>`}</div>
