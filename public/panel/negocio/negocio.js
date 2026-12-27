@@ -431,7 +431,7 @@
   function abrirBorrador(p, ids) {
     const fs = ids.map((i) => D.facturas.find((f) => f.id === i)).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const c = pagador(p), fuera = (c?.pais || "España") !== "España", uno = fs.length === 1, cont = [...(cli(p.cliente)?.contactos || []), ...(c?.contactos || [])].filter((x, i, l) => x.email && l.findIndex((y) => y.email === x.email) === i);
-    const para = p.email_para || cont.filter((x) => x.rol !== "CC").map((x) => x.email).join(", "), cc = p.email_para ? p.email_cc || "" : cont.filter((x) => x.rol === "CC").map((x) => x.email).join(", ");
+    const para = p.email_para || (cont.some((x) => x.rol === "Facturación") ? cont.filter((x) => x.rol === "Facturación") : cont.filter((x) => x.rol !== "CC").slice(0, 1)).map((x) => x.email).join(", "), cc = p.email_para ? p.email_cc || "" : cont.filter((x) => x.rol === "CC").map((x) => x.email).join(", ");
     const nums = fs.map((f) => f.numero).join(", "), marca = p.marca || p.titulo.split(" · ")[0];
     const det = fs.map((f) => `- ${fuera ? "Invoice" : "Factura"} ${f.numero}${f.referencia ? " · " + f.referencia : ""}: ${eur2(f.total)}`).join("\n");
     const asunto = fuera ? `Invoice${uno ? "" : "s"} ${nums} · ${marca} · Pol Morera` : `Factura${uno ? "" : "s"} ${nums} · ${marca} · Pol Morera`;
