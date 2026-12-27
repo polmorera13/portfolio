@@ -1231,11 +1231,11 @@ const NEG_DOCS = path.join(NEG_DIR, "docs");
 const NEG_LOG = path.join(NEG_DIR, "accesos.log");
 const NEG_COLS = {
   clientes: ["nombre", "tipo", "padre", "cif", "direccion", "pais", "contactos", "notas", "color"],
-  proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato"],
+  proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato", "ref", "email_para", "email_cc"],
   facturas: ["numero", "fecha", "cliente", "etiqueta", "concepto", "referencia", "base", "iva", "irpf", "total",
     "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen", "cantidad", "mencion", "archivo", "generada", "no_suma", "nota"],
   gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc", "ref", "nota"],
-  contratos: ["titulo", "cliente", "proyecto", "fecha", "derechos_desde", "derechos_hasta", "canales", "importe", "doc", "notas"],
+  contratos: ["titulo", "cliente", "proyecto", "fecha", "derechos_desde", "derechos_hasta", "derechos_txt", "canales", "importe", "firmado", "doc", "notas", "ref"],
 };
 const NEG_ESTADOS = ["propuesta", "confirmado", "produccion", "entregado", "facturado", "cobrado", "perdido"];
 const negUpload = multer({ dest: "/tmp/uploads", limits: { fileSize: 25 * 1024 * 1024 } });
@@ -1246,9 +1246,10 @@ async function negRead() {
     const d = JSON.parse(await fs.readFile(NEG_DATA, "utf8"));
     for (const c of Object.keys(NEG_COLS)) if (!Array.isArray(d[c])) d[c] = [];
     if (!d.docs || typeof d.docs !== "object") d.docs = {};
+    if (!Array.isArray(d.borradores)) d.borradores = [];
     return d;
   } catch {
-    return { clientes: [], proyectos: [], facturas: [], gastos: [], contratos: [], docs: {} };
+    return { clientes: [], proyectos: [], facturas: [], gastos: [], contratos: [], docs: {}, borradores: [] };
   }
 }
 function negUpdate(fn) {
@@ -1284,7 +1285,7 @@ function negLimpia(col, body, previo = {}) {
       }));
     } else if (["importe", "base", "iva", "irpf", "total", "iva_pct", "piezas", "cantidad"].includes(k)) {
       const n = Number(v); out[k] = Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
-    } else if (["cobrada", "rectificativa", "generada", "no_suma"].includes(k)) {
+    } else if (["cobrada", "rectificativa", "generada", "no_suma", "firmado"].includes(k)) {
       out[k] = !!v;
     } else {
       out[k] = str(v, k === "notas" || k === "concepto" ? 4000 : 300);
@@ -1514,6 +1515,53 @@ async function generarFactura(req, res) {
 app.post("/api/negocio/generar-factura", requireNegocio, generarFactura);
 app.post("/api/negocio/agente/generar-factura", requireAgente, generarFactura);
 
+// ── Borradores de correo ─────────────────────────────────────────────────────
+// El panel NO envía correos: deja aquí la petición y el agente del PC crea el
+// borrador (con los PDF adjuntos) en la carpeta Borradores de hello@polmorera.es.
+const EMAIL_OK = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/;
+const listaEmails = (v) => [...new Set((Array.isArray(v) ? v : String(v || "").split(/[,;\s]+/)).map((e) => String(e).trim()).filter(Boolean))].slice(0, 10);
+app.post("/api/negocio/borradores", requireNegocio, async (req, res) => {
+  const b = req.body || {};
+  const para = listaEmails(b.para), cc = listaEmails(b.cc);
+  const malo = [...para, ...cc].find((e) => !EMAIL_OK.test(e));
+  if (!para.length) return res.status(400).json({ error: "Falta el correo del destinatario." });
+  if (malo) return res.status(400).json({ error: `Este correo no es válido: ${malo.slice(0, 80)}` });
+  const asunto = str(b.asunto, 200).replace(/[\r\n]+/g, " ").trim();
+  if (!asunto) return res.status(400).json({ error: "Falta el asunto." });
+  const out = await negUpdate((d) => {
+    const ids = (Array.isArray(b.facturas) ? b.facturas : []).slice(0, 20).map(String);
+    const facturas = d.facturas.filter((f) => ids.includes(f.id) && f.doc);
+    if (!facturas.length || facturas.length !== new Set(ids).size) return { error: "Elige facturas que tengan PDF." };
+    const reg = { id: panelId(), creado: panelNow(), estado: "pendiente", para, cc, asunto, texto: str(b.texto, 6000), facturas: facturas.map((f) => f.id), proyecto: str(b.proyecto, 60) };
+    d.borradores = [...d.borradores, reg].slice(-300);
+    // Recuerda el destinatario para la próxima vez
+    const p = d.proyectos.find((x) => x.id === reg.proyecto);
+    if (p) { p.email_para = para.join(", "); p.email_cc = cc.join(", "); }
+    return reg;
+  });
+  if (out.error) return res.status(400).json(out);
+  negLog(req, `borrador ${out.facturas.length} facturas`);
+  res.json(out);
+});
+app.get("/api/negocio/borradores/:id", requireNegocio, async (req, res) => {
+  const b = (await negRead()).borradores.find((x) => x.id === req.params.id);
+  b ? res.json(b) : res.status(404).json({ error: "no existe" });
+});
+app.get("/api/negocio/agente/borradores", requireAgente, async (_req, res) => {
+  const d = await negRead();
+  res.json(d.borradores.filter((b) => b.estado === "pendiente").map((b) => ({
+    ...b, adjuntos: b.facturas.map((id) => d.facturas.find((f) => f.id === id)).filter((f) => f?.doc).map((f) => ({ doc: f.doc, nombre: f.archivo || d.docs[f.doc]?.nombre || `Factura${f.numero}.pdf` })),
+  })));
+});
+app.post("/api/negocio/agente/borradores/:id", requireAgente, async (req, res) => {
+  const ok = await negUpdate((d) => {
+    const b = d.borradores.find((x) => x.id === req.params.id); if (!b) return false;
+    b.estado = req.body?.estado === "hecho" ? "hecho" : "error"; b.error = str(req.body?.error, 300); b.hecho = panelNow();
+    return true;
+  });
+  res.status(ok ? 200 : 404).json({ ok });
+});
+
 app.post("/api/negocio/:col", requireNegocio, async (req, res) => {
   if (!NEG_COLS[req.params.col]) return res.status(404).end();
   res.json(await negGuardar(req.params.col, null, req.body));
@@ -1526,7 +1574,10 @@ app.put("/api/negocio/:col/:id", requireNegocio, async (req, res) => {
 app.delete("/api/negocio/:col/:id", requireNegocio, async (req, res) => {
   const col = req.params.col;
   if (!NEG_COLS[col]) return res.status(404).end();
-  const ok = await negUpdate((d) => { const n = d[col].length; d[col] = d[col].filter((x) => x.id !== req.params.id); return d[col].length < n; });
+  const ok = await negUpdate((d) => { const n = d[col].length; d[col] = d[col].filter((x) => x.id !== req.params.id);
+    // Al borrar un proyecto, sus facturas y contratos se quedan sueltos (no se borran)
+    if (col === "proyectos") for (const x of [...d.facturas, ...d.contratos]) if (x.proyecto === req.params.id) x.proyecto = "";
+    return d[col].length < n; });
   negLog(req, `borrar_${col}`);
   res.json({ ok });
 });

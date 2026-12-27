@@ -20,6 +20,8 @@
   const IC = {
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',
     kanban: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/>',
     invoice: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
     receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
@@ -109,14 +111,15 @@
   const NUEVO = { inicio: ["generar", "Nueva factura"], proyectos: ["proyectos", "Nuevo proyecto"], clientes: ["clientes", "Nuevo cliente"], facturas: ["generar", "Nueva factura"], gastos: ["gastos", "Nuevo gasto"], contratos: ["contratos", "Nuevo contrato"] };
   $("#nav").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]"); if (!b) return;
-    vista = b.dataset.v; $$("#nav button").forEach((x) => x.classList.toggle("on", x === b)); pinta(); window.scrollTo(0, 0);
+    vista = b.dataset.v; proyAbierto = null; $$("#nav button").forEach((x) => x.classList.toggle("on", x === b)); pinta(); window.scrollTo(0, 0);
   });
   $("#anio").addEventListener("change", (e) => { anio = Number(e.target.value); pinta(); });
-  $("#nuevo").addEventListener("click", () => (NUEVO[vista][0] === "generar" ? abrirGenerar() : abrirFicha(NUEVO[vista][0])));
+  $("#nuevo").addEventListener("click", () => (NUEVO[vista][0] === "generar" || (vista === "proyectos" && proyAbierto) ? abrirGenerar(proyAbierto && vista === "proyectos" ? proy(proyAbierto) : null) : abrirFicha(NUEVO[vista][0])));
   function pinta() {
     $("#vTitulo").textContent = TITULOS[vista];
     $("#nuevoTxt").textContent = NUEVO[vista][1];
     $("#anio").hidden = ["proyectos", "clientes", "contratos"].includes(vista);
+    if (vista === "proyectos" && proyAbierto) $("#nuevoTxt").textContent = "Nueva factura";
     const V = { inicio: vInicio, proyectos: vProyectos, clientes: vClientes, facturas: vFacturas, gastos: vGastos, contratos: vContratos };
     $("#vista").innerHTML = V[vista]();
     pintaIconos($("#vista"));
@@ -204,18 +207,18 @@
   }
   function atencion() {
     const out = [];
-    for (const f of pendientes()) {
+    for (const f of pendientes().slice(0, 8)) {
       const d = -dias(f.fecha);
       out.push({ cls: d > 45 ? "red" : "", icon: "clock", t: `${f.numero ? "Factura " + f.numero : "Factura"} · ${esc(cliNombre(f.cliente))}`, s: `Sin cobrar desde hace ${d} días`, r: eur2(f.total), go: ["facturas", f.id], cobro: f.id });
     }
     for (const k of D.contratos) if (k.derechos_hasta) {
       const d = dias(k.derechos_hasta);
-      if (d >= -15 && d <= 60) out.push({ cls: d < 0 ? "red" : "", icon: "alert", t: `Derechos · ${esc(cliNombre(k.cliente))}`, s: d < 0 ? `Caducaron hace ${-d} días` : `Caducan en ${d} días (${fdate(k.derechos_hasta)})`, r: "", go: ["contratos", k.id] });
+      if (d >= -15 && d <= 60) out.push({ cls: d < 0 ? "red" : "", icon: "alert", t: `Derechos · ${esc(k.titulo || cliNombre(k.cliente))}`, s: d < 0 ? `Caducaron hace ${-d} días` : `Caducan en ${d} días (${fdate(k.derechos_hasta)})`, r: "", go: ["contratos", k.id] });
     }
-    for (const p of D.proyectos) if (p.estado === "entregado" && !p.factura)
+    for (const p of D.proyectos) if (p.estado === "entregado" && !facturasDe(p.id).length)
       out.push({ cls: "blue", icon: "euro", t: `Sin facturar · ${esc(p.titulo)}`, s: esc(cliNombre(p.cliente)), r: p.importe ? eur(p.importe) : "", go: ["proyectos", p.id] });
     if (!out.length) return `<div class="vacio">Todo al día ✨</div>`;
-    return out.slice(0, 12).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Marcar cobrada</button>` : ""}</div>`).join("");
+    return out.slice(0, 16).map((a) => `<div class="aitem ${a.cls}" data-go="${a.go.join(":")}"><span class="ic">${ic(a.icon)}</span><span class="t"><b>${a.t}</b><span>${a.s}</span></span><span class="r num">${a.r}</span>${a.cobro ? `<button class="btn-cob" data-cobro="${a.cobro}">Marcar cobrada</button>` : ""}</div>`).join("");
   }
   function ranking() {
     const tot = {};
@@ -229,18 +232,148 @@
     return arr.map(([id, v]) => `<div class="row" data-cli="${esc(id)}"><span>${esc(cliNombre(id))}</span><b class="num">${eur(v)}</b><div class="bar"><i style="width:${(v / max) * 100}%"></i></div></div>`).join("");
   }
 
-  // ── Proyectos (tablero) ───────────────────────────────────────────────────
+  // ── Proyectos: lista, tablero y página de cada proyecto ───────────────────
+  let modoProy = "lista", proyAbierto = null;
+  const filtroProy = { q: "", ver: "todos" };
+  const proy = (id) => D.proyectos.find((p) => p.id === id);
+  const facturasDe = (id) => D.facturas.filter((f) => f.proyecto === id).sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.numero).localeCompare(String(a.numero)));
+  const contratosDe = (id) => D.contratos.filter((k) => k.proyecto === id).sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+  const estadoDe = (p) => ESTADOS.find((e) => e[0] === (p.estado || "propuesta")) || ["perdido", "Perdido", "#7F95AB"];
+  const pagador = (p) => { const c = cli(p.cliente); return c?.padre && cli(c.padre) ? cli(c.padre) : c; };
+  function resumenProy(p) {
+    const fs = facturasDe(p.id), v = fs.filter(cuenta), pend = v.filter((f) => !f.cobrada && !f.rectificativa);
+    return { fs, base: suma(v.map((f) => ({ b: +f.base || 0 })), "b"), pend, pendTot: suma(pend.map((f) => ({ b: +f.total || 0 })), "b"), ult: fs[0]?.fecha || (p.creado || "").slice(0, 10), ks: contratosDe(p.id) };
+  }
   function vProyectos() {
+    if (proyAbierto && proy(proyAbierto)) return vProyecto(proy(proyAbierto));
+    const cab = `<div class="filtros"><span class="seg" id="segProy"><button data-m="lista" class="${modoProy === "lista" ? "on" : ""}">Lista</button><button data-m="tablero" class="${modoProy === "tablero" ? "on" : ""}">Tablero</button></span>
+      ${modoProy === "lista" ? `<input class="inp" id="pq" placeholder="Buscar proyecto o cliente…" value="${esc(filtroProy.q)}"><span class="seg" id="segVer">${[["todos", "Todos"], ["pend", "Por cobrar"], ["sin", "Sin contrato"]].map(([k, n]) => `<button data-m="${k}" class="${filtroProy.ver === k ? "on" : ""}">${n}</button>`).join("")}</span>` : ""}</div>`;
+    if (modoProy === "tablero") return cab + vTablero();
+    const q = filtroProy.q.toLowerCase();
+    const lista = D.proyectos.map((p) => ({ p, r: resumenProy(p) }))
+      .filter(({ p, r }) => (filtroProy.ver === "todos" || (filtroProy.ver === "pend" ? r.pend.length : !r.ks.length)) && (!q || [p.titulo, p.marca, cliNombre(p.cliente), pagador(p)?.nombre].join(" ").toLowerCase().includes(q)))
+      .sort((a, b) => String(b.r.ult).localeCompare(String(a.r.ult)));
+    return cab + (lista.length ? `<div class="plista">${lista.map(({ p, r }) => {
+      const [, n, c] = estadoDe(p);
+      return `<button class="pfila" data-proy="${p.id}"><span class="av" style="--c:${colorDe(cli(p.cliente))}">${iniciales(p.titulo)}</span>
+        <span class="pt"><b>${esc(p.titulo)}</b><span>${esc(pagador(p)?.nombre || "Sin cliente")}</span></span>
+        <span class="pe" style="--c:${c}">${n}</span>
+        <span class="pn"><b class="num">${r.fs.length}</b> factura${r.fs.length === 1 ? "" : "s"}</span>
+        <span class="pk ${r.ks.length ? "si" : ""}">${ic("contract")}${r.ks.length ? (r.ks.length > 1 ? r.ks.length + " contratos" : "Contrato") : "Sin contrato"}</span>
+        <span class="pi num"><b>${eur(r.base)}</b><span class="${r.pend.length ? "debe" : ""}">${r.pend.length ? eur(r.pendTot) + " por cobrar" : r.fs.length ? "todo cobrado" : ""}</span></span></button>`;
+    }).join("")}</div>` : `<div class="vacio">No hay proyectos con estos filtros</div>`);
+  }
+  function vTablero() {
     return `<div class="kanban">${ESTADOS.map(([k, n, c]) => {
-      const ps = D.proyectos.filter((p) => (p.estado || "propuesta") === k);
-      const tot = ps.reduce((a, p) => a + (+p.importe || 0), 0);
+      const ps = D.proyectos.filter((p) => (p.estado || "propuesta") === k).map((p) => ({ p, r: resumenProy(p) })).sort((a, b) => String(b.r.ult).localeCompare(String(a.r.ult)));
+      const tot = ps.reduce((a, { p, r }) => a + (r.base || +p.importe || 0), 0);
       return `<div class="col" data-estado="${k}"><div class="col-h"><span class="c" style="--c:${c}">${n} · ${ps.length}</span><small class="num">${tot ? eur(tot) : ""}</small></div>
-        ${ps.map((p) => `<div class="pcard" draggable="true" data-id="${p.id}">
-          <span class="cl"><span class="av" style="--c:${colorDe(cli(p.cliente))};width:20px;height:20px;border-radius:6px;font-size:9px">${iniciales(cliNombre(p.cliente))}</span>${esc(cliNombre(p.cliente))}${p.marca ? " · " + esc(p.marca) : ""}</span>
+        ${ps.map(({ p, r }) => `<div class="pcard" draggable="true" data-id="${p.id}">
+          <span class="cl"><span class="av" style="--c:${colorDe(cli(p.cliente))};width:20px;height:20px;border-radius:6px;font-size:9px">${iniciales(p.titulo)}</span>${esc(pagador(p)?.nombre || "")}</span>
           <b>${esc(p.titulo)}</b>
-          <span class="ft"><span>${p.entrega ? "Entrega " + fdate(p.entrega) : ""}</span><span class="imp num">${p.importe ? eur(p.importe) : ""}</span></span></div>`).join("") || `<div class="vacio" style="padding:10px;font-size:12.5px">Arrastra aquí</div>`}
+          <span class="ft"><span>${p.entrega ? "Entrega " + fdate(p.entrega) : r.fs.length ? r.fs.length + (r.fs.length === 1 ? " factura" : " facturas") : ""}</span><span class="imp num">${r.base || p.importe ? eur(r.base || p.importe) : ""}</span></span></div>`).join("") || `<div class="vacio" style="padding:10px;font-size:12.5px">Arrastra aquí</div>`}
       </div>`;
     }).join("")}</div>`;
+  }
+  function vProyecto(p) {
+    const r = resumenProy(p), c = pagador(p), vig = r.ks.find((k) => k.derechos_hasta && dias(k.derechos_hasta) >= 0);
+    const correos = (D.borradores || []).filter((b) => b.proyecto === p.id).slice(-3).reverse();
+    return `<div class="phead"><button class="btn btn-s" id="pVolver">← Proyectos</button><span style="flex:1"></span>
+        <select id="pEstado" aria-label="Estado">${ESTADOS.map(([k, n]) => `<option value="${k}" ${k === (p.estado || "propuesta") ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <button class="btn btn-s" id="pEditar">Editar</button></div>
+      <div class="ptit"><span class="av" style="--c:${colorDe(cli(p.cliente))}">${iniciales(p.titulo)}</span><div><h2>${esc(p.titulo)}</h2>${c ? `<button class="enl" data-cli="${c.id}">${esc(c.nombre)}</button>` : `<span class="sub">Sin cliente asignado</span>`}${p.entrega ? `<span class="sub"> · entrega ${fdate(p.entrega)}</span>` : ""}</div></div>
+      <div class="kpis">
+        <div class="kpi k-fact"><span class="k">Facturado</span><span class="v num">${eur(r.base)}</span><span class="d">${r.fs.length} factura${r.fs.length === 1 ? "" : "s"}, sin IVA</span></div>
+        <div class="kpi k-pend"><span class="k">Por cobrar</span><span class="v num">${eur(r.pendTot)}</span><span class="d">${r.pend.length ? r.pend.length + (r.pend.length === 1 ? " factura" : " facturas") : "todo cobrado"}</span></div>
+        <div class="kpi ${r.ks.length ? "k-bene" : "k-gast"}"><span class="k">Contrato</span><span class="v">${r.ks.length ? (r.ks.length === 1 ? "Sí" : r.ks.length) : "Falta"}</span><span class="d">${vig ? "derechos hasta " + fdate(vig.derechos_hasta) : r.ks.length ? "ver abajo" : "aún no hay ninguno"}</span></div>
+      </div>
+      ${p.notas ? `<div class="card" style="white-space:pre-line;font-size:13.5px">${esc(p.notas)}</div>` : ""}
+      <div class="card"><h3>Contratos <button class="btn btn-s" id="pContrato">${ic("plus")}Añadir contrato</button></h3>
+        <div class="mini">${r.ks.map((k) => { const q = k.derechos_hasta ? dias(k.derechos_hasta) : null; return `<div class="it kfila" data-go="contratos:${k.id}"><span class="kt"><b>${esc(k.titulo)}</b><span>${[k.fecha && fdate(k.fecha), k.importe && eur2(k.importe), k.derechos_txt].filter(Boolean).map(esc).join(" · ")}</span></span>${q === null ? "" : `<span class="pill ${q < 0 ? "bad" : q <= 60 ? "warn" : "ok"}">${q < 0 ? "Derechos caducados" : "Hasta " + fdate(k.derechos_hasta)}</span>`}${k.doc ? `<button class="docb" data-doc="${k.doc}">${ic("file")}PDF</button>` : ""}</div>`; }).join("") || `<div class="vacio">Este proyecto no tiene contrato todavía</div>`}</div></div>
+      <div class="card"><h3>Facturas <span class="bts"><button class="btn btn-s" id="pUnir">Añadir existente</button><button class="btn btn-s" id="pNueva">${ic("plus")}Nueva factura</button></span></h3>
+        ${r.fs.length ? `<div class="tw liso"><table class="tabla tproy"><thead><tr><th></th><th>Cobrada</th><th>Nº</th><th>Fecha</th><th>Referencia</th><th class="r">Base</th><th class="r">Total</th><th></th></tr></thead><tbody>
+        ${r.fs.map((f) => `<tr class="clic${cuenta(f) ? "" : " nosuma"}" data-col="facturas" data-id="${f.id}"><td class="mk">${f.doc ? `<input type="checkbox" class="fsel" value="${f.id}" aria-label="Elegir factura ${esc(f.numero)}">` : ""}</td><td class="cob">${interruptor(f)}</td><td class="num"><b>${esc(f.numero)}</b></td><td class="num">${fdate(f.fecha)}</td><td class="conc ref" title="${esc(f.referencia || f.concepto || "")}">${esc(f.referencia || f.concepto || "")}</td><td class="r num">${eur2(f.base)}</td><td class="r num">${eur2(f.total)}</td><td>${f.doc ? `<button class="docb" data-doc="${f.doc}">${ic("file")}PDF</button>` : ""}</td></tr>`).join("")}</tbody></table></div>
+        <div class="pcorreo"><button class="btn btn-p" id="pBorrador" disabled>${ic("mail")}<span>Dejar borrador en el correo</span></button><span class="sub" id="pSel">Marca las facturas que quieras enviar</span></div>` : `<div class="vacio">Aún no hay facturas en este proyecto</div>`}
+        ${correos.length ? `<div class="f-sec">Últimos borradores</div><div class="mini">${correos.map((b) => `<div class="it" style="cursor:default"><span>${esc(b.asunto)} → ${esc(b.para.join(", "))}</span><span class="pill ${b.estado === "hecho" ? "ok" : b.estado === "error" ? "bad" : "warn"}">${{ hecho: "En Borradores", error: "Falló", pendiente: "En cola" }[b.estado]}</span></div>`).join("")}</div>` : ""}</div>`;
+  }
+  function abrirProyecto(id) {
+    proyAbierto = id; vista = "proyectos"; $$("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === vista)); cerrar(); pinta(); window.scrollTo(0, 0);
+  }
+  function engancharProyectos(V) {
+    V.querySelectorAll("[data-proy]").forEach((e) => e.addEventListener("click", () => abrirProyecto(e.dataset.proy)));
+    $("#segProy")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { modoProy = b.dataset.m; pinta(); } });
+    $("#segVer")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtroProy.ver = b.dataset.m; pinta(); } });
+    const pq = $("#pq"); if (pq) pq.addEventListener("input", () => { filtroProy.q = pq.value; const pos = pq.selectionStart; pinta(); const n = $("#pq"); n.focus(); n.setSelectionRange(pos, pos); });
+    $("#segCon")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filtroCon.ver = b.dataset.m; pinta(); } });
+    const kq = $("#kq"); if (kq) kq.addEventListener("input", () => { filtroCon.q = kq.value; const pos = kq.selectionStart; pinta(); const n = $("#kq"); n.focus(); n.setSelectionRange(pos, pos); });
+    const p = proyAbierto && proy(proyAbierto); if (!p || !$("#pVolver")) return;
+    $("#pVolver").addEventListener("click", () => { proyAbierto = null; pinta(); });
+    $("#pEditar").addEventListener("click", () => abrirFicha("proyectos", p.id));
+    $("#pEstado").addEventListener("change", async (e) => { try { Object.assign(p, await api(`/api/negocio/proyectos/${p.id}`, { method: "PUT", body: { estado: e.target.value } })); toast("Estado guardado"); } catch (err) { toast(err.message); pinta(); } });
+    $("#pContrato").addEventListener("click", () => abrirFicha("contratos", null, { proyecto: p.id, cliente: p.cliente, titulo: "Contrato " + p.titulo }));
+    $("#pNueva").addEventListener("click", () => abrirGenerar(p));
+    $("#pUnir").addEventListener("click", () => abrirUnir(p));
+    const sel = () => [...V.querySelectorAll(".fsel:checked")].map((x) => x.value);
+    V.querySelectorAll(".mk").forEach((td) => td.addEventListener("click", (e) => e.stopPropagation()));
+    V.querySelectorAll(".fsel").forEach((x) => x.addEventListener("change", () => { const n = sel().length; $("#pBorrador").disabled = !n; $("#pSel").textContent = n ? `${n} factura${n === 1 ? "" : "s"} elegida${n === 1 ? "" : "s"}` : "Marca las facturas que quieras enviar"; }));
+    $("#pBorrador")?.addEventListener("click", () => abrirBorrador(p, sel()));
+  }
+  // Pasar a este proyecto facturas que ya existen
+  function abrirUnir(p) {
+    const ids = new Set([p.cliente, pagador(p)?.id, ...D.clientes.filter((c) => c.padre && c.padre === pagador(p)?.id).map((c) => c.id)]);
+    const orden = [...D.facturas].filter((f) => f.proyecto !== p.id).sort((a, b) => ids.has(b.cliente) - ids.has(a.cliente) || b.fecha.localeCompare(a.fecha));
+    $("#fTitulo").textContent = "Añadir facturas al proyecto";
+    $("#fCuerpo").innerHTML = `<input class="inp" id="uq" placeholder="Buscar número o cliente…"><div class="mini" id="uL"></div>`;
+    abrir();
+    const lista = () => {
+      const q = $("#uq").value.toLowerCase();
+      $("#uL").innerHTML = orden.filter((f) => f.proyecto !== p.id && (!q || [f.numero, f.etiqueta, cliNombre(f.cliente), f.referencia].join(" ").toLowerCase().includes(q))).slice(0, 40)
+        .map((f) => `<button class="it" data-u="${f.id}"><span>${esc(f.numero)} · ${fdate(f.fecha)} · ${esc(f.etiqueta || cliNombre(f.cliente))}${proy(f.proyecto) ? `<small>ahora en ${esc(proy(f.proyecto).titulo)}</small>` : ""}</span><b class="num">${eur2(f.total)}</b></button>`).join("") || `<div class="vacio">Nada con esa búsqueda</div>`;
+    };
+    lista(); $("#uq").addEventListener("input", lista);
+    $("#uL").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-u]"); if (!b) return; b.disabled = true;
+      const f = D.facturas.find((x) => x.id === b.dataset.u);
+      try { Object.assign(f, await api(`/api/negocio/facturas/${f.id}`, { method: "PUT", body: { proyecto: p.id } })); toast(`Factura ${f.numero} añadida`); pinta(); lista(); } catch (err) { toast(err.message); b.disabled = false; }
+    });
+  }
+  // Borrador de correo con las facturas elegidas (lo crea el ordenador de Pol en hello@; nunca se envía solo)
+  function abrirBorrador(p, ids) {
+    const fs = ids.map((i) => D.facturas.find((f) => f.id === i)).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const c = pagador(p), fuera = (c?.pais || "España") !== "España", uno = fs.length === 1, cont = [...(cli(p.cliente)?.contactos || []), ...(c?.contactos || [])].filter((x, i, l) => x.email && l.findIndex((y) => y.email === x.email) === i);
+    const para = p.email_para || cont.filter((x) => x.rol !== "CC").map((x) => x.email).join(", "), cc = p.email_para ? p.email_cc || "" : cont.filter((x) => x.rol === "CC").map((x) => x.email).join(", ");
+    const nums = fs.map((f) => f.numero).join(", "), marca = p.marca || p.titulo.split(" · ")[0];
+    const det = fs.map((f) => `- ${fuera ? "Invoice" : "Factura"} ${f.numero}${f.referencia ? " · " + f.referencia : ""}: ${eur2(f.total)}`).join("\n");
+    const asunto = fuera ? `Invoice${uno ? "" : "s"} ${nums} · ${marca} · Pol Morera` : `Factura${uno ? "" : "s"} ${nums} · ${marca} · Pol Morera`;
+    const texto = fuera ? `Hi,\n\nPlease find attached the invoice${uno ? "" : "s"} for ${marca}:\n\n${det}\n\nIf you need anything else, just let me know.\n\nThank you!` : `Hola,\n\nTe adjunto la${uno ? "" : "s"} factura${uno ? "" : "s"} de ${marca}:\n\n${det}\n\nSi necesitas cualquier otro dato, me dices.\n\n¡Gracias!`;
+    $("#fTitulo").textContent = "Borrador de correo";
+    $("#fCuerpo").innerHTML = `<form id="bForm"><div class="fg">
+      <label class="full">Para<input name="para" required value="${esc(para)}" placeholder="nombre@empresa.com"></label>
+      <label class="full">Copia (opcional)<input name="cc" value="${esc(cc)}"></label>
+      <label class="full">Asunto<input name="asunto" required maxlength="200" value="${esc(asunto)}"></label>
+      <label class="full">Texto<textarea name="texto" style="min-height:210px">${esc(texto)}</textarea></label>
+      <div class="full chips">${fs.map((f) => `<span class="chip">${esc(f.archivo || D.docs[f.doc]?.nombre || "Factura" + f.numero + ".pdf")}</span>`).join("")}</div></div>
+      <p class="g-nota">Se guarda en Borradores de hello@polmorera.es, con tu firma y los PDF. No se envía: lo revisas y lo envías tú.</p>
+      <div class="f-acc"><span></span><button class="btn btn-p">Dejar en borradores</button></div></form>`;
+    abrir();
+    $("#bForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const btn = e.submitter; btn.disabled = true; btn.textContent = "Creando…";
+      const v = Object.fromEntries(new FormData(e.target).entries());
+      try {
+        let b = await api("/api/negocio/borradores", { body: { ...v, facturas: fs.map((f) => f.id), proyecto: p.id } });
+        D.borradores = [...(D.borradores || []), b]; p.email_para = b.para.join(", "); p.email_cc = b.cc.join(", ");
+        const pon = (t, d, i) => { $("#fCuerpo").innerHTML = `<div class="g-ok">${ic(i)}<b>${t}</b><p class="g-nota">${d}</p></div>`; };
+        pon("Creando el borrador…", "Tarda unos segundos.", "clock"); pinta();
+        const box = $("#fCuerpo").firstElementChild;
+        for (let i = 0; i < 20 && b.estado === "pendiente"; i++) { await new Promise((ok) => setTimeout(ok, 3000)); b = await api("/api/negocio/borradores/" + b.id); }
+        Object.assign(D.borradores.find((x) => x.id === b.id), b);
+        if (proyAbierto === p.id && vista === "proyectos") pinta();
+        if (!box.isConnected) return b.estado === "hecho" && toast("Borrador listo en tu correo");
+        if (b.estado === "hecho") pon("Borrador listo", "Lo tienes en Borradores de hello@polmorera.es.", "check");
+        else if (b.estado === "error") pon("No se ha podido crear", esc(b.error || ""), "alert");
+        else pon("En cola", "Tu ordenador está apagado o sin conexión. El borrador se creará en cuanto se encienda.", "clock");
+      } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Dejar en borradores"; }
+    });
   }
 
   // ── Clientes ──────────────────────────────────────────────────────────────
@@ -299,26 +432,34 @@
   }
 
   // ── Contratos y derechos ──────────────────────────────────────────────────
+  const filtroCon = { q: "", ver: "todos" };
+  const grupoCon = (k) => !k.derechos_hasta ? 1 : dias(k.derechos_hasta) >= 0 ? 0 : 2; // vigente · sin fecha · caducado
   function vContratos() {
-    const lista = [...D.contratos].sort((a, b) => String(a.derechos_hasta || "9999").localeCompare(String(b.derechos_hasta || "9999")));
-    if (!lista.length) return `<div class="vacio">Aún no hay contratos. Pulsa «Nuevo contrato».</div>`;
-    return `<div class="klist">${lista.map((k) => {
-      let tl = "";
-      if (k.derechos_desde && k.derechos_hasta) {
+    if (!D.contratos.length) return `<div class="vacio">Aún no hay contratos. Pulsa «Nuevo contrato».</div>`;
+    const cab = `<div class="filtros"><input class="inp" id="kq" placeholder="Buscar contrato o cliente…" value="${esc(filtroCon.q)}"><span class="seg" id="segCon">${[["todos", "Todos"], ["0", "Vigentes"], ["1", "Sin fecha"], ["2", "Caducados"]].map(([k, n]) => `<button data-m="${k}" class="${filtroCon.ver === k ? "on" : ""}">${n}</button>`).join("")}</span></div>`;
+    const q = filtroCon.q.toLowerCase();
+    // Primero lo vigente (lo que antes vence, arriba); luego lo que no tiene fecha y al final lo caducado, de más reciente a más antiguo
+    const lista = D.contratos.map((k) => ({ k, g: grupoCon(k), p: proy(k.proyecto) }))
+      .filter((x) => (filtroCon.ver === "todos" || String(x.g) === filtroCon.ver) && (!q || [x.k.titulo, x.p?.titulo, cliNombre(x.k.cliente)].join(" ").toLowerCase().includes(q)))
+      .sort((a, b) => a.g - b.g || (a.g === 0 ? String(a.k.derechos_hasta).localeCompare(b.k.derechos_hasta) : String(b.k.derechos_hasta || b.k.fecha || "").localeCompare(String(a.k.derechos_hasta || a.k.fecha || ""))));
+    return cab + (lista.length ? `<div class="klist">${lista.map(({ k, g, p }) => {
+      const quedan = k.derechos_hasta ? dias(k.derechos_hasta) : null; let tl = "";
+      if (g === 0 && k.derechos_desde) {
         const tot = dias(k.derechos_hasta, k.derechos_desde) || 1, pas = Math.min(tot, Math.max(0, -dias(k.derechos_desde)));
-        const quedan = dias(k.derechos_hasta), cls = quedan < 0 ? "bad" : quedan <= 60 ? "warn" : "";
-        tl = `<div class="tl"><div class="bar"><i class="${cls}" style="width:${(pas / tot) * 100}%"></i></div><div class="lb"><span>${fdate(k.derechos_desde)}</span><span>${quedan < 0 ? "Caducados" : quedan + " días restantes"}</span><span>${fdate(k.derechos_hasta)}</span></div></div>`;
+        tl = `<div class="tl"><div class="bar"><i class="${quedan <= 60 ? "warn" : ""}" style="width:${(pas / tot) * 100}%"></i></div><div class="lb"><span>${fdate(k.derechos_desde)}</span><span>${quedan === 1 ? "queda 1 día" : `quedan ${quedan} días`}</span><span>${fdate(k.derechos_hasta)}</span></div></div>`;
       }
-      const quedan = k.derechos_hasta ? dias(k.derechos_hasta) : null;
-      return `<div class="kc" data-col="contratos" data-id="${k.id}"><div><b>${esc(k.titulo || "Contrato")}</b><div class="meta">${esc(cliNombre(k.cliente))}${k.fecha ? " · firmado " + fdate(k.fecha) : ""}${k.canales ? " · " + esc(k.canales) : ""}</div></div>
-        <div style="display:flex;gap:8px;align-items:start">${quedan === null ? `<span class="pill mut">Sin fecha</span>` : `<span class="pill ${quedan < 0 ? "bad" : quedan <= 60 ? "warn" : "ok"}">${quedan < 0 ? "Caducado" : "Vigente"}</span>`}${k.doc ? `<button class="docb" data-doc="${k.doc}">${ic("file")}PDF</button>` : ""}</div>${tl}</div>`;
-    }).join("")}</div>`;
+      const meta = [p ? p.titulo : k.cliente ? cliNombre(k.cliente) : "Sin proyecto", k.fecha && fdate(k.fecha), k.firmado && "firmado", k.importe && eur(k.importe), k.derechos_txt].filter(Boolean).map((x) => esc(x)).join(" · ");
+      return `<div class="kc${g === 2 ? " viejo" : ""}" data-col="contratos" data-id="${k.id}"><div><b>${esc(k.titulo || "Contrato")}</b><div class="meta">${meta}</div></div>
+        <div style="display:flex;gap:8px;align-items:start"><span class="pill ${g === 0 ? (quedan <= 60 ? "warn" : "ok") : "mut"}">${g === 0 ? "Vigente" : g === 1 ? "Sin fecha" : "Caducó " + fdate(k.derechos_hasta)}</span>${k.doc ? `<button class="docb" data-doc="${k.doc}">${ic("file")}PDF</button>` : ""}</div>${tl}</div>`;
+    }).join("")}</div>` : `<div class="vacio">No hay contratos con estos filtros</div>`);
   }
 
   // ── Eventos de cada vista ─────────────────────────────────────────────────
+  function irA(go) { const i = go.indexOf(":"), col = go.slice(0, i), id = go.slice(i + 1); col === "proyectos" ? abrirProyecto(id) : abrirFicha(col, id); }
   function enganchar() {
     const V = $("#vista");
-    V.querySelectorAll("[data-go]").forEach((e) => e.addEventListener("click", () => { const [col, id] = e.dataset.go.split(":"); abrirFicha(col, id); }));
+    engancharProyectos(V);
+    V.querySelectorAll("[data-go]").forEach((e) => e.addEventListener("click", () => irA(e.dataset.go)));
     V.querySelectorAll("[data-cli]").forEach((e) => e.addEventListener("click", () => fichaCliente(e.dataset.cli)));
     V.querySelectorAll("tr.clic,.kc").forEach((e) => e.addEventListener("click", (ev) => { if (ev.target.closest("button")) return; abrirFicha(e.dataset.col, e.dataset.id); }));
     V.querySelectorAll("[data-doc]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); verDoc(b.dataset.doc); }));
@@ -358,7 +499,7 @@
     V.querySelectorAll(".pcard").forEach((c) => {
       c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", c.dataset.id); c.classList.add("drag"); });
       c.addEventListener("dragend", () => c.classList.remove("drag"));
-      c.addEventListener("click", () => abrirFicha("proyectos", c.dataset.id));
+      c.addEventListener("click", () => abrirProyecto(c.dataset.id));
     });
     V.querySelectorAll(".col").forEach((col) => {
       col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("over"); });
@@ -397,8 +538,8 @@
       ["cobrada", "Cobrada", "check"], ["fecha_cobro", "Fecha de cobro", "date"], ["proyecto", "Proyecto", "proy"], ["doc", "PDF", "doc", "full"]],
     gastos: [["fecha", "Fecha", "date"], ["proveedor", "Proveedor"], ["concepto", "Concepto", "text", "full"], ["categoria", "Categoría", ["Software:Software", "Gestoría:Gestoría", "Autónomos:Autónomos", "Equipo:Equipo", "Despacho:Despacho", "Vestuario y atrezo:Vestuario y atrezo", "Viajes:Viajes", "Comidas:Comidas", "Colaboradores:Colaboradores", "Publicidad:Publicidad", "Internet y teléfono:Internet y teléfono", "Formación:Formación", "Otros:Otros"]],
       ["total", "Total con IVA", "number"], ["iva_pct", "IVA %", ["21:21 %", "10:10 %", "4:4 %", "0:0 %"]], ["doc", "PDF", "doc", "full"]],
-    contratos: [["titulo", "Contrato", "text", "full"], ["cliente", "Cliente", "cli"], ["fecha", "Fecha de firma", "date"], ["importe", "Importe (sin IVA)", "number"],
-      ["derechos_desde", "Derechos desde", "date"], ["derechos_hasta", "Derechos hasta", "date"], ["canales", "Canales (orgánico, paid…)", "text", "full"], ["doc", "PDF", "doc", "full"], ["notas", "Notas", "textarea", "full"]],
+    contratos: [["titulo", "Contrato", "text", "full"], ["proyecto", "Proyecto", "proy", "full"], ["cliente", "Cliente", "cli"], ["fecha", "Fecha de firma", "date"], ["importe", "Importe (sin IVA)", "number"],
+      ["derechos_desde", "Derechos desde", "date"], ["derechos_hasta", "Derechos hasta", "date"], ["derechos_txt", "Plazo de derechos (tal como lo dice)", "text", "full"], ["firmado", "Firmado", "check"], ["canales", "Canales (orgánico, paid…)", "text", "full"], ["doc", "PDF", "doc", "full"], ["notas", "Notas", "textarea", "full"]],
   };
   const NOMBRE = { clientes: "cliente", proyectos: "proyecto", facturas: "factura", gastos: "gasto", contratos: "contrato" };
   function campo([k, lab, tipo = "text", ancho], v) {
@@ -406,13 +547,13 @@
     if (tipo === "check") return `<label class="chk ${cls}"><input type="checkbox" name="${k}" ${v ? "checked" : ""}> ${lab}</label>`;
     if (tipo === "textarea") return `<label class="${cls}">${lab}<textarea name="${k}">${esc(v)}</textarea></label>`;
     if (tipo === "cli" || tipo === "cliTop") return `<label class="${cls}">${lab}<select name="${k}">${opcClientes(v, tipo === "cliTop")}</select></label>`;
-    if (tipo === "proy") return `<label class="${cls}">${lab}<select name="${k}"><option value="">—</option>${D.proyectos.map((p) => `<option value="${p.id}" ${p.id === v ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label>`;
+    if (tipo === "proy") return `<label class="${cls}">${lab}<select name="${k}"><option value="">—</option>${[...D.proyectos].sort((a, b) => a.titulo.localeCompare(b.titulo)).map((p) => `<option value="${p.id}" ${p.id === v ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label>`;
     if (Array.isArray(tipo)) return `<label class="${cls}">${lab}<select name="${k}">${tipo.map((o) => { const [val, t] = o.split(":"); return `<option value="${val}" ${String(v ?? "") === val ? "selected" : ""}>${t}</option>`; }).join("")}</select></label>`;
     if (tipo === "doc") return `<label class="${cls}">${lab}<input type="hidden" name="doc" value="${esc(v || "")}"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${v ? `<button type="button" class="docb" data-doc="${esc(v)}">${ic("file")}${esc(D.docs[v]?.nombre || "Ver PDF")}</button>` : `<span class="sub" style="color:var(--mut2)">Sin documento</span>`}<input type="file" name="archivo" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" style="width:auto;padding:6px"></span></label>`;
     return `<label class="${cls}">${lab}<input type="${tipo}" name="${k}" value="${esc(v ?? "")}" ${tipo === "number" ? 'step="0.01"' : ""}></label>`;
   }
-  function abrirFicha(col, id) {
-    const r = id ? D[col].find((x) => x.id === id) : { estado: "propuesta", tipo: "directo", iva_pct: 21, fecha: hoy(), pais: "España" };
+  function abrirFicha(col, id, ini = {}) {
+    const r = id ? D[col].find((x) => x.id === id) : { estado: "propuesta", tipo: "directo", iva_pct: 21, fecha: hoy(), pais: "España", ...ini };
     if (!r) return;
     $("#fTitulo").textContent = (id ? "Editar " : "Nuevo ") + NOMBRE[col];
     $("#fCuerpo").innerHTML = `<form id="fForm"><div class="fg">${CAMPOS[col].map((c) => campo(c, r[c[0]])).join("")}</div>
@@ -444,7 +585,7 @@
         }
         const res = await api(id ? `/api/negocio/${col}/${id}` : `/api/negocio/${col}`, { method: id ? "PUT" : "POST", body });
         if (id) Object.assign(r, res); else D[col].push(res);
-        cerrar(); toast("Guardado"); pinta();
+        cerrar(); toast("Guardado"); if (col === "proyectos" && !id) abrirProyecto(res.id); else pinta();
       } catch (err) { toast(err.message); btn.disabled = false; }
     });
     $("#fBorrar")?.addEventListener("click", async () => {
@@ -455,13 +596,13 @@
   }
   // ── Generar factura: número automático y PDF con la plantilla de siempre ──
   const MENCION69 = "Operación no sujeta a IVA español: servicio localizado en la sede del destinatario, establecido fuera de España (art. 69.Uno.1º Ley 37/1992 del IVA). Sin retención de IRPF.";
-  function abrirGenerar() {
+  function abrirGenerar(pr) {
     const max = D.facturas.filter((f) => !f.rectificativa).reduce((m, f) => Math.max(m, parseInt(f.numero, 10) || 0), 0);
     $("#fTitulo").textContent = "Nueva factura";
     $("#fCuerpo").innerHTML = `<form id="gForm">
       <div class="g-num">Factura nº <b>${String(max + 1).padStart(3, "0")}</b></div>
       <div class="fg">
-        <label class="full">Cliente<select name="cliente" required>${opcClientes("")}</select></label>
+        <label class="full">Cliente<select name="cliente" required>${opcClientes(pr?.cliente || "")}</select></label>
         <div class="full g-fiscal" id="gFiscal" hidden></div>
         <label>Fecha<input type="date" name="fecha" value="${hoy()}" required></label>
         <label>Nombre en la factura<input name="etiqueta" placeholder="Yadea x AT"></label>
@@ -471,7 +612,7 @@
         <label>Importe total sin IVA<input type="number" name="base" min="0.01" step="0.01" required placeholder="0,00"></label>
         <label>IVA<select name="iva_pct"><option value="21">21 %</option><option value="10">10 %</option><option value="0">0 %</option></select></label>
         <label>IRPF<select name="irpf_pct"><option value="15">15 %</option><option value="7">7 %</option><option value="0">0 %</option></select></label>
-        ${D.proyectos.length ? `<label class="full">Proyecto (opcional)<select name="proyecto"><option value="">—</option>${D.proyectos.filter((p) => !p.factura).map((p) => `<option value="${p.id}">${esc(p.titulo)}</option>`).join("")}</select></label>` : ""}
+        ${D.proyectos.length ? `<label class="full">Proyecto<select name="proyecto"><option value="">—</option>${[...D.proyectos].sort((a, b) => a.titulo.localeCompare(b.titulo)).map((p) => `<option value="${p.id}" ${p.id === pr?.id ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label>` : ""}
         <label class="full" id="gMen" hidden>Mención al pie<textarea name="mencion"></textarea></label>
       </div>
       <div class="g-tot" id="gTot"></div>
@@ -482,7 +623,7 @@
       const b = parseFloat(el.base.value) || 0, i = Math.round(b * el.iva_pct.value) / 100, r = Math.round(b * el.irpf_pct.value) / 100;
       $("#gTot").innerHTML = `<span>Base<b class="num">${eur2(b)}</b></span><span>IVA<b class="num">+ ${eur2(i)}</b></span><span>IRPF<b class="num">− ${eur2(r)}</b></span><span class="t">Total<b class="num">${eur2(b + i - r)}</b></span>`;
     };
-    el.cliente.addEventListener("change", () => {
+    const alCliente = () => {
       const c = cli(el.cliente.value), f = c?.padre && cli(c.padre) ? cli(c.padre) : c;
       const box = $("#gFiscal"); box.hidden = !c; if (!c) return;
       const falta = !f.cif || !f.direccion;
@@ -493,8 +634,11 @@
       const fuera = (f.pais || "España") !== "España";
       el.iva_pct.value = fuera ? "0" : "21"; el.irpf_pct.value = fuera ? "0" : "15";
       $("#gMen").hidden = !fuera; el.mencion.value = fuera ? MENCION69 : ""; tot();
-    });
-    ["base", "iva_pct", "irpf_pct"].forEach((k) => el[k].addEventListener("input", tot)); tot();
+      // Si el cliente solo tiene un proyecto, se elige solo
+      if (el.proyecto && !pr) { const ps = D.proyectos.filter((p) => p.cliente === c.id); el.proyecto.value = ps.length === 1 ? ps[0].id : ""; }
+    };
+    el.cliente.addEventListener("change", alCliente);
+    ["base", "iva_pct", "irpf_pct"].forEach((k) => el[k].addEventListener("input", tot)); tot(); if (pr) alCliente();
     $("#gManual").addEventListener("click", () => abrirFicha("facturas"));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -504,11 +648,12 @@
         const f = await api("/api/negocio/generar-factura", { body });
         await cargar(); anio = anioDe(f.fecha); if (![...$("#anio").options].some((o) => +o.value === anio)) $("#anio").insertAdjacentHTML("afterbegin", `<option>${anio}</option>`);
         $("#anio").value = anio; pinta();
+        const pf = proy(f.proyecto);
         $("#fTitulo").textContent = "Factura " + f.numero + " creada";
         $("#fCuerpo").innerHTML = `<div class="g-ok">${ic("invoice")}<b>${esc(f.archivo)}</b><span class="num">${eur2(f.total)}</span></div>
-          <button class="btn btn-p" id="gVer">Ver el PDF</button><button class="btn" id="gBajar">Descargar</button>
+          <button class="btn btn-p" id="gVer">Ver el PDF</button><button class="btn" id="gBajar">Descargar</button>${pf ? `<button class="btn" id="gCorreo">${ic("mail")}Dejar borrador en el correo</button>` : ""}
           <p class="g-nota">Tu ordenador la guardará en la carpeta de facturas emitidas del mes en cuanto esté encendido.</p>`;
-        $("#gVer").addEventListener("click", () => verDoc(f.doc)); $("#gBajar").addEventListener("click", () => bajarDoc(f.doc, f.archivo));
+        $("#gVer").addEventListener("click", () => verDoc(f.doc)); $("#gCorreo")?.addEventListener("click", () => abrirBorrador(pf, [f.id])); $("#gBajar").addEventListener("click", () => bajarDoc(f.doc, f.archivo));
       } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Generar factura"; }
     });
   }
@@ -536,7 +681,7 @@
       <div class="f-sec">Facturas (${fs.length})</div><div class="mini">${fs.slice(0, 40).map((f) => `<div class="it" data-go="facturas:${f.id}"><span>${esc(f.numero)} · ${fdate(f.fecha)} · ${esc(cliNombre(f.cliente))}</span><b class="num">${eur2(f.total)}</b></div>`).join("") || `<div class="vacio">—</div>`}</div>
       <div class="f-acc"><span></span><button class="btn" id="fEditCli">Editar datos del cliente</button></div>`;
     abrir();
-    $("#fCuerpo").querySelectorAll("[data-go]").forEach((e) => e.addEventListener("click", () => { const [col, i] = e.dataset.go.split(":"); abrirFicha(col, i); }));
+    $("#fCuerpo").querySelectorAll("[data-go]").forEach((e) => e.addEventListener("click", () => irA(e.dataset.go)));
     $("#fEditCli").addEventListener("click", () => abrirFicha("clientes", id));
   }
   function abrir() { $("#velo").hidden = false; $("#ficha").hidden = false; pintaIconos($("#ficha")); }
