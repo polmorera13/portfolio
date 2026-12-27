@@ -105,13 +105,13 @@
 
   // ── Navegación ────────────────────────────────────────────────────────────
   const TITULOS = { inicio: "Inicio", proyectos: "Proyectos", clientes: "Clientes", facturas: "Facturas emitidas", gastos: "Gastos", contratos: "Contratos y derechos" };
-  const NUEVO = { inicio: ["facturas", "Nueva factura"], proyectos: ["proyectos", "Nuevo proyecto"], clientes: ["clientes", "Nuevo cliente"], facturas: ["facturas", "Nueva factura"], gastos: ["gastos", "Nuevo gasto"], contratos: ["contratos", "Nuevo contrato"] };
+  const NUEVO = { inicio: ["generar", "Nueva factura"], proyectos: ["proyectos", "Nuevo proyecto"], clientes: ["clientes", "Nuevo cliente"], facturas: ["generar", "Nueva factura"], gastos: ["gastos", "Nuevo gasto"], contratos: ["contratos", "Nuevo contrato"] };
   $("#nav").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]"); if (!b) return;
     vista = b.dataset.v; $$("#nav button").forEach((x) => x.classList.toggle("on", x === b)); pinta(); window.scrollTo(0, 0);
   });
   $("#anio").addEventListener("change", (e) => { anio = Number(e.target.value); pinta(); });
-  $("#nuevo").addEventListener("click", () => abrirFicha(NUEVO[vista][0]));
+  $("#nuevo").addEventListener("click", () => (NUEVO[vista][0] === "generar" ? abrirGenerar() : abrirFicha(NUEVO[vista][0])));
   function pinta() {
     $("#vTitulo").textContent = TITULOS[vista];
     $("#nuevoTxt").textContent = NUEVO[vista][1];
@@ -439,6 +439,71 @@
       await api(`/api/negocio/${col}/${id}`, { method: "DELETE" });
       D[col] = D[col].filter((x) => x.id !== id); cerrar(); toast("Borrado"); pinta();
     });
+  }
+  // ── Generar factura: número automático y PDF con la plantilla de siempre ──
+  const MENCION69 = "Operación no sujeta a IVA español: servicio localizado en la sede del destinatario, establecido fuera de España (art. 69.Uno.1º Ley 37/1992 del IVA). Sin retención de IRPF.";
+  function abrirGenerar() {
+    const max = D.facturas.filter((f) => !f.rectificativa).reduce((m, f) => Math.max(m, parseInt(f.numero, 10) || 0), 0);
+    $("#fTitulo").textContent = "Nueva factura";
+    $("#fCuerpo").innerHTML = `<form id="gForm">
+      <div class="g-num">Factura nº <b>${String(max + 1).padStart(3, "0")}</b></div>
+      <div class="fg">
+        <label class="full">Cliente<select name="cliente" required>${opcClientes("")}</select></label>
+        <div class="full g-fiscal" id="gFiscal" hidden></div>
+        <label>Fecha<input type="date" name="fecha" value="${hoy()}" required></label>
+        <label>Nombre en la factura<input name="etiqueta" placeholder="Yadea x AT"></label>
+        <label class="full">Concepto<input name="concepto" required maxlength="160" value="Servicios de vídeo"></label>
+        <label class="full">Referencia: OC, contrato o campaña<input name="referencia" required maxlength="160" placeholder="AOC017370 · Contrato 18/12/2026…"></label>
+        <label>Cantidad<input type="number" name="cantidad" min="1" step="1" value="1" required></label>
+        <label>Importe total sin IVA<input type="number" name="base" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label>IVA<select name="iva_pct"><option value="21">21 %</option><option value="10">10 %</option><option value="0">0 %</option></select></label>
+        <label>IRPF<select name="irpf_pct"><option value="15">15 %</option><option value="7">7 %</option><option value="0">0 %</option></select></label>
+        ${D.proyectos.length ? `<label class="full">Proyecto (opcional)<select name="proyecto"><option value="">—</option>${D.proyectos.filter((p) => !p.factura).map((p) => `<option value="${p.id}">${esc(p.titulo)}</option>`).join("")}</select></label>` : ""}
+        <label class="full" id="gMen" hidden>Mención al pie<textarea name="mencion"></textarea></label>
+      </div>
+      <div class="g-tot" id="gTot"></div>
+      <div class="f-acc"><button type="button" class="btn btn-s" id="gManual">Apuntar una ya hecha</button><button class="btn btn-p">Generar factura</button></div></form>`;
+    abrir();
+    const form = $("#gForm"), el = form.elements;
+    const tot = () => {
+      const b = parseFloat(el.base.value) || 0, i = Math.round(b * el.iva_pct.value) / 100, r = Math.round(b * el.irpf_pct.value) / 100;
+      $("#gTot").innerHTML = `<span>Base<b class="num">${eur2(b)}</b></span><span>IVA<b class="num">+ ${eur2(i)}</b></span><span>IRPF<b class="num">− ${eur2(r)}</b></span><span class="t">Total<b class="num">${eur2(b + i - r)}</b></span>`;
+    };
+    el.cliente.addEventListener("change", () => {
+      const c = cli(el.cliente.value), f = c?.padre && cli(c.padre) ? cli(c.padre) : c;
+      const box = $("#gFiscal"); box.hidden = !c; if (!c) return;
+      const falta = !f.cif || !f.direccion;
+      box.className = "full g-fiscal" + (falta ? " mal" : "");
+      box.textContent = [f.nombre, f.direccion, f.cif].filter(Boolean).join("\n") + (falta ? "\nFaltan datos fiscales: complétalos en la ficha del cliente." : "");
+      const ult = D.facturas.filter((x) => x.cliente === c.id && x.etiqueta).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+      el.etiqueta.value = ult?.etiqueta || (c.padre ? `${c.nombre} x ${f.nombre}` : c.nombre);
+      const fuera = (f.pais || "España") !== "España";
+      el.iva_pct.value = fuera ? "0" : "21"; el.irpf_pct.value = fuera ? "0" : "15";
+      $("#gMen").hidden = !fuera; el.mencion.value = fuera ? MENCION69 : ""; tot();
+    });
+    ["base", "iva_pct", "irpf_pct"].forEach((k) => el[k].addEventListener("input", tot)); tot();
+    $("#gManual").addEventListener("click", () => abrirFicha("facturas"));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = e.submitter; btn.disabled = true; btn.textContent = "Generando…";
+      try {
+        const body = Object.fromEntries(new FormData(form).entries());
+        const f = await api("/api/negocio/generar-factura", { body });
+        await cargar(); anio = anioDe(f.fecha); if (![...$("#anio").options].some((o) => +o.value === anio)) $("#anio").insertAdjacentHTML("afterbegin", `<option>${anio}</option>`);
+        $("#anio").value = anio; pinta();
+        $("#fTitulo").textContent = "Factura " + f.numero + " creada";
+        $("#fCuerpo").innerHTML = `<div class="g-ok">${ic("invoice")}<b>${esc(f.archivo)}</b><span class="num">${eur2(f.total)}</span></div>
+          <button class="btn btn-p" id="gVer">Ver el PDF</button><button class="btn" id="gBajar">Descargar</button>
+          <p class="g-nota">Tu ordenador la guardará en la carpeta de facturas emitidas del mes en cuanto esté encendido.</p>`;
+        $("#gVer").addEventListener("click", () => verDoc(f.doc)); $("#gBajar").addEventListener("click", () => bajarDoc(f.doc, f.archivo));
+      } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = "Generar factura"; }
+    });
+  }
+  async function bajarDoc(id, nombre) {
+    const r = await fetch(`${API}/api/negocio-docs/${id}`, { headers: { Authorization: "Bearer " + token } });
+    if (!r.ok) return toast("No se ha podido descargar");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = nombre; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
   function fichaCliente(id) {
     const c = cli(id); if (!c) return;

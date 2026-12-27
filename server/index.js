@@ -9,6 +9,7 @@ import fs from "node:fs/promises";
 import fss from "node:fs";
 import path from "node:path";
 import nodeCryptoTop from "node:crypto";
+import PDFDocument from "pdfkit";
 
 const execFileP = promisify(execFile);
 
@@ -27,8 +28,12 @@ const SERVICE_SLOTS = { ads: 1, organic: 1, corporate: 3 };
 const CASES_PATH = process.env.CASES_PATH || path.join(path.dirname(HERO_PATH), "cases.json");
 const CASES_MEDIA_DIR = path.join(process.env.MEDIA_DIR || "/data/media", "cases");
 const MEDIA_BASE = process.env.MEDIA_BASE || "https://media.polmorera.es";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "polmorera13";
-const JWT_SECRET = process.env.JWT_SECRET || "change-me";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const JWT_SECRET = process.env.JWT_SECRET || nodeCryptoTop.randomBytes(32).toString("hex");
+// Esta clave estuvo escrita en el código (repo público): no abre nada, aunque siga en el entorno.
+const CLAVES_ANULADAS = ["polmorera13"];
+// Las sesiones de admin y panel emitidas antes del cierre (27/12/2026) ya no valen.
+const SESIONES_DESDE = 1798368450;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_TO = process.env.CONTACT_DESTINATION_EMAIL || "hello@polmorera.es";
 const CONTACT_FROM = process.env.CONTACT_FROM || "Portfolio <noreply@polmorera.es>";
@@ -198,7 +203,8 @@ function requireAuth(req, res, next) {
   const token = h.startsWith("Bearer ") ? h.slice(7) : null;
   if (!token) return res.status(401).json({ error: "no_token" });
   try {
-    jwt.verify(token, JWT_SECRET);
+    const p = jwt.verify(token, JWT_SECRET);
+    if (!["admin", "panel"].includes(p.role) || p.iat < SESIONES_DESDE) throw new Error("rol");
     next();
   } catch {
     res.status(401).json({ error: "bad_token" });
@@ -242,11 +248,12 @@ app.use((_req, res, next) => {
   next();
 });
 
-app.post("/api/login", (req, res) => {
+const adminPassOk = (pw) => !!ADMIN_PASSWORD && !CLAVES_ANULADAS.includes(ADMIN_PASSWORD) && igualSeguro(pw, ADMIN_PASSWORD);
+app.post("/api/login", async (req, res) => {
   const ip = clientIp(req);
   if (frenoAdmin.bloqueado(ip)) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
   const { password } = req.body || {};
-  if (!igualSeguro(password, ADMIN_PASSWORD)) {
+  if (!adminPassOk(password) && !panelPassOk(await panelConfig(), password)) {
     frenoAdmin.fallo(ip);
     return res.status(401).json({ error: "invalid" });
   }
@@ -891,7 +898,7 @@ app.post("/api/panel/login", async (req, res) => {
   if (frenoPanel.bloqueado(ip)) return res.status(429).json({ error: "demasiados intentos, espera 15 minutos" });
   const cfg = await panelConfig();
   const pw = req.body?.password;
-  const adminOk = igualSeguro(pw, ADMIN_PASSWORD);
+  const adminOk = adminPassOk(pw);
   if (!adminOk && !panelPassOk(cfg, pw)) {
     frenoPanel.fallo(ip);
     return res.status(401).json({ error: "contraseña incorrecta" });
@@ -905,7 +912,7 @@ function requirePanel(req, res, next) {
   const token = h.startsWith("Bearer ") ? h.slice(7) : null;
   try {
     const p = jwt.verify(token || "", JWT_SECRET);
-    if (p.role !== "panel") throw new Error("rol");
+    if (p.role !== "panel" || p.iat < SESIONES_DESDE) throw new Error("rol");
     next();
   } catch {
     res.status(401).json({ error: "sesión caducada" });
@@ -1194,7 +1201,7 @@ const NEG_COLS = {
   clientes: ["nombre", "tipo", "padre", "cif", "direccion", "pais", "contactos", "notas", "color"],
   proyectos: ["titulo", "cliente", "marca", "estado", "importe", "entrega", "piezas", "notas", "factura", "contrato"],
   facturas: ["numero", "fecha", "cliente", "etiqueta", "concepto", "referencia", "base", "iva", "irpf", "total",
-    "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen"],
+    "cobrada", "fecha_cobro", "proyecto", "doc", "rectificativa", "moneda_origen", "cantidad", "mencion", "archivo", "generada"],
   gastos: ["fecha", "proveedor", "concepto", "categoria", "total", "iva_pct", "doc"],
   contratos: ["titulo", "cliente", "proyecto", "fecha", "derechos_desde", "derechos_hasta", "canales", "importe", "doc", "notas"],
 };
@@ -1243,9 +1250,9 @@ function negLimpia(col, body, previo = {}) {
       out[k] = (Array.isArray(v) ? v : []).slice(0, 20).map((c) => ({
         nombre: str(c?.nombre, 120), email: str(c?.email, 160), tel: str(c?.tel, 40), rol: str(c?.rol, 80),
       }));
-    } else if (["importe", "base", "iva", "irpf", "total", "iva_pct", "piezas"].includes(k)) {
+    } else if (["importe", "base", "iva", "irpf", "total", "iva_pct", "piezas", "cantidad"].includes(k)) {
       const n = Number(v); out[k] = Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
-    } else if (["cobrada", "rectificativa"].includes(k)) {
+    } else if (["cobrada", "rectificativa", "generada"].includes(k)) {
       out[k] = !!v;
     } else {
       out[k] = str(v, k === "notas" || k === "concepto" ? 4000 : 300);
@@ -1291,7 +1298,7 @@ app.post("/api/negocio/login", async (req, res) => {
   if (frenoNegocio.bloqueado(ip)) { negLog(req, "bloqueado"); return res.status(429).json({ error: "Demasiados intentos. Espera 30 minutos." }); }
   const cfg = await panelConfig();
   if (!cfg.negocio_totp) return res.status(503).json({ error: "Falta activar la doble verificación." });
-  const passOk = igualSeguro(req.body?.password, ADMIN_PASSWORD) || panelPassOk(cfg, req.body?.password);
+  const passOk = adminPassOk(req.body?.password) || panelPassOk(cfg, req.body?.password);
   const usado = passOk ? totpCheck(cfg.negocio_totp, req.body?.codigo, cfg.negocio_totp_ultimo ?? -1) : -1;
   if (!passOk || usado < 0) {
     frenoNegocio.fallo(ip);
@@ -1348,6 +1355,133 @@ async function negGuardar(col, id, body) {
     return nuevo;
   });
 }
+// ── Generar factura desde el panel (mismo diseño que la plantilla de Excel de Pol) ─────
+// Los datos del emisor (nombre, NIF, dirección, banco, IBAN) NO están en el código (el repo
+// es público): se leen de /data/negocio/emisor.json en el servidor.
+const NEG_EMISOR = path.join(NEG_DIR, "emisor.json");
+const fmtEs = (n) => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+function nombreArchivoFactura(num, etiqueta) {
+  const e = String(etiqueta || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "");
+  return `Factura${num}_${e || "Cliente"}.pdf`;
+}
+function pdfFactura(f, emisor, clienteBloque) {
+  return new Promise((resolve, reject) => {
+    const doc = new PDFDocument({ size: [975.74, 1380.39], margin: 0, info: { Title: `Factura ${f.numero}`, Author: emisor.nombre } });
+    const chunks = [];
+    doc.on("data", (c) => chunks.push(c)); doc.on("end", () => resolve(Buffer.concat(chunks))); doc.on("error", reject);
+    // Mismo tamaño de página y coordenadas que los PDF de la plantilla original
+    const AZUL = "#B4C6E7", AZUL2 = "#D9E1F2";
+    const R = "Helvetica", B = "Helvetica-Bold";
+    const txt = (s, x, y, o = {}) => doc.font(o.b ? B : R).fontSize(o.s || 11).fillColor(o.c || "#000").text(String(s ?? ""), x, y, { lineBreak: false, ...o.opt });
+    const box = (x, y, w, h, fill) => { if (fill) doc.rect(x, y, w, h).fill(fill); doc.lineWidth(1).strokeColor("#000").rect(x, y, w, h).stroke(); };
+    // Cabecera
+    doc.rect(64.35, 122.58, 385.06, 58.23).fill(AZUL);
+    txt(emisor.nombre, 64.35, 143, { b: true, s: 18, opt: { width: 385.06, align: "center" } });
+    txt("F A C T U R A", 600, 147, { b: true, s: 20, opt: { width: 278, align: "right" } });
+    // Emisor
+    txt(`CIF/ NIF: ${emisor.nif}`, 66, 198, { b: true });
+    (emisor.direccion || []).forEach((l, i) => txt(l, 66, 216 + i * 17));
+    // Cliente (derecha)
+    clienteBloque.forEach((l, i) => txt(l.t, 450, 234 + i * 14.5, { b: l.b, opt: { width: 447, align: "right" } }));
+    // Tabla pequeña: fecha / nº / cliente
+    const cols1 = [64.35, 153, 241.1, 414.8];
+    box(64.35, 388.2, 350.4, 20.3, AZUL2); box(64.35, 408.5, 350.4, 24.1);
+    [153, 241.1].forEach((x) => doc.moveTo(x, 388.2).lineTo(x, 432.6).stroke());
+    ["Fecha", "Nº Factura", "Cliente"].forEach((h, i) => txt(h, cols1[i], 394, { b: true, s: 10, opt: { width: cols1[i + 1] - cols1[i], align: "center" } }));
+    const [y4, m4, d4] = f.fecha.split("-");
+    txt(`${d4}/${m4}/${y4}`, cols1[0], 416, { s: 10, opt: { width: 88.6, align: "center" } });
+    txt(f.numero, cols1[1], 416, { s: 10, opt: { width: 88.1, align: "center" } });
+    txt(f.etiqueta, 243, 416, { s: 10, opt: { width: 170, ellipsis: true } });
+    // Tabla de conceptos
+    const X = [64.35, 489.5, 552, 615, 728.5, 899.6];
+    box(64.35, 472.8, 835.2, 18.1, AZUL2);
+    box(64.35, 490.9, 835.2, 266.3);
+    box(64.35, 757.2, 835.2, 15.6);
+    X.slice(1, -1).forEach((x) => doc.moveTo(x, 472.8).lineTo(x, 772.8).stroke());
+    ["CONCEPTO / DESCRIPCIÓN", "CANTIDAD", "BASE", "IVA", "IMPORTE TOTAL"].forEach((h, i) => txt(h, X[i], 477, { b: true, s: 10, opt: { width: X[i + 1] - X[i], align: "center" } }));
+    let y = 496;
+    const lineas = [{ t: f.concepto, cant: f.cantidad, base: f.base, iva: f.iva }];
+    if (f.referencia) lineas.push({ t: "Ref.: " + f.referencia });
+    lineas.forEach((l) => {
+      txt(l.t, X[0] + 4, y, { s: 11, opt: { width: X[1] - X[0] - 8, align: "center", ellipsis: true } });
+      if (l.base !== undefined) {
+        txt(String(l.cant), X[1], y, { s: 11, opt: { width: X[2] - X[1], align: "center" } });
+        txt(fmtEs(l.base), X[2], y, { s: 11, opt: { width: X[3] - X[2] - 6, align: "right" } });
+        txt(f.iva ? fmtEs(l.iva) : "-", X[3], y, { s: 11, opt: { width: X[4] - X[3] - 6, align: "right" } });
+        txt(fmtEs(l.base + l.iva), X[4], y, { s: 11, opt: { width: X[5] - X[4] - 6, align: "right" } });
+      }
+      y += 19;
+    });
+    txt("TOTAL", X[0], 760, { b: true, s: 11, opt: { width: X[1] - X[0], align: "center" } });
+    txt(String(f.cantidad), X[1], 760, { b: true, s: 11, opt: { width: X[2] - X[1], align: "center" } });
+    txt(fmtEs(f.base), X[2], 760, { b: true, s: 11, opt: { width: X[3] - X[2] - 6, align: "right" } });
+    txt(f.iva ? fmtEs(f.iva) : "-", X[3], 760, { b: true, s: 11, opt: { width: X[4] - X[3] - 6, align: "right" } });
+    txt(fmtEs(f.base + f.iva), X[4], 760, { b: true, s: 11, opt: { width: X[5] - X[4] - 6, align: "right" } });
+    // Pago
+    [["Forma de pago:", emisor.forma_pago || "Transferencia"], ["Banco:", emisor.banco], ["IBAN:", emisor.iban]].forEach(([k, v], i) => {
+      txt(k, 66, 815 + i * 27, { b: true, s: 10 }); txt(v, 155, 815 + i * 27, { s: 10 });
+    });
+    // Totales
+    [["Base Imponible", fmtEs(f.base) + " €"], ["IVA", f.iva ? fmtEs(f.iva) + " €" : "-   €"], ["IRPF", f.irpf ? "- " + fmtEs(f.irpf) + " €" : "-   €"], ["Total factura (Eur)", fmtEs(f.total) + " €", true]].forEach(([k, v, b], i) => {
+      const yy = 814 + i * 27;
+      txt(k, 617, yy, { b: !!b, s: 11 }); txt(v, 760, yy, { b: !!b, s: 11, opt: { width: 136, align: "right" } });
+      doc.lineWidth(1).moveTo(615, yy + 14).lineTo(899.6, yy + 14).stroke();
+    });
+    if (f.mencion) doc.font(R).fontSize(10).fillColor("#000").text(f.mencion, 66, 1040, { width: 830 });
+    doc.rect(64.35, 1168.1, 835.23, 13.77).fill(AZUL);
+    doc.end();
+  });
+}
+async function generarFactura(req, res) {
+  try {
+    let emisor;
+    try { emisor = JSON.parse(await fs.readFile(NEG_EMISOR, "utf8")); } catch { return res.status(500).json({ error: "Faltan los datos del emisor en el servidor." }); }
+    const b = req.body || {};
+    const datos = await negRead();
+    const cliente = datos.clientes.find((c) => c.id === b.cliente);
+    if (!cliente) return res.status(400).json({ error: "Elige un cliente." });
+    const fiscal = cliente.padre ? (datos.clientes.find((c) => c.id === cliente.padre) || cliente) : cliente;
+    const concepto = str(b.concepto, 160).trim(), referencia = str(b.referencia, 160).trim();
+    if (!concepto) return res.status(400).json({ error: "Falta el concepto." });
+    if (!referencia) return res.status(400).json({ error: "Falta la referencia (OC, contrato o campaña)." });
+    const base = Math.round((Number(b.base) || 0) * 100) / 100;
+    if (!(base > 0)) return res.status(400).json({ error: "Falta el importe." });
+    const ivaPct = Number(b.iva_pct ?? 21), irpfPct = Number(b.irpf_pct ?? 15);
+    const iva = Math.round(base * ivaPct) / 100, irpf = Math.round(base * irpfPct) / 100;
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "") ? b.fecha : new Date().toISOString().slice(0, 10);
+    const etiqueta = str(b.etiqueta, 80).trim() || (cliente.padre ? `${cliente.nombre} x ${fiscal.nombre}` : cliente.nombre);
+    const bloque = [{ t: fiscal.nombre, b: true }, ...String(fiscal.direccion || "").split("\n").map((t) => t.trim()).filter(Boolean).map((t) => ({ t }))];
+    if (fiscal.cif) bloque.push({ t: ((fiscal.pais || "España") === "España" && !/^(CIF|NIF)/i.test(fiscal.cif) ? "CIF " : "") + fiscal.cif, b: true });
+    const oc = (referencia.match(/\bAOC\d+\b/) || [])[0];
+    if (oc) bloque.push({ t: "OC: " + oc });
+    // Número: el siguiente al mayor que exista (nunca se reutiliza), reservado dentro de la cola
+    const factura = await negUpdate(async (d) => {
+      const max = d.facturas.filter((x) => !x.rectificativa).reduce((m, x) => Math.max(m, parseInt(x.numero, 10) || 0), 0);
+      const numero = String(max + 1).padStart(3, "0");
+      const f = { numero, fecha, cliente: cliente.id, etiqueta, concepto, referencia, cantidad: Math.max(1, parseInt(b.cantidad, 10) || 1),
+        base, iva, irpf, total: Math.round((base + iva - irpf) * 100) / 100,
+        mencion: str(b.mencion, 400).trim() };
+      const pdf = await pdfFactura(f, emisor, bloque);
+      const id = nodeCryptoTop.randomBytes(12).toString("hex");
+      await fs.mkdir(NEG_DOCS, { recursive: true });
+      await fs.writeFile(path.join(NEG_DOCS, id), pdf);
+      const archivo = nombreArchivoFactura(numero, etiqueta);
+      d.docs[id] = { nombre: archivo, size: pdf.length, subido: panelNow() };
+      const reg = { ...negLimpia("facturas", { ...f, doc: id, cobrada: false, archivo, generada: true, proyecto: b.proyecto || "" }), id: panelId(), creado: panelNow() };
+      d.facturas.push(reg);
+      if (b.proyecto) { const p = d.proyectos.find((x) => x.id === b.proyecto); if (p) { p.factura = reg.id; if (["entregado", "produccion", "confirmado"].includes(p.estado)) p.estado = "facturado"; } }
+      return reg;
+    });
+    negLog(req, `generar_factura ${factura.numero}`);
+    res.json(factura);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "No se ha podido generar: " + e.message });
+  }
+}
+app.post("/api/negocio/generar-factura", requireNegocio, generarFactura);
+app.post("/api/negocio/agente/generar-factura", requireAgente, generarFactura);
+
 app.post("/api/negocio/:col", requireNegocio, async (req, res) => {
   if (!NEG_COLS[req.params.col]) return res.status(404).end();
   res.json(await negGuardar(req.params.col, null, req.body));
