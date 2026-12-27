@@ -45,7 +45,6 @@ export const logos: LogoItem[] = [
   { name: "Bezoya", file: "/logos/bezoya.webp", width: 193, height: 116 },
   { name: "Yadea", file: "/logos/yadea.webp", width: 360, height: 97 },
   { name: "Scalable Capital", file: "/logos/scalable.webp", width: 360, height: 113 },
-  { name: "Pepephone", file: "/logos/pepephone.webp", width: 360, height: 62 },
   { name: "Rioja", file: "/logos/rioja.webp", width: 360, height: 92 },
   { name: "Pascual", file: "/logos/pascual.webp", width: 245, height: 116, scale: 0.9 },
   { name: "Dogfy Diet", file: "/logos/dogfy.webp", width: 157, height: 116, scale: 0.85 },
