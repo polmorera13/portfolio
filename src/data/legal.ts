@@ -22,7 +22,7 @@ const EMAIL = LEGAL_OWNER.email;
 export const privacyPolicy: Record<Locale, LegalDoc> = {
   es: {
     title: "Política de privacidad",
-    updated: "Última actualización: 2 de octubre de 2026",
+    updated: "Última actualización: 27 de diciembre de 2026",
     sections: [
       {
         heading: "1. Quién trata tus datos",
@@ -73,7 +73,7 @@ export const privacyPolicy: Record<Locale, LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 2 October 2026",
+    updated: "Last updated: 27 December 2026",
     sections: [
       {
         heading: "1. Who handles your data",
@@ -124,7 +124,7 @@ export const privacyPolicy: Record<Locale, LegalDoc> = {
   },
   ca: {
     title: "Política de privacitat",
-    updated: "Última actualització: 2 d'octubre de 2026",
+    updated: "Última actualització: 27 de desembre de 2026",
     sections: [
       {
         heading: "1. Qui tracta les teves dades",

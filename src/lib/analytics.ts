@@ -1,10 +1,9 @@
 // Google Analytics 4 con consentimiento previo.
 //
-// Para activarlo: pega aquí el ID de medición (G-XXXXXXXXXX) y publica. Mientras
-// esté vacío no se carga nada, no sale el aviso de cookies y la política de
-// privacidad sigue diciendo que no hay cookies de análisis. Con el ID puesto,
-// el aviso y el texto legal cambian solos.
-export const GA_ID: string = import.meta.env.VITE_GA_ID || "";
+// Propiedad «polmorera.es» de la cuenta «Pol Morera» (hello@polmorera.es). Si se
+// vacía el ID no se carga nada, no sale el aviso de cookies y la política de
+// privacidad vuelve a decir que no hay cookies de análisis.
+export const GA_ID: string = import.meta.env.VITE_GA_ID || "G-SQ1V1G5Y31";
 
 export type Consent = "granted" | "denied";
 const KEY = "pm-cookies";
