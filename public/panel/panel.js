@@ -50,6 +50,33 @@
   });
   $("#salir").addEventListener("click", salir);
 
+  // ── Cambiar la contraseña ────────────────────────────────────────────────
+  const dlg = $("#claveDlg");
+  function modoClave(conCodigo) {
+    $("#cActualL").hidden = conCodigo; $("#cCodigoL").hidden = !conCodigo;
+    $("#cActual").required = !conCodigo; $("#cCodigo").required = conCodigo;
+    $("#cActual").value = ""; $("#cCodigo").value = ""; $("#cErr").textContent = "";
+    $("#cAlt").textContent = conCodigo ? "Usar la contraseña actual" : "No me acuerdo: usar el código del móvil";
+  }
+  function verClave(v) { ["#cActual", "#cNueva", "#cRep"].forEach((s) => { $(s).type = v ? "text" : "password"; }); }
+  $("#clave").addEventListener("click", () => { $("#claveForm").reset(); $("#claveForm").hidden = false; verClave(false); modoClave(false); dlg.showModal(); });
+  $("#cAlt").addEventListener("click", () => modoClave($("#cCodigoL").hidden));
+  $("#cVer").addEventListener("change", (e) => verClave(e.target.checked));
+  $("#cNo").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { $("#claveForm").reset(); verClave(false); });
+  $("#claveForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("#cNueva").value !== $("#cRep").value) { $("#cErr").textContent = "Las dos contraseñas nuevas no coinciden."; return; }
+    const btn = $("#cSi"); btn.disabled = true; $("#cErr").textContent = "";
+    try {
+      const conCodigo = !$("#cCodigoL").hidden;
+      const j = await api("/cambiar-clave", { body: { nueva: $("#cNueva").value, ...(conCodigo ? { codigo: $("#cCodigo").value } : { actual: $("#cActual").value }) } });
+      token = j.token; localStorage.setItem("panel_token", token); localStorage.setItem("pol-admin-token", token);
+      dlg.close(); alert("Contraseña cambiada. En tus otros dispositivos tendrás que volver a entrar.");
+    } catch (err) { if (token) $("#cErr").textContent = err.message; else dlg.close(); }
+    btn.disabled = false;
+  });
+
   // ── Dictado por voz (Chrome, Edge, Safari) ──────────────────────────────
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let grabando = null;

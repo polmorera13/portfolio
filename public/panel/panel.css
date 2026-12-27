@@ -327,3 +327,15 @@ button{cursor:pointer}
 .pag-conf button.si{background:#c8404b;color:#fff}
 .pag-del-st{margin-top:8px;font-size:12px;font-weight:600;color:#2D6FB8}
 .sh-neg{text-decoration:none;background:var(--blue);color:#fff}
+
+/* ── Cambiar contraseña ── */
+.clave-dlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(400px,calc(100vw - 32px))}
+.clave-dlg::backdrop{background:rgba(5,12,20,.72)}
+.clave-dlg form{display:grid;gap:12px}
+.clave-dlg h2{margin:0;font-size:20px}.clave-dlg p{margin:0;color:var(--mut);font-size:14px}
+.clave-dlg label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+.clave-dlg label input:not([type=checkbox]){background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;color:var(--ink);width:100%}
+.clave-dlg .clave-ver{display:flex;align-items:center;gap:8px}
+.clave-alt{justify-self:start;background:none;border:0;padding:4px 0;color:var(--blue);font-size:13px;text-decoration:underline;text-align:left}
+.clave-acc{display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:560px){.sh-bar{left:16px;gap:6px}.sh-bar .agente{flex:1;min-width:0}.sh-bar .sh-out{padding:7px 11px;font-size:12px}}

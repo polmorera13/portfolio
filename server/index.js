@@ -34,6 +34,7 @@ const JWT_SECRET = process.env.JWT_SECRET || nodeCryptoTop.randomBytes(32).toStr
 const CLAVES_ANULADAS = ["polmorera13"];
 // Las sesiones de admin y panel emitidas antes del cierre (27/12/2026) ya no valen.
 const SESIONES_DESDE = 1798368450;
+let sesionesDesde = SESIONES_DESDE; // sube al cambiar la contraseña (config.sesiones_desde)
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_TO = process.env.CONTACT_DESTINATION_EMAIL || "hello@polmorera.es";
 const CONTACT_FROM = process.env.CONTACT_FROM || "Portfolio <noreply@polmorera.es>";
@@ -204,7 +205,7 @@ function requireAuth(req, res, next) {
   if (!token) return res.status(401).json({ error: "no_token" });
   try {
     const p = jwt.verify(token, JWT_SECRET);
-    if (!["admin", "panel"].includes(p.role) || p.iat < SESIONES_DESDE) throw new Error("rol");
+    if (!["admin", "panel"].includes(p.role) || p.iat < sesionesDesde) throw new Error("rol");
     next();
   } catch {
     res.status(401).json({ error: "bad_token" });
@@ -891,6 +892,8 @@ function panelPassOk(cfg, pass) {
   return want.length === h.length && nodeCrypto.timingSafeEqual(h, want);
 }
 
+panelConfig().then((c) => { sesionesDesde = Math.max(SESIONES_DESDE, Number(c.sesiones_desde) || 0); });
+
 // Freno a los intentos de contraseña (por IP): 8 fallos → 15 minutos fuera
 const frenoPanel = makeFreno(8, 15);
 app.post("/api/panel/login", async (req, res) => {
@@ -912,12 +915,41 @@ function requirePanel(req, res, next) {
   const token = h.startsWith("Bearer ") ? h.slice(7) : null;
   try {
     const p = jwt.verify(token || "", JWT_SECRET);
-    if (p.role !== "panel" || p.iat < SESIONES_DESDE) throw new Error("rol");
+    if (p.role !== "panel" || p.iat < sesionesDesde) throw new Error("rol");
     next();
   } catch {
     res.status(401).json({ error: "sesión caducada" });
   }
 }
+// Cambiar la contraseña general (web, panel y negocio). Hace falta la sesión abierta y, además,
+// la contraseña actual o el código de 6 cifras. Cierra todas las demás sesiones.
+app.post("/api/panel/cambiar-clave", requirePanel, async (req, res) => {
+  const ip = clientIp(req);
+  if (frenoPanel.bloqueado(ip)) return res.status(429).json({ error: "Demasiados intentos. Espera 15 minutos." });
+  const { actual, codigo, nueva } = req.body || {};
+  if (typeof nueva !== "string" || nueva.length < 10 || nueva.length > 200) return res.status(400).json({ error: "La nueva contraseña debe tener al menos 10 caracteres." });
+  if (CLAVES_ANULADAS.some((c) => nueva.toLowerCase().includes(c))) return res.status(400).json({ error: "Esa contraseña no es segura. Elige otra." });
+  const cfg = await panelConfig();
+  if (!cfg.hash) return res.status(500).json({ error: "No se ha podido leer la configuración." });
+  const claveOk = panelPassOk(cfg, actual);
+  const usado = !claveOk && cfg.negocio_totp && codigo ? totpCheck(cfg.negocio_totp, codigo, cfg.negocio_totp_ultimo ?? -1) : -1;
+  if (!claveOk && usado < 0) {
+    frenoPanel.fallo(ip);
+    return res.status(403).json({ error: codigo ? "El código no es correcto." : "La contraseña actual no es correcta." });
+  }
+  try {
+    const salt = nodeCrypto.randomBytes(16).toString("hex");
+    const desde = Math.floor(Date.now() / 1000);
+    const c2 = { ...cfg, salt, hash: nodeCrypto.scryptSync(nueva, salt, 32).toString("hex"), sesiones_desde: desde, negocio_sv: (cfg.negocio_sv || 0) + 1 };
+    if (usado >= 0) c2.negocio_totp_ultimo = usado;
+    await fs.writeFile(PANEL_CONFIG + ".tmp", JSON.stringify(c2, null, 1));
+    await fs.rename(PANEL_CONFIG + ".tmp", PANEL_CONFIG);
+    sesionesDesde = Math.max(SESIONES_DESDE, desde);
+  } catch (e) { console.error(e); return res.status(500).json({ error: "No se ha podido guardar. Tu contraseña sigue siendo la de antes." }); }
+  frenoPanel.ok(ip);
+  negLog(req, "contraseña_cambiada");
+  res.json({ token: jwt.sign({ role: "panel" }, JWT_SECRET, { expiresIn: "30d" }) });
+});
 async function requireAgente(req, res, next) {
   const cfg = await panelConfig();
   const t = String(req.headers["x-agente"] || "");

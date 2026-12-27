@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/panel/panel.css?v=13">
+<link rel="stylesheet" href="/panel/panel.css?v=14">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
   <div class="sh-bar" id="shBar" hidden>
     <div id="agente" class="agente"><span class="dot"></span><span class="txt">Conectando…</span></div>
     <a class="sh-out sh-neg" href="/panel/negocio/">Negocio</a>
+    <button id="clave" class="sh-out">Contraseña</button>
     <button id="salir" class="sh-out">Salir</button>
   </div>
 </header>
@@ -35,6 +36,22 @@
     <div id="loginErr" class="err"></div>
   </form>
 </div>
+
+<dialog id="claveDlg" class="clave-dlg" aria-labelledby="claveTit">
+  <form id="claveForm">
+    <h2 id="claveTit">Cambiar la contraseña</h2>
+    <p>Es la misma para el panel, los vídeos de la web y Negocio.</p>
+    <input type="text" name="username" autocomplete="username" value="Pol Morera" hidden>
+    <label id="cActualL">Contraseña actual<input id="cActual" type="password" autocomplete="current-password"></label>
+    <label id="cCodigoL" hidden>Código de 6 cifras de tu app<input id="cCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
+    <button type="button" class="clave-alt" id="cAlt">No me acuerdo: usar el código del móvil</button>
+    <label>Contraseña nueva<input id="cNueva" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label>Repítela<input id="cRep" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="clave-ver"><input type="checkbox" id="cVer"> Ver lo que escribo</label>
+    <div class="err" id="cErr" role="alert"></div>
+    <div class="clave-acc"><button type="button" class="btn-g" id="cNo">Cancelar</button><button class="btn-p" id="cSi">Guardar</button></div>
+  </form>
+</dialog>
 
 <div id="app" hidden>
   <!-- Cerebro central: una línea a cada parte del panel -->
@@ -161,6 +178,6 @@
   </div>
 </template>
 
-<script src="/panel/panel.js?v=12"></script>
+<script src="/panel/panel.js?v=13"></script>
 </body>
 </html>
