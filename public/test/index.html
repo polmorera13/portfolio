@@ -10,10 +10,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/test/fonts/poppins-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/test/fonts/poppins-latin-400-normal.woff2">
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/test/img/brazos-720.webp" imagesrcset="/test/img/brazos-720.webp 720w, /test/img/brazos-1235.webp 1235w" imagesizes="(max-width: 860px) 104vw, 48vw">
-<link rel="stylesheet" href="/test/estilo.css?v=7">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/test/img/pol-brazos-m.webp" imagesrcset="/test/img/pol-brazos-m.webp 600w, /test/img/pol-brazos.webp 1200w" imagesizes="(max-width: 860px) 96vw, 46vw">
+<link rel="stylesheet" href="/test/estilo.css?v=8">
 </head>
 <body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
 <a class="salto" href="#trabajos">Saltar al contenido</a>
 
 <header class="cab">
@@ -23,58 +24,58 @@
 </header>
 
 <main>
-<section class="inicio" id="inicio">
+<section class="inicio plato" id="inicio">
+  <img class="pol" id="pol-a" src="/test/img/pol-brazos-m.webp" srcset="/test/img/pol-brazos-m.webp 600w, /test/img/pol-brazos.webp 1200w" sizes="(max-width: 860px) 96vw, 46vw" width="1200" height="1900" fetchpriority="high" alt="Pol Morera, con americana y los brazos cruzados, sonríe a cámara">
   <div class="texto">
     <h1><span>Vídeos</span> <span>que</span> <span>venden.</span></h1>
-    <div class="pie-h">
-      <p class="entra">Soy Pol Morera, creador UGC hombre en España. Hago vídeos que convierten en ventas.</p>
-      <div class="ctas"><a class="boton" href="/#contacto-propuesta">Pide tu propuesta gratis</a><a class="enlace" href="#trabajos">Ver trabajos</a></div>
-      <p class="nota">Respondemos en menos de 24 horas.</p>
-    </div>
+    <p class="entra">Soy Pol Morera, creador UGC hombre en España. Hago vídeos que convierten en ventas.</p>
+    <div class="ctas"><a class="boton" href="/#contacto-propuesta">Pide tu propuesta gratis</a><a class="enlace" href="#trabajos">Ver trabajos</a></div>
+    <p class="nota">Respondemos en menos de 24 horas.</p>
   </div>
-  <img class="pol" src="/test/img/brazos-720.webp" srcset="/test/img/brazos-720.webp 720w, /test/img/brazos-1235.webp 1235w" sizes="(max-width: 860px) 104vw, 48vw" width="1235" height="1787" fetchpriority="high" alt="Pol Morera, sonriendo y con los brazos cruzados">
 </section>
 
-<section class="escena" id="trabajos" aria-label="Trabajos">
+<section class="trabajos plato" id="trabajos" aria-label="Trabajos">
   <div class="lado">
     <h2>Cambia la marca.<br>La cara, no.</h2>
+    <p class="ahora" aria-live="polite"><b id="nombre">Pepsi</b> <span id="que">Refrescos</span></p>
     <ul class="marcas" id="marcas"></ul>
   </div>
   <div class="visor">
-    <ul class="pista" id="pista"></ul>
+    <div class="escenario" id="escenario"><img id="respaldo" src="/test/v/pepsi.webp" width="432" height="768" alt="" loading="lazy" draggable="false"></div>
     <div class="mandos">
       <button type="button" id="ant" aria-label="Marca anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="son" class="son" aria-pressed="false">Ver con sonido</button>
+      <button type="button" id="ver" class="ver">Ver con sonido</button>
       <button type="button" id="sig" aria-label="Marca siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
 
-<section class="web" id="empresa">
-  <div class="porta" id="porta">
-    <div class="pantalla" id="pantalla"><img id="poster" src="https://media.polmorera.es/thumbs/braun-nevo-11-26-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></div>
-    <img class="pol" src="/test/img/portatil-1305.webp" srcset="/test/img/portatil-760.webp 760w, /test/img/portatil-1305.webp 1305w" sizes="(max-width: 860px) 100vw, 46vw" width="1305" height="1833" loading="lazy" decoding="async" alt="Pol Morera enseña un vídeo en la pantalla de un portátil">
-  </div>
+<section class="empresa" id="empresa">
   <div class="texto">
-    <h2>También para tu web y tu empresa.</h2>
-    <p>Vídeo horizontal para explicar qué haces, presentar un producto o felicitar la Navidad a tu gente. Elige uno y te lo enseño.</p>
+    <h2>También en horizontal, para tu web y tu empresa.</h2>
+    <p>Para explicar qué haces, presentar un producto o felicitar la Navidad a tu gente.</p>
     <div class="elige" id="elige">
-      <button type="button" data-v="braun-nevo-11-26" aria-pressed="true"><b>Braun</b><span>Un producto</span></button>
-      <button type="button" data-v="dogfy-corporativo-12-26" aria-pressed="false"><b>Dogfy Diet</b><span>Qué hace la empresa</span></button>
-      <button type="button" data-v="ecoembes-navidad-linkedin-12-26" aria-pressed="false"><b>Ecoembes</b><span>Navidad en LinkedIn</span></button>
+      <button type="button" aria-pressed="true"><b>Braun</b><span>Un producto</span></button>
+      <button type="button" aria-pressed="false"><b>Dogfy Diet</b><span>Qué hace la empresa</span></button>
+      <button type="button" aria-pressed="false"><b>Ecoembes</b><span>Navidad en LinkedIn</span></button>
     </div>
-    <a class="enlace" href="/video-corporativo/">Cómo hago vídeo corporativo</a>
+    <div class="ctas"><button type="button" class="boton osc" id="ver-h">Ver con sonido</button><a class="enlace" href="/video-corporativo/">Cómo hago vídeo corporativo</a></div>
   </div>
+  <div class="pantallas" id="pantallas"><img id="respaldo-h" src="/test/v/h-braun.webp" width="960" height="540" alt="" loading="lazy"></div>
 </section>
 
 <section class="datos" id="resultados">
-  <h2>No solo vídeos bonitos. Vídeos con resultados.</h2>
-  <article><p class="cifra">390</p><div><h3>conversiones con una creatividad en TikTok Ads</h3><p>En tres meses, para MasterD. Los vídeos tenían que ser muy cortos, muy rápidos y muy directos.</p><a class="enlace" href="/casos/masterd-tiktok-ads/">Ver el caso de MasterD</a></div></article>
-  <article><p class="cifra">15&nbsp;%</p><div><h3>de conversión en los leads de Dogfy Diet</h3><p>La media de los anuncios de captación en Meta es del 7,72 %. <small>Datos facilitados por Dogfy Diet. Media: campañas de captación en Facebook, todos los sectores (WordStream y LocaliQ, 2025).</small></p><a class="enlace" href="/casos/dogfy-diet/">Ver el caso de Dogfy Diet</a></div></article>
-  <article><p class="cifra">+1.000</p><div><h3>vídeos para más de 300 marcas</h3><p>Con más de 80 millones de visualizaciones. Más de 220 son para las grandes marcas de Apple Tree.</p><a class="enlace" href="/casos/apple-tree/">Ver el caso de Apple Tree</a></div></article>
+  <h2>No solo vídeos bonitos.<br>Vídeos con resultados.</h2>
+  <article><p class="cifra" data-cifra="390">390</p><div><h3>conversiones con una creatividad en TikTok Ads</h3><p>En tres meses, para MasterD. Los vídeos tenían que ser muy cortos, muy rápidos y muy directos.</p><a class="enlace" href="/casos/masterd-tiktok-ads/">Ver el caso de MasterD</a></div></article>
+  <article class="dcha"><p class="cifra" data-cifra="15 %">15&nbsp;%</p><div><h3>de conversión en los leads de Dogfy Diet</h3><p>La media de los anuncios de captación en Meta es del 7,72 %. <small>Datos facilitados por Dogfy Diet. Media: campañas de captación en Facebook, todos los sectores (WordStream y LocaliQ, 2025).</small></p><a class="enlace" href="/casos/dogfy-diet/">Ver el caso de Dogfy Diet</a></div></article>
+  <article class="galaxia" id="galaxia"><p class="cifra" data-cifra="+1.000">+1.000</p><div><h3>vídeos para más de 300 marcas</h3><p>Con más de 80 millones de visualizaciones. Más de 220 son para las grandes marcas de Apple Tree.</p><a class="enlace" href="/casos/apple-tree/">Ver el caso de Apple Tree</a></div></article>
 </section>
 
-<section class="proceso" id="proceso">
+<section class="proceso plato" id="proceso">
+  <div class="porta">
+    <div class="llama" aria-hidden="true"><b>Pol Morera</b><span>Llamando…</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l3 .6 1.2 4-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4 1.2.6 3a2 2 0 0 1-2 2.6C10.600 20 4 13.400 4 5.500a2 2 0 0 1 2.600-2z"/></svg></i></div>
+    <img class="pol" src="/test/img/pol-movil-m.webp" srcset="/test/img/pol-movil-m.webp 651w, /test/img/pol-movil.webp 1301w" sizes="(max-width: 860px) 96vw, 46vw" width="1301" height="1900" loading="lazy" decoding="async" alt="Pol Morera enseña la pantalla de su móvil, con una llamada">
+  </div>
   <div class="texto">
     <h2>Lo primero, una llamada.</h2>
     <ol>
@@ -84,7 +85,6 @@
       <li><span>Días 5 a 7</span><div><h3>Entrega</h3><p>Recibes los vídeos listos para publicar. Cambios incluidos.</p></div></li>
     </ol>
   </div>
-  <img class="pol" src="/test/img/uno-600.webp" srcset="/test/img/uno-600.webp 600w, /test/img/uno-973.webp 973w" sizes="(max-width: 860px) 80vw, 38vw" width="973" height="1611" loading="lazy" decoding="async" alt="Pol Morera levanta un dedo">
 </section>
 
 <section class="sobre" id="sobre">
@@ -107,17 +107,17 @@
   </div>
 </section>
 
-<section class="cierre" id="cierre">
+<section class="cierre plato" id="cierre">
   <div class="texto">
     <h2>¿Y tú qué vendes?</h2>
     <p class="entra">Cuéntamelo y te digo qué 3 vídeos necesita tu negocio. Gratis y en 2 días.</p>
     <a class="boton" href="/#contacto-propuesta">Pide tu propuesta gratis</a>
   </div>
-  <img class="pol" src="/test/img/manos-800.webp" srcset="/test/img/manos-800.webp 800w, /test/img/manos-1500.webp 1500w" sizes="(max-width: 860px) 112vw, 60vw" width="1500" height="1434" loading="lazy" decoding="async" alt="Pol Morera con las manos abiertas">
+  <img class="pol" id="pol-c" src="/test/img/pol-manos-m.webp" srcset="/test/img/pol-manos-m.webp 950w, /test/img/pol-manos.webp 1900w" sizes="(max-width: 860px) 110vw, 56vw" width="1900" height="1768" loading="lazy" decoding="async" alt="Pol Morera con las manos abiertas">
 </section>
 </main>
-
 <footer class="pie"><p>© 2026 Pol Morera Productions, Barcelona</p><p><a href="mailto:hello@polmorera.es">hello@polmorera.es</a><a href="/">Web actual</a><a href="/politica-privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a></p></footer>
-<script src="/test/test.js?v=7" defer></script>
+<dialog id="cine" aria-label="Vídeo con sonido"><video controls playsinline preload="none"></video><form method="dialog"><button aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
+<script type="module" src="/test/test.js?v=8"></script>
 </body>
 </html>
