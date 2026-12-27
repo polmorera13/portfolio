@@ -237,9 +237,9 @@ fs.writeFileSync(
 // ── robots.txt ──────────────────────────────────────────────────────────────
 fs.writeFileSync(
   path.join(DIST, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /vestadium\nDisallow: /wala\nDisallow: /reclamamos\nDisallow: /concepto-yoigo\nDisallow: /concepto-yoigo-energia\nDisallow: /concepto-verisure
-Disallow: /skits\nDisallow: /concepto-innobative\nDisallow: /concepto-pompea\nDisallow: /concepto-yadea\nDisallow: /curriculum
-Disallow: /panel\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  // Sin lista de rutas privadas: robots.txt es público y la lista enseñaría el panel y los
+  // nombres de los clientes. Las páginas privadas llevan <meta name="robots" content="noindex">.
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
 );
 
 fs.rmSync(path.join(DIST, ".vite"), { recursive: true, force: true });
