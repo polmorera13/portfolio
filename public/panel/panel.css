@@ -338,4 +338,5 @@ button{cursor:pointer}
 .clave-dlg .clave-ver{display:flex;align-items:center;gap:8px}
 .clave-alt{justify-self:start;background:none;border:0;padding:4px 0;color:var(--blue);font-size:13px;text-decoration:underline;text-align:left}
 .clave-acc{display:flex;justify-content:flex-end;gap:10px}
-@media(max-width:560px){.sh-bar{left:16px;gap:6px}.sh-bar .agente{flex:1;min-width:0}.sh-bar .sh-out{padding:7px 11px;font-size:12px}}
+.solo-mv{display:none}
+@media(max-width:560px){.solo-pc{display:none}.solo-mv{display:inline}.sh-bar{left:16px;gap:6px}.sh-bar .agente{flex:1;min-width:0}.sh-bar .sh-out{padding:7px 11px;font-size:12px}}

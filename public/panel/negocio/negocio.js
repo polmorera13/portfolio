@@ -24,6 +24,7 @@
     invoice: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
     receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     contract: '<path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16l1.5 1.5L14 15"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
     shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
     out: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -392,7 +393,7 @@
       ["concepto", "Concepto", "text", "full"], ["referencia", "Referencia (OC, contrato, campaña)", "text", "full"],
       ["base", "Base imponible", "number"], ["iva", "IVA (€)", "number"], ["irpf", "IRPF retenido (€)", "number"], ["total", "Total factura", "number"],
       ["cobrada", "Cobrada", "check"], ["fecha_cobro", "Fecha de cobro", "date"], ["proyecto", "Proyecto", "proy"], ["doc", "PDF", "doc", "full"]],
-    gastos: [["fecha", "Fecha", "date"], ["proveedor", "Proveedor"], ["concepto", "Concepto", "text", "full"], ["categoria", "Categoría", ["Software:Software", "Gestoría:Gestoría", "Autónomos:Autónomos", "Equipo:Equipo", "Viajes:Viajes", "Comidas:Comidas", "Colaboradores:Colaboradores", "Publicidad:Publicidad", "Internet y teléfono:Internet y teléfono", "Formación:Formación", "Otros:Otros"]],
+    gastos: [["fecha", "Fecha", "date"], ["proveedor", "Proveedor"], ["concepto", "Concepto", "text", "full"], ["categoria", "Categoría", ["Software:Software", "Gestoría:Gestoría", "Autónomos:Autónomos", "Equipo:Equipo", "Despacho:Despacho", "Vestuario y atrezo:Vestuario y atrezo", "Viajes:Viajes", "Comidas:Comidas", "Colaboradores:Colaboradores", "Publicidad:Publicidad", "Internet y teléfono:Internet y teléfono", "Formación:Formación", "Otros:Otros"]],
       ["total", "Total con IVA", "number"], ["iva_pct", "IVA %", ["21:21 %", "10:10 %", "4:4 %", "0:0 %"]], ["doc", "PDF", "doc", "full"]],
     contratos: [["titulo", "Contrato", "text", "full"], ["cliente", "Cliente", "cli"], ["fecha", "Fecha de firma", "date"], ["importe", "Importe (sin IVA)", "number"],
       ["derechos_desde", "Derechos desde", "date"], ["derechos_hasta", "Derechos hasta", "date"], ["canales", "Canales (orgánico, paid…)", "text", "full"], ["doc", "PDF", "doc", "full"], ["notas", "Notas", "textarea", "full"]],
@@ -545,10 +546,11 @@
   $("#btnSeguridad").addEventListener("click", async () => {
     $("#fTitulo").textContent = "Seguridad";
     $("#fCuerpo").innerHTML = `<p style="margin:0;color:var(--mut);font-size:13.5px">Entrada con contraseña + código de la app. La sesión dura 12 horas y se borra al cerrar el navegador. Los PDF solo se abren con la sesión iniciada.</p>
+      <a class="btn" href="/panel/#cambiar-clave" style="text-decoration:none">Cambiar contraseña</a>
       <button class="btn btn-d" id="cerrarTodas">Cerrar todas las sesiones (también esta)</button><div class="f-sec">Últimos accesos</div><div class="mini" id="accesos"><div class="vacio">Cargando…</div></div>`;
     abrir();
     $("#cerrarTodas").addEventListener("click", async () => { if (!confirm("¿Cerrar la sesión en todos los dispositivos?")) return; await api("/api/negocio/cerrar-sesiones", { body: {} }); salir("Sesiones cerradas en todos los dispositivos."); cerrar(); });
-    const EV = { entrada: "Entrada", contraseña_incorrecta: "Contraseña incorrecta", codigo_incorrecto: "Código incorrecto", bloqueado: "Bloqueado por intentos", cerrar_todas: "Cerró todas las sesiones" };
+    const EV = { entrada: "Entrada", contraseña_incorrecta: "Contraseña incorrecta", codigo_incorrecto: "Código incorrecto", bloqueado: "Bloqueado por intentos", cerrar_todas: "Cerró todas las sesiones", contraseña_cambiada: "Contraseña cambiada" };
     const acc = await api("/api/negocio/accesos");
     $("#accesos").innerHTML = acc.map((a) => `<div class="it" style="cursor:default"><span>${esc(EV[a.ev] || a.ev)}</span><span class="sub">${new Date(a.ts).toLocaleString("es-ES")} · ${esc(a.ip)}</span></div>`).join("") || `<div class="vacio">—</div>`;
   });

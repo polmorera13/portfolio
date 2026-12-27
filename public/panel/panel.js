@@ -51,6 +51,7 @@
   $("#salir").addEventListener("click", salir);
 
   // ── Cambiar la contraseña ────────────────────────────────────────────────
+  let abrirClave = () => {};
   if ($("#claveDlg")) {
   const dlg = $("#claveDlg");
   function modoClave(conCodigo) {
@@ -60,7 +61,8 @@
     $("#cAlt").textContent = conCodigo ? "Usar la contraseña actual" : "No me acuerdo: usar el código del móvil";
   }
   function verClave(v) { ["#cActual", "#cNueva", "#cRep"].forEach((s) => { $(s).type = v ? "text" : "password"; }); }
-  $("#clave").addEventListener("click", () => { $("#claveForm").reset(); $("#claveForm").hidden = false; verClave(false); modoClave(false); dlg.showModal(); });
+  abrirClave = () => { $("#claveForm").reset(); $("#claveForm").hidden = false; verClave(false); modoClave(false); if (!dlg.open) dlg.showModal(); };
+  $("#clave").addEventListener("click", abrirClave);
   $("#cAlt").addEventListener("click", () => modoClave($("#cCodigoL").hidden));
   $("#cVer").addEventListener("change", (e) => verClave(e.target.checked));
   $("#cNo").addEventListener("click", () => dlg.close());
@@ -569,7 +571,15 @@
     refrescar();
     clearInterval(timer);
     timer = setInterval(() => { if (!document.hidden) refrescar(); }, 6000);
+    pideClave();
   }
+  // Enlace directo desde Negocio: /panel/#cambiar-clave
+  function pideClave() {
+    if (location.hash !== "#cambiar-clave" || !token) return;
+    history.replaceState(null, "", location.pathname);
+    abrirClave();
+  }
+  window.addEventListener("hashchange", pideClave);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && token) refrescar(); });
   token ? arrancar() : salir();
 })();
