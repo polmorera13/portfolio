@@ -42,7 +42,7 @@
 }
 
 .animate-marquee {
-  animation: marquee 60s linear infinite; /* 50 logos: la misma velocidad que antes con 30 */
+  animation: marquee 75s linear infinite; /* 64 logos, a la misma velocidad */
 }
 
 .animate-marquee-fast {
