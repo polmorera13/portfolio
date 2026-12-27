@@ -27,6 +27,12 @@ export const SECTORS: Record<string, Translated> = {
   "minibatt": { es: "Automoción", en: "Automotive", ca: "Automoció" },
   "reactiva online": { es: "Negocios", en: "Business", ca: "Negocis" },
   "murwal": { es: "Tecnología", en: "Technology", ca: "Tecnologia" },
+  "pepsi": { es: "Refrescos", en: "Soft drinks", ca: "Refrescos" },
+  "braun": { es: "Afeitado", en: "Shaving", ca: "Afaitat" },
+  "google gemini": { es: "Inteligencia artificial", en: "Artificial intelligence", ca: "Intel·ligència artificial" },
+  "mintos": { es: "Inversión", en: "Investing", ca: "Inversió" },
+  "daikin": { es: "Climatización", en: "Heating & cooling", ca: "Climatització" },
+  "vestadium": { es: "Inversión en deporte", en: "Sports investing", ca: "Inversió en esport" },
   "creator studio": { es: "Marketing", en: "Marketing", ca: "Màrqueting" },
 };
 
