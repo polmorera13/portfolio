@@ -2,21 +2,21 @@
 const M = "https://media.polmorera.es";
 const CTA = "/#contacto-propuesta";
 const PASOS = [
-  ["", "Un vídeo que vende, por dentro", "Baja y te lo desmonto, capa a capa."],
-  ["El gancho", "Los primeros segundos tienen que enganchar", "El guion lo escribo yo, con el mensaje claro desde el principio. Tú lo revisas antes de grabar."],
-  ["La persona", "Alguien real hablando de lo que vendes", "Normalmente salgo yo. Si tu campaña necesita otro perfil, trabajo con mi red de actores y actrices."],
-  ["El lugar", "Tu negocio, o tu producto en mis manos", "Si tienes un local, una tienda o una oficina, voy a grabar allí. Si vendes un producto, me lo envías."],
-  ["La edición", "Tu logo, tus colores y textos en pantalla", "La hace mi equipo. Los cambios están incluidos."],
-  ["El objetivo", "Atraer, convencer o convertir", "Cada pieza tiene un objetivo claro. Lo demás es ruido."],
-  ["3 × 3", "Y de uno salen nueve", "3 anuncios con 3 ganchos cada uno: 9 versiones para probar cuál funciona mejor."],
+  ["Un vídeo que vende, por dentro", "Baja y te lo desmonto, capa a capa."],
+  ["Los primeros segundos tienen que enganchar", "El guion lo escribo yo, con el mensaje claro desde el principio. Tú lo revisas antes de grabar."],
+  ["Alguien real hablando de lo que vendes", "Normalmente salgo yo. Si tu campaña necesita otro perfil, trabajo con mi red de actores y actrices."],
+  ["Tu negocio, o tu producto en mis manos", "Si tienes un local, una tienda o una oficina, voy a grabar allí. Si vendes un producto, me lo envías."],
+  ["Tu logo, tus colores y textos en pantalla", "La hace mi equipo. Los cambios están incluidos."],
+  ["Atraer, convencer o convertir", "Cada pieza tiene un objetivo claro. Lo demás es ruido."],
+  ["Y de uno salen nueve", "3 anuncios con 3 ganchos cada uno: 9 versiones para probar cuál funciona mejor."],
 ];
 const TRAB = [
-  ["Sepiia", "Redes", "sepiia-30-08-26-v3-compressed"], ["Dogfy Diet", "Anuncio", "dogfy-diet-26-08-26-2"], ["Bezoya", "Redes", "bezoya-11-05-26-compressed"],
-  ["Rastreator", "Anuncio", "rastreator-5-09-26-compressed"], ["AXA", "Redes", "axa-1"], ["Rioja", "Redes", "rioja-x-pol-morera-vid2-31-08-26-compressed"],
-  ["Verisure", "Anuncio", "verisure-0726-crea9-compressed"], ["Petroprix", "Anuncio", "petroprix2-240725-1-1-1"], ["Yoigo", "Anuncio", "yoigo-3-vert-09-26-1"], ["Reactiva Online", "Anuncio", "hogar-05-casoreal-f1-inviertepanel-9x16-compressed"], ["MiniBatt", "Anuncio", "minibatt-2"],
+  ["Google Gemini", "Redes", "gemini-cena-navidad-11-26"], ["Vestadium", "Redes", "vestadium-que-es-11-26"], ["Pepsi", "Redes", "pepsi-lime-fighter-12-26"], ["Daikin", "Redes", "daikin-aerotermia-11-26"],
+  ["Sepiia", "Redes", "sepiia-30-08-26-v3-compressed"], ["Yadea", "Redes", "yadea-regalos-12-26"], ["Dogfy Diet", "Anuncio", "dogfy-diet-26-08-26-2"], ["Rastreator", "Anuncio", "rastreator-5-09-26-compressed"],
+  ["Mintos", "Anuncio", "mintos-bonos-11-26"], ["Bezoya", "Redes", "bezoya-11-05-26-compressed"], ["Petroprix", "Anuncio", "petroprix2-240725-1-1-1"], ["Yoigo", "Anuncio", "yoigo-3-vert-09-26-1"], ["Verisure", "Anuncio", "verisure-0726-crea9-compressed"],
 ];
 const LOGOS = [["Revolut", "revolut", 360, 84], ["Pepsi", "pepsi", 116, 116], ["Braun", "braun", 274, 116], ["Verisure", "verisure", 269, 116], ["Google Gemini", "gemini", 360, 81], ["Gillette", "gillette", 360, 91], ["Iberdrola", "iberdrola", 100, 116], ["Yoigo", "yoigo", 360, 114], ["Just Eat", "justeat", 117, 116], ["Daikin", "daikin", 360, 77], ["Wallapop", "wallapop", 360, 94], ["Qonto", "qonto", 360, 109], ["Too Good To Go", "toogoodtogo", 149, 116], ["Bezoya", "bezoya", 193, 116], ["Yadea", "yadea", 360, 97]];
-const TOMAS = [["Día 1", "Llamada", "Me cuentas tu negocio en una llamada corta.", "contarme qué vendes"], ["Día 2", "Guion", "Te paso el guion y lo apruebas antes de grabar.", "dar el OK"], ["Días 3–5", "Producción", "Grabo en tu negocio o con tu producto, y mi equipo lo edita.", "nada"], ["Días 5–7", "Entrega", "Recibes los vídeos listos para publicar. Cambios incluidos.", "publicarlos"]];
+const TOMAS = [["Día 1", "Llamada", "Me cuentas tu negocio en una llamada corta.", "contarme qué vendes"], ["Día 2", "Guion", "Te paso el guion y lo apruebas antes de grabar.", "dar el OK"], ["Días 3 a 5", "Producción", "Grabo en tu negocio o con tu producto, y mi equipo lo edita.", "nada"], ["Días 5 a 7", "Entrega", "Recibes los vídeos listos para publicar. Cambios incluidos.", "publicarlos"]];
 const FAQ = [
   ["¿Qué tengo que darte yo?", "Casi nada. Una llamada corta para contarme tu negocio, a quién le vendes y qué quieres conseguir. Si es un producto, me lo envías. El guion lo escribo yo y lo revisas antes de grabar."],
   ["¿Vienes a grabar a mi negocio o te envío el producto?", "Las dos cosas. Si tienes un local, una tienda, una clínica o una oficina, voy a grabar allí, y el desplazamiento va incluido en el presupuesto. Si vendes un producto, me lo envías y lo grabo yo."],
@@ -44,14 +44,14 @@ export const pagina = ({ css, main }) => `<!doctype html>
 </head>
 <body>
 <a class="salto" href="#trabajos">Saltar al contenido</a>
-<header class="cab"><a class="marca" href="#portada">Pol Morera</a><nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#casos">Casos</a><a href="#proceso">Cómo trabajo</a></nav>${boton("Propuesta gratis", "mini")}</header>
+<header class="cab"><a class="marca" href="#portada">Pol Morera</a><a class="correo" href="mailto:hello@polmorera.es">hello@polmorera.es</a></header>
 <canvas id="lienzo" aria-hidden="true"></canvas>
 
 <main>
 <section id="portada" class="portada">
   <div class="fijo">
     <div class="texto">
-      <h1><span class="antes">Pol Morera · Creador UGC hombre en España</span> Vídeos que venden.</h1>
+      <h1>Vídeos que venden. <span class="oficio">Creador UGC hombre en España</span></h1>
       <p class="entra">Vídeos que convierten en ventas, que dan a conocer tu marca y que dan vida a tu web.</p>
       <div class="ctas" id="ctas-portada">${boton()}<a class="enlace" href="#trabajos">Ver trabajos</a></div>
       <p class="nota">Respondemos en menos de 24 horas.</p>
@@ -63,9 +63,9 @@ export const pagina = ({ css, main }) => `<!doctype html>
 
 <section id="capas" class="capas" aria-label="Qué lleva por dentro un vídeo que vende">
   <div class="fijo">
-    <div class="caja" id="caja-capas"><img class="fija a" src="/test/img/fija-capas-2.webp" width="900" height="900" loading="lazy" decoding="async" alt="Un vídeo vertical desmontado en capas: el lugar, el gancho, la persona, el subtítulo y el botón"><img class="fija b" src="/test/img/fija-nueve-2.webp" width="900" height="900" loading="lazy" decoding="async" alt="Nueve versiones de un anuncio: tres vídeos con tres ganchos cada uno"></div>
+    <div class="caja" id="caja-capas"><img class="fija a" src="/test/img/fija-capas-3.webp" width="900" height="900" loading="lazy" decoding="async" alt="Un vídeo vertical desmontado en capas: el lugar, el gancho, la persona, el subtítulo y el botón"><img class="fija b" src="/test/img/fija-nueve-2.webp" width="900" height="900" loading="lazy" decoding="async" alt="Nueve versiones de un anuncio: tres vídeos con tres ganchos cada uno"></div>
     <div class="pasos">
-      ${PASOS.map(([k, t, d], i) => `<div class="paso${i ? "" : " on"}">${k ? `<p class="clave">${k}</p>` : ""}<h2>${t}</h2><p>${d}</p></div>`).join("\n      ")}
+      ${PASOS.map(([t, d], i) => `<div class="paso${i ? "" : " on"}"><h2>${t}</h2><p>${d}</p></div>`).join("\n      ")}
       <div class="guia" aria-hidden="true">${PASOS.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>
     </div>
   </div>
@@ -81,7 +81,7 @@ export const pagina = ({ css, main }) => `<!doctype html>
 
 <section id="casos" class="casos">
   <div class="ancho">
-    <h2 class="gordo">No solo vídeos bonitos. Vídeos con resultados.</h2>
+    <h2 class="gordo ancha">No solo vídeos bonitos. <span>Vídeos con resultados.</span></h2>
     <p class="tira">Más de <b>1.000 vídeos</b> para más de <b>300 marcas</b>, con más de <b>80&nbsp;millones</b> de visualizaciones.</p>
     <article class="caso uno" data-ver><p class="cifra">390</p><div><h3>conversiones con una creatividad en TikTok Ads</h3><p>En tres meses, para MasterD. Los vídeos tenían que ser muy cortos, muy rápidos y muy directos.</p><a class="enlace" href="/casos/masterd-tiktok-ads/">Ver el caso de MasterD</a></div></article>
     <article class="caso dos" data-ver><div><h3>15 % de conversión en los leads de Dogfy Diet</h3><p>Dos años creando piezas para cada momento del año.</p><a class="enlace" href="/casos/dogfy-diet/">Ver el caso de Dogfy Diet</a></div>

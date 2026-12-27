@@ -7,7 +7,7 @@ import {
   AmbientLight, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DirectionalLight, Group, InstancedMesh, LatheGeometry,
   LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, NoColorSpace,
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, RingGeometry, Scene, ShaderMaterial, SRGBColorSpace, TextureLoader,
-  TorusGeometry, Vector2, Vector4, VideoTexture, WebGLRenderer, BoxGeometry, SphereGeometry, DoubleSide, BufferGeometry, BufferAttribute, Points,
+  TorusGeometry, Vector2, Vector4, VideoTexture, WebGLRenderer, BoxGeometry, SphereGeometry, DoubleSide,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -87,7 +87,7 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
           float d=caj(vP,tam*.5,r),aa=fwidth(d)+1e-5;
           float a=c.a*mix(1.,smoothstep(0.,.05,vUv.x),izq);
           float borde=smoothstep(aa*1.6,0.,abs(d+aa*1.2));
-          vec3 col=c.rgb*luz; float cris=marco*(.07+borde*.75);
+          vec3 col=c.rgb*luz; float cris=marco*(.06+borde*.95);
           col=mix(vec3(.75,.87,1.),col,a/max(a+cris*(1.-a),1e-4)); a=a+cris*(1.-a);
           a*=smoothstep(aa,-aa,d);
           float k=caj(vP-caja.xy,caja.zw,${(0.07).toFixed(2)}); a*=mix(1.,smoothstep(aa,-aa-des*.16,k),corte);
@@ -201,15 +201,6 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
   // Reflejo de la cámara en la mesa: la misma cámara, del revés, vista a través de la superficie
   foquito.visible = false; const reflejo = new Group(), camaraR = camara.clone(true); reflejo.scale.y = -1; reflejo.add(camaraR); camaraR.traverse((o) => { if (o.material?.transparent) o.renderOrder = -4; }); plato.add(reflejo);
 
-  // Profundidad: luces del plató fuera de foco y polvo en el haz (siempre detrás de Pol)
-  const N = movil ? 34 : 80, pos = new Float32Array(N * 3), dat = new Float32Array(N * 4); let sem = 7; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < N; i++) { const lejos = i < 13; pos.set([(rnd() - 0.42) * (lejos ? 4.6 : 3.2), (rnd() - 0.36) * 1.9, lejos ? -2.4 - rnd() : -0.5 - rnd()], i * 3); dat.set(lejos ? [0.1 + rnd() * 0.16, 0.1 + rnd() * 0.13, rnd() * 6.28, i % 4 === 0 ? 1 : 0] : [0.006 + rnd() * 0.01, 0.25 + rnd() * 0.4, rnd() * 6.28, 0], i * 4); }
-  const gP = new BufferGeometry(); gP.setAttribute("position", new BufferAttribute(pos, 3)); gP.setAttribute("dat", new BufferAttribute(dat, 4));
-  const aire = new Points(gP, new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, op: { value: 0 }, px: { value: 1 } },
-    vertexShader: "attribute vec4 dat;uniform float t,px;varying float a,c,g;void main(){vec3 q=position;q.x+=sin(t*.09+dat.z)*.06;q.y+=sin(t*.07+dat.z*2.)*.05;vec4 m=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(180.,dat.x*px*4.33/-m.z);a=dat.y*(.75+.25*sin(t*.5+dat.z*3.));c=dat.w;g=step(.05,dat.x);}",
-    fragmentShader: "precision highp float;uniform float op;varying float a,c,g;void main(){float d=length(gl_PointCoord-.5)*2.;float k=mix(smoothstep(1.,.0,d),smoothstep(1.,.86,d)*(.7+.3*smoothstep(.5,.95,d)),g);gl_FragColor=vec4(mix(vec3(.62,.81,1.),vec3(1.,.78,.5),c),k*a*op);}" }));
-  aire.renderOrder = -5; aire.frustumCulled = false; plato.add(aire);
-
   await respira();
   // ═════════════ 2. CAPAS ═════════════
   const capas = new Group(); capas.visible = false; scene.add(capas);
@@ -229,7 +220,11 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
   pintaSub(PAL[3]);
   capa.push(lamina(tSub, W, H, { r: 0.07 }));
   capa.push(lamina(T((x) => { pastilla(x, "Pide tu propuesta gratis", 270, 872, "600 29px Poppins", AZUL, BLANCO, 34); x.fillStyle = "rgba(244,246,249,.45)"; x.beginPath(); x.roundRect(34, 928, 472, 6, 3); x.fill(); x.fillStyle = BLANCO; x.beginPath(); x.roundRect(34, 928, 150, 6, 3); x.fill(); }), W, H, { r: 0.07 }));
-  capa.forEach((m, i) => { m.renderOrder = i; mesaLuz.add(m); });
+  capa.forEach((m, i) => { m.renderOrder = i * 2; mesaLuz.add(m); });
+  capa[2].u.corte.value = 1;
+  const marcoPol = lamina(T(() => {}), W, H, { r: 0.07 }); marcoPol.renderOrder = 3; mesaLuz.add(marcoPol);
+  // En las capas de texto, el vídeo se intuye detrás: así se lee qué es cada rótulo y dónde va
+  const huella = [3, 4].map((i) => { const w = W * 1.3, h = (w * 1280) / 1272, m = lamina(tPol, w, h); m.position.set(0.03, -H / 2 + h / 2, 0); m.u.corte.value = 1; m.u.caja.value.set(-0.03, H / 2 - h / 2, W / 2, H / 2); m.renderOrder = i * 2 - 1; mesaLuz.add(m); return { m, i }; });
   const foco = capa.map(() => 1), LEJOS = [-1.7, -0.85, 0, 2.2, 3], APAGA = [0.38, 0.16, 0.28, 0.1, 0.1];
   const ORDEN = [1, 2, 0, 3, 4]; // paso 1..5 → capa que se ilumina
 
@@ -274,16 +269,14 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
       sombra.position.x = -0.3; sombra.position.z = 0.3; sombra.scale.set(1.75, 0.66, 1);
       poseCamara(mix(-0.38, 0, a), mix(-0.539, 0, a), mix(0.3, 0, a), mix(0.92, 0.95, a), mix(0.17, 0, a) + s.mx * 0.1 * (1 - b), s.my * 0.05 * (1 - b) * a);
       reflejo.position.y = 2 * suelo; camaraR.position.copy(camara.position); camaraR.rotation.copy(camara.rotation); camaraR.scale.copy(camara.scale);
-      aire.visible = sale > 0.01; aire.material.uniforms.op.value = sale * (est.todas ? 0 : tramo(t, 0.2, 2.4)); aire.material.uniforms.t.value = t; aire.position.x = -s.mx * 0.05;
       plato.rotation.set(0.085 * (1 - a), s.mx * 0.035 * (1 - a), 0);
       s.ab = mix(0.46, 1, tramo(p, 0.3, 0.75)) * (1 - golpe * 0.95);
       cristal.material.opacity = 0.55 * (1 - tramo(p, 0.45, 0.72)); hud.u.op.value = 1;
       // El centro de la vista pasa de la caja al hueco del diafragma, y se entra
       const z = Math.exp(b * b * Math.log(34)), ox = 0.06 * 0.95, oy = -0.01 * 0.95, lento = 1 + 0.035 * tramo(t, 0, 16) * (1 - a), esc = mix(alto, Math.min(VH, VW * 1.2), a) * z * lento;
-      aire.material.uniforms.px.value = (esc / 2) * renderer.getPixelRatio();
       encuadra(mix(cx, VW / 2, a) - (ox * b * esc) / 2, mix(cy, VH / 2, a) + (oy * b * esc) / 2, esc);
     } else if (est.momento === "cierre") {
-      pol.visible = polRef.visible = reflejo.visible = aire.visible = mesa.visible = false; plato.rotation.set(0, 0, 0);
+      pol.visible = polRef.visible = reflejo.visible = mesa.visible = false; plato.rotation.set(0, 0, 0);
       const enc = tramo(est.p, 0.3, 0.75); foquito.visible = true; luzCara.u.luz.value = mix(0.12, 1, enc); halo.material.opacity = enc * 0.75; clave.intensity = mix(0.5, 1.9, enc);
       poseCamara(-0.22, Math.sin(t * 0.5) * 0.01 - 0.04, 0, 1.02, s.mx * 0.42 - 0.12, s.my * 0.26); s.ab = mix(0.02, 0.72, tramo(est.p, 0.15, 0.8)) * (1 - golpe * 0.95);
       cristal.material.opacity = 0.55; encuadra(cx, cy, alto);
@@ -295,9 +288,10 @@ export async function crear({ canvas, context, img, movil, quieto = false }) {
       const act = !est.todas && q > 0.5 && q < 5.5 ? ORDEN[Math.round(q) - 1] : -1;
       capa.forEach((m, i) => {
         foco[i] = amortigua(foco[i], act < 0 || act === i ? 1 : 0, dt, quieto ? 1e4 : 9);
-        const f = act === i ? 1 : 0; m.position.z = LEJOS[i] * sep + 0.004 * i; const q0 = (1 - foco[i]) * ex; m.u.op.value = llega; m.u.luz.value = 1 - q0 * APAGA[i]; m.u.des.value = q0 * (i === 0 ? 0.55 : i === 2 ? 0.4 : 0); m.u.marco.value = i === 2 ? 0 : ex * (i ? 0.75 : 0.3) * (0.4 + 0.6 * f);
+        const f = act === i ? 1 : 0; m.position.z = LEJOS[i] * sep + 0.004 * i; const q0 = (1 - foco[i]) * ex; m.u.op.value = llega; m.u.luz.value = 1 - q0 * APAGA[i]; m.u.des.value = q0 * (i === 0 ? 0.55 : i === 2 ? 0.4 : 0); m.u.marco.value = i === 2 ? 0 : ex * (i ? 0.95 : 0.4) * (0.55 + 0.45 * f);
       });
-      capa[2].u.corte.value = 1 - tramo(ex, 0, 0.35);
+      marcoPol.position.z = capa[2].position.z - 0.002; marcoPol.u.op.value = llega; marcoPol.u.marco.value = ex * (act === 2 ? 0.95 : 0.5);
+      for (const { m, i } of huella) { m.position.z = capa[i].position.z - 0.002; m.u.op.value = llega * ex * mix(0.13, 0.3, act === i ? foco[i] : 0); m.visible = ex > 0.01; }
       pintaSub(quieto ? PAL[3] : PAL[Math.floor(t * 2.2) % PAL.length]);
       const sepX = 1.12, sepY = 1.92, esc = 0.335;
       cartas.forEach(({ g, a, b }) => {
