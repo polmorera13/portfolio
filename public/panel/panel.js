@@ -61,7 +61,8 @@
     $("#cAlt").textContent = conCodigo ? "Usar la contraseña actual" : "No me acuerdo: usar el código del móvil";
   }
   function verClave(v) { ["#cActual", "#cNueva", "#cRep"].forEach((s) => { $(s).type = v ? "text" : "password"; }); }
-  abrirClave = () => { $("#claveForm").reset(); $("#claveForm").hidden = false; verClave(false); modoClave(false); if (!dlg.open) dlg.showModal(); };
+  abrirClave = () => { $("#claveForm").reset(); $("#claveForm").hidden = false; verClave(false); modoClave(false); $("#cAlt").hidden = !token; $("#cAyuda").hidden = !!token; if (!dlg.open) dlg.showModal(); };
+  $("#claveLogin").addEventListener("click", abrirClave);
   $("#clave").addEventListener("click", abrirClave);
   $("#cAlt").addEventListener("click", () => modoClave($("#cCodigoL").hidden));
   $("#cVer").addEventListener("change", (e) => verClave(e.target.checked));
@@ -73,10 +74,18 @@
     const btn = $("#cSi"); btn.disabled = true; $("#cErr").textContent = "";
     try {
       const conCodigo = !$("#cCodigoL").hidden;
+      const sinSesion = !token;
+      if (sinSesion) { // desde la pantalla de entrada: primero se comprueba la contraseña actual
+        const r = await fetch(API + "/api/panel/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#cActual").value }) });
+        const l = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(r.status === 401 ? "La contraseña actual no es correcta." : l.error || "No se pudo comprobar la contraseña.");
+        token = l.token;
+      }
       const j = await api("/cambiar-clave", { body: { nueva: $("#cNueva").value, ...(conCodigo ? { codigo: $("#cCodigo").value } : { actual: $("#cActual").value }) } });
       token = j.token; localStorage.setItem("panel_token", token); localStorage.setItem("pol-admin-token", token);
       dlg.close(); alert("Contraseña cambiada. En tus otros dispositivos tendrás que volver a entrar.");
-    } catch (err) { if (token) $("#cErr").textContent = err.message; else dlg.close(); }
+      if (sinSesion) arrancar();
+    } catch (err) { if (err.message === "sesión") dlg.close(); else $("#cErr").textContent = err.message; if (!localStorage.getItem("panel_token")) token = ""; }
     btn.disabled = false;
   });
   }
@@ -575,11 +584,11 @@
   }
   // Enlace directo desde Negocio: /panel/#cambiar-clave
   function pideClave() {
-    if (location.hash !== "#cambiar-clave" || !token) return;
+    if (location.hash !== "#cambiar-clave") return;
     history.replaceState(null, "", location.pathname);
     abrirClave();
   }
   window.addEventListener("hashchange", pideClave);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && token) refrescar(); });
-  token ? arrancar() : salir();
+  if (token) arrancar(); else { salir(); pideClave(); }
 })();

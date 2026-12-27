@@ -35,6 +35,7 @@ i[data-i] svg{width:100%;height:100%}
 .login-card input{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;color:var(--ink)}
 #codigo{letter-spacing:.4em;font-variant-numeric:tabular-nums;font-size:20px;text-align:center}
 .err{color:var(--bad);min-height:1.2em;font-size:13.5px}
+.lg-clave{color:var(--blue);font-size:13px;justify-self:center}
 .lg-back{color:var(--mut);font-size:13px;text-decoration:none;justify-self:center}
 .lg-back:hover{color:var(--ink)}
 

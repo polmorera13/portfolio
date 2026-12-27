@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/panel/panel.css?v=15">
+<link rel="stylesheet" href="/panel/panel.css?v=16">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password" required>
     <button type="submit" class="btn-p">Entrar</button>
     <div id="loginErr" class="err"></div>
+    <button type="button" class="clave-alt" id="claveLogin">Cambiar contraseña</button>
   </form>
 </div>
 
@@ -45,6 +46,7 @@
     <label id="cActualL">Contraseña actual<input id="cActual" type="password" autocomplete="current-password"></label>
     <label id="cCodigoL" hidden>Código de 6 cifras de tu app<input id="cCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
     <button type="button" class="clave-alt" id="cAlt">No me acuerdo: usar el código del móvil</button>
+    <p id="cAyuda" hidden>¿No te acuerdas? En tu ordenador, abre «Cambiar contraseña panel» del escritorio: no te pide la antigua.</p>
     <label>Contraseña nueva (mínimo 10 caracteres)<input id="cNueva" type="password" autocomplete="new-password" minlength="10" required></label>
     <label>Repítela<input id="cRep" type="password" autocomplete="new-password" minlength="10" required></label>
     <label class="clave-ver"><input type="checkbox" id="cVer"> Ver lo que escribo</label>
@@ -178,6 +180,6 @@
   </div>
 </template>
 
-<script src="/panel/panel.js?v=15"></script>
+<script src="/panel/panel.js?v=16"></script>
 </body>
 </html>

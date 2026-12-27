@@ -336,6 +336,8 @@ button{cursor:pointer}
 .clave-dlg label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
 .clave-dlg label input:not([type=checkbox]){background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;color:var(--ink);width:100%}
 .clave-dlg .clave-ver{display:flex;align-items:center;gap:8px}
+#cAyuda{margin:0;color:var(--muted,#9DB4C8);font-size:13px}
+.login-card .clave-alt{justify-self:center}
 .clave-alt{justify-self:start;background:none;border:0;padding:4px 0;color:var(--blue);font-size:13px;text-decoration:underline;text-align:left}
 .clave-acc{display:flex;justify-content:flex-end;gap:10px}
 .solo-mv{display:none}
