@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "../lib/i18n";
 import { whatsappUrl, WhatsAppIcon } from "../lib/whatsapp";
+import { usePage } from "../lib/page";
+import { pageHref } from "../routes";
 
 const BAR_HEIGHT = 52; // alto de los botones
 const BAR_GAP = 12; // separación del borde inferior
 
 // Barra fija inferior, solo por debajo de 768 px (md:hidden).
-// Aparece cuando los botones de la portada (#hero-ctas) salen de pantalla y se
-// oculta cuando el contacto está a la vista. Con el menú abierto la oculta el
+// Se ve siempre que no haya en pantalla otro botón de la página: los de la portada
+// (#hero-ctas), el contacto o cualquier bloque marcado con data-page-cta. Con el menú abierto la oculta el
 // CSS (html[data-menu-open], lo pone el Header).
 export default function MobileCTABar({
-  href = "#contacto-propuesta",
+  href,
   label,
   heroId = "hero-ctas",
   contactId = "contacto",
@@ -18,33 +20,38 @@ export default function MobileCTABar({
   /** Adónde lleva el botón principal y su texto (por defecto, la propuesta gratis del contacto). */
   href?: string;
   label?: string;
-  /** Mientras estos dos elementos se ven, la barra se oculta. */
+  /** Mientras se ve alguno de estos dos elementos, la barra se oculta. */
   heroId?: string;
   contactId?: string;
 } = {}) {
   const { t } = useTranslation();
-  const [heroCtasVisible, setHeroCtasVisible] = useState(true);
-  const [contactVisible, setContactVisible] = useState(false);
+  const { key, lang } = usePage();
+  // El formulario solo está en la portada: desde las demás páginas hay que ir hasta allí
+  const target = href ?? (key === "home" ? "#contacto-propuesta" : pageHref("home", lang, "contacto-propuesta"));
+  // Oculta hasta saber qué botones se ven
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const heroCtas = document.getElementById(heroId);
-    const contact = document.getElementById(contactId);
-    const observers: IntersectionObserver[] = [];
-
-    if (heroCtas) {
-      const o = new IntersectionObserver(([e]) => setHeroCtasVisible(e.isIntersecting));
-      o.observe(heroCtas);
-      observers.push(o);
+    const own = [
+      document.getElementById(heroId),
+      document.getElementById(contactId),
+      ...document.querySelectorAll("[data-page-cta]"),
+    ].filter((el): el is Element => el !== null);
+    if (!own.length) {
+      setVisible(true);
+      return;
     }
-    if (contact) {
-      const o = new IntersectionObserver(([e]) => setContactVisible(e.isIntersecting));
-      o.observe(contact);
-      observers.push(o);
-    }
-    return () => observers.forEach((o) => o.disconnect());
+    const onScreen = new Set<Element>();
+    const o = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) onScreen.add(e.target);
+        else onScreen.delete(e.target);
+      }
+      setVisible(onScreen.size === 0);
+    });
+    own.forEach((el) => o.observe(el));
+    return () => o.disconnect();
   }, [heroId, contactId]);
-
-  const visible = !heroCtasVisible && !contactVisible;
 
   return (
     <>
@@ -69,7 +76,7 @@ export default function MobileCTABar({
         aria-hidden={!visible}
       >
         <a
-          href={href}
+          href={target}
           tabIndex={visible ? 0 : -1}
           className="flex-[2] flex items-center justify-center bg-brand-blue-deep text-off-white font-semibold text-base rounded-lg shadow-lg shadow-black/30"
           style={{ height: BAR_HEIGHT }}

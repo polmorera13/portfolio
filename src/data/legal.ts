@@ -1,4 +1,5 @@
 import type { Locale } from "../types";
+import { GA_ID } from "../lib/analytics";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Textos de /politica-privacidad y /aviso-legal (ES · EN · CAT).
@@ -60,7 +61,12 @@ export const privacyPolicy: Record<Locale, LegalDoc> = {
       {
         heading: "6. Cookies",
         paragraphs: [
-          "Esta web solo usa las cookies técnicas necesarias para funcionar. No uso cookies de análisis ni de publicidad.",
+          ...(GA_ID
+            ? [
+                "Con tu permiso uso Google Analytics, un servicio de Google, para saber cuánta gente visita la web, desde dónde llega y qué páginas funcionan. Guarda en tu navegador las cookies _ga y _ga_*, que duran hasta 2 años. Google puede tratar esos datos fuera de la Unión Europea. No uso cookies de publicidad.",
+                "Si no aceptas, Google Analytics no se carga y la web funciona igual. Tu elección se guarda en tu navegador, y puedes cambiarla cuando quieras desde el enlace «Cookies» del pie de página.",
+              ]
+            : ["Esta web solo usa las cookies técnicas necesarias para funcionar. No uso cookies de análisis ni de publicidad."]),
         ],
       },
     ],
@@ -106,7 +112,12 @@ export const privacyPolicy: Record<Locale, LegalDoc> = {
       {
         heading: "6. Cookies",
         paragraphs: [
-          "This website only uses the technical cookies it needs to work. I don't use analytics or advertising cookies.",
+          ...(GA_ID
+            ? [
+                "With your permission I use Google Analytics, a Google service, to see how many people visit the site, where they come from and which pages work. It stores the _ga and _ga_* cookies in your browser for up to 2 years. Google may process that data outside the European Union. I don't use advertising cookies.",
+                "If you don't accept, Google Analytics is not loaded and the site works just the same. Your choice is stored in your browser, and you can change it at any time from the \"Cookies\" link in the footer.",
+              ]
+            : ["This website only uses the technical cookies it needs to work. I don't use analytics or advertising cookies."]),
         ],
       },
     ],
@@ -152,7 +163,12 @@ export const privacyPolicy: Record<Locale, LegalDoc> = {
       {
         heading: "6. Galetes",
         paragraphs: [
-          "Aquesta web només fa servir les galetes tècniques necessàries per funcionar. No faig servir galetes d'anàlisi ni de publicitat.",
+          ...(GA_ID
+            ? [
+                "Amb el teu permís faig servir Google Analytics, un servei de Google, per saber quanta gent visita la web, des d'on arriba i quines pàgines funcionen. Desa al teu navegador les galetes _ga i _ga_*, que duren fins a 2 anys. Google pot tractar aquestes dades fora de la Unió Europea. No faig servir galetes de publicitat.",
+                "Si no acceptes, Google Analytics no es carrega i la web funciona igual. La teva elecció es desa al teu navegador, i la pots canviar quan vulguis des de l'enllaç «Galetes» del peu de pàgina.",
+              ]
+            : ["Aquesta web només fa servir les galetes tècniques necessàries per funcionar. No faig servir galetes d'anàlisi ni de publicitat."]),
         ],
       },
     ],

@@ -4,6 +4,7 @@ import { whatsappUrl, WhatsAppIcon } from "../lib/whatsapp";
 import { withBase } from "../lib/paths";
 import { usePage } from "../lib/page";
 import { pageHref } from "../routes";
+import { GA_ID, OPEN_EVENT } from "../lib/analytics";
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -62,6 +63,10 @@ export default function Footer() {
                 <p className="text-steel-blue text-sm leading-relaxed">{t("footer.tagline")}</p>
               </div>
             </div>
+            <div className="flex flex-col gap-1 text-steel-blue text-sm leading-relaxed">
+              <p>{t("contact.location")}</p>
+              <a href="mailto:hello@polmorera.es" className="text-off-white w-fit hover:text-brand-blue transition-colors">hello@polmorera.es</a>
+            </div>
             <div className="flex gap-4">
               <a href="https://www.instagram.com/polmoreraugc/" target="_blank" rel="noopener noreferrer me" className={iconCls} aria-label="Instagram">
                 <Instagram size={16} />
@@ -96,6 +101,11 @@ export default function Footer() {
             <a href={pageHref("legal", lang)} className="text-steel-blue/80 hover:text-steel-blue text-xs transition-colors">
               {t("footer.legal")}
             </a>
+            {GA_ID && (
+              <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className="text-steel-blue/80 hover:text-steel-blue text-xs transition-colors">
+                {t("cookies.title")}
+              </button>
+            )}
           </div>
         </div>
       </div>

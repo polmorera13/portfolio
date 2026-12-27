@@ -133,7 +133,8 @@ function structuredData(key: PageKey, lang: Locale, title: string, description: 
           image: IMAGE,
           email: "hello@polmorera.es",
           description: BUSINESS_DESCRIPTION[lang],
-          areaServed: { "@type": "Country", name: "España" },
+          // Sin local abierto al público: zona de servicio en vez de mapa ni dirección
+          areaServed: [{ "@type": "City", name: "Barcelona" }, { "@type": "Country", name: "España" }],
           address: { "@type": "PostalAddress", addressLocality: "Barcelona", addressRegion: "Cataluña", addressCountry: "ES" },
           founder: { "@id": PERSON_ID },
           serviceType: Object.values(SERVICE_TYPES).map((s) => s[lang]),

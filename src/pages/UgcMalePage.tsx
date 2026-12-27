@@ -38,7 +38,7 @@ export default function UgcMalePage() {
               {t("ugcpage.h1")}
             </h1>
             <p className="text-steel-blue text-lg leading-relaxed">{t("ugcpage.intro")}</p>
-            <div className="flex flex-col sm:flex-row gap-3 mt-2">
+            <div data-page-cta className="flex flex-col sm:flex-row gap-3 mt-2">
               <a href={pageHref("home", l, "contacto-propuesta")} className="bg-brand-blue-deep text-off-white font-semibold px-7 py-3.5 rounded-lg text-center hover:bg-brand-blue-deep/90 transition-colors">
                 {t("minicta.primary")}
               </a>

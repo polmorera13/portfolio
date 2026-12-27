@@ -206,7 +206,7 @@ function ServiceCtas({ s, l, service }: { s: (typeof services)[number]; l: Local
     <div className="flex flex-col gap-5">
       {service !== "corporate" && <UgcMaleLink textKey="links.ugc_male_svc" />}
       <span className="self-start rounded-full border border-brand-blue/50 px-3.5 py-1.5 text-sm font-semibold text-off-white">{s.tag[l]}</span>
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div data-page-cta className="flex flex-col sm:flex-row gap-3">
         <a href={pageHref("home", l, "contacto-propuesta")} className="bg-brand-blue-deep text-off-white font-semibold px-7 py-3.5 rounded-lg text-center hover:bg-brand-blue-deep/90 transition-colors">
           {t("minicta.primary")}
         </a>

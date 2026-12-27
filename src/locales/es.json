@@ -168,6 +168,7 @@
   },
   "contact": {
     "eyebrow": "08 / CONTACTO",
+    "location": "Desde Barcelona para toda España. Voy a grabar a tu negocio.",
     "title": "Cuéntame tu proyecto",
     "subtitle": "Te respondo en menos de 24 h en días laborables.",
     "email": "hello@polmorera.es",
@@ -269,6 +270,12 @@
     "mute": "Silenciar",
     "unmute": "Activar sonido",
     "video_of": "Vídeo UGC para"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Uso Google Analytics para saber cuánta gente visita la web y qué páginas funcionan. Solo se activa si aceptas.",
+    "accept": "Aceptar",
+    "reject": "Rechazar"
   },
   "footer": {
     "tagline": "Contenido que trabaja para tu marca.",

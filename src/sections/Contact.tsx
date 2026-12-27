@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "../lib/motion-lite";
 import { useTranslation, Trans } from "../lib/i18n";
-import { Mail, Instagram, Linkedin, CheckCircle } from "lucide-react";
+import { Mail, MapPin, Instagram, Linkedin, CheckCircle } from "lucide-react";
 import { fadeUp, staggerContainer, viewportOnce } from "../lib/motion";
 import { sendContact, type ContactType } from "../lib/api";
 import { whatsappUrl, WhatsAppIcon } from "../lib/whatsapp";
@@ -221,6 +221,10 @@ export default function Contact() {
                 <Linkedin size={18} className="text-brand-blue" />
                 <span className="text-sm">Pol Morera</span>
               </a>
+              <p className="flex items-center gap-3 text-steel-blue">
+                <MapPin size={18} className="text-brand-blue shrink-0" />
+                <span className="text-sm">{t("contact.location")}</span>
+              </p>
             </motion.div>
           </div>
 

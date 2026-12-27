@@ -11,7 +11,7 @@ export default function CtaBlock({ title, text }: { title?: string; text?: strin
   const { t } = useTranslation();
   const { lang } = usePage();
   return (
-    <section className="max-w-content mx-auto section-padding py-16 lg:py-24">
+    <section data-page-cta className="max-w-content mx-auto section-padding py-16 lg:py-24">
       <div
         className="rounded-2xl border border-brand-blue/30 px-6 py-12 sm:px-12 flex flex-col items-center gap-6 text-center"
         style={{ background: "radial-gradient(120% 140% at 50% 0%, oklch(58% 0.14 240 / 0.3) 0%, oklch(20% 0.03 240 / 0.6) 100%)" }}
@@ -40,6 +40,7 @@ export default function CtaBlock({ title, text }: { title?: string; text?: strin
         <a href={pageHref("home", lang, "contacto")} className="text-steel-blue text-sm font-semibold hover:text-off-white transition-colors">
           {t("svcpage.or_quote")}
         </a>
+        <p className="text-steel-blue text-sm">{t("contact.subtitle")}</p>
       </div>
     </section>
   );

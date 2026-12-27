@@ -397,6 +397,9 @@ export default function Hero() {
                   {t("hero.cta_work")}
                 </a>
               </div>
+              <p style={{ fontFamily: "Poppins, sans-serif", fontSize: "0.875rem", lineHeight: 1.5, color: STEEL, marginTop: "0.875rem" }}>
+                {t("contact.subtitle")}
+              </p>
             </div>
           </div>
 

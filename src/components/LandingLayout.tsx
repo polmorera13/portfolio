@@ -4,6 +4,8 @@ import { usePage } from "../lib/page";
 import { pageHref } from "../routes";
 import { LANDING_FORM_ID } from "../data/landing";
 import MobileCTABar from "./MobileCTABar";
+import CookieConsent from "./CookieConsent";
+import { GA_ID, OPEN_EVENT } from "../lib/analytics";
 
 /**
  * Plantilla de la landing de anuncios: sin menú (todo lleva al formulario).
@@ -33,10 +35,14 @@ export default function LandingLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-4">
             <a href={pageHref("privacy", lang)} className="text-steel-blue/80 hover:text-steel-blue text-xs transition-colors">{t("footer.privacy")}</a>
             <a href={pageHref("legal", lang)} className="text-steel-blue/80 hover:text-steel-blue text-xs transition-colors">{t("footer.legal")}</a>
+            {GA_ID && (
+              <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className="text-steel-blue/80 hover:text-steel-blue text-xs transition-colors">{t("cookies.title")}</button>
+            )}
           </div>
         </div>
       </footer>
       <MobileCTABar href={`#${LANDING_FORM_ID}`} label={t("landing.cta")} heroId="landing-ctas" contactId={LANDING_FORM_ID} />
+      <CookieConsent />
     </div>
   );
 }

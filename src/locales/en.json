@@ -168,6 +168,7 @@
   },
   "contact": {
     "eyebrow": "08 / CONTACT",
+    "location": "Based in Barcelona, working across Spain. I come to film at your business.",
     "title": "Tell me about your project",
     "subtitle": "I reply within 24 h on working days.",
     "email": "hello@polmorera.es",
@@ -269,6 +270,12 @@
     "mute": "Mute",
     "unmute": "Unmute",
     "video_of": "UGC video for"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "I use Google Analytics to see how many people visit the site and which pages work. It only runs if you accept.",
+    "accept": "Accept",
+    "reject": "Reject"
   },
   "footer": {
     "tagline": "Content that works for your brand.",

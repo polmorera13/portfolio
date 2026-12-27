@@ -110,8 +110,9 @@
   );
 }
 
-/* Barra fija de móvil: oculta mientras el menú está abierto (lo marca el Header) */
-html[data-menu-open] .mobile-cta-bar {
+/* Barra fija de móvil: oculta mientras el menú (lo marca el Header) o el aviso de cookies están abiertos */
+html[data-menu-open] .mobile-cta-bar,
+html[data-cookies-open] .mobile-cta-bar {
   opacity: 0 !important;
   pointer-events: none !important;
 }
