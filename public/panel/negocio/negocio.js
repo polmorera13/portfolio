@@ -384,8 +384,8 @@
   function abrirGestor(ym = mesGestor()) {
     const meses = [...new Set([ym, ...D.facturas.map((f) => f.fecha.slice(0, 7))])].sort().reverse().slice(0, 18);
     const g = D.ajustes?.gestor || {}, todas = delMes(ym), fs = todas.filter((f) => f.doc), sin = todas.filter((f) => !f.doc), prev = envioGestor(ym);
-    const norm = fs.filter((f) => !f.rectificativa), rect = fs.filter((f) => f.rectificativa), mes = MES_CA[+ym.slice(5) - 1], n1 = norm[0]?.numero, n2 = norm[norm.length - 1]?.numero;
-    const quins = [norm.length === 1 ? `la ${n1}` : norm.length ? `de la ${n1} a la ${n2}` : "", rect.length ? `${rect.length === 1 ? "la rectificativa" : "les rectificatives"} ${rect.map((f) => f.numero).join(", ")}` : ""].filter(Boolean).join(", i ");
+    const norm = fs.filter((f) => !f.rectificativa && /^\d+$/.test(f.numero)), otras = fs.filter((f) => !f.rectificativa && !/^\d+$/.test(f.numero)), rect = fs.filter((f) => f.rectificativa), mes = MES_CA[+ym.slice(5) - 1], n1 = norm[0]?.numero, n2 = norm[norm.length - 1]?.numero;
+    const quins = [norm.length === 1 ? `la ${n1}` : norm.length ? `de la ${n1} a la ${n2}` : "", ...otras.map((f) => `la ${f.numero} (${f.etiqueta || cliNombre(f.cliente)}, emesa per la seva plataforma)`), rect.length ? `${rect.length === 1 ? "la rectificativa" : "les rectificatives"} ${rect.map((f) => f.numero).join(", ")}` : ""].filter(Boolean).join(", i ");
     const texto = `Hola${g.nombre ? " " + g.nombre : ""},\n\nT'adjunto les factures emeses ${mes}${quins ? `: ${quins}` : ""}.\n\nQualsevol cosa em dius.\n\nGràcies!`;
     $("#fTitulo").textContent = "Facturas para el gestor";
     $("#fCuerpo").innerHTML = `<form id="sForm"><div class="fg">
