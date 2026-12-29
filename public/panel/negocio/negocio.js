@@ -139,6 +139,8 @@
   // ── Cálculos ──────────────────────────────────────────────────────────────
   // Las facturas anuladas o sustituidas se ven en la lista, pero no suman en ningún total
   const cuenta = (f) => !f.no_suma;
+  // Anulada por una rectificativa del mismo cliente e importe: suma en su mes, pero no hay que cobrarla
+  const anulada = (f) => !f.rectificativa && D.facturas.some((r) => r.rectificativa && r.cliente === f.cliente && Math.abs(+r.total + +f.total) < 0.01 && new RegExp(`anula(ción de)? la factura (n[ºo]\\.? ?)?${f.numero}(?!\\d)`, "i").test(r.concepto || ""));
   function porMes(y) {
     const m = Array.from({ length: 12 }, () => ({ base: 0, iva: 0, irpf: 0, gastos: 0, ivaSop: 0, cobrado: 0 }));
     for (const f of D.facturas) if (cuenta(f) && anioDe(f.fecha) === y) {
@@ -153,7 +155,7 @@
     return m;
   }
   const suma = (arr, k) => arr.reduce((a, x) => a + (x[k] || 0), 0);
-  const pendientes = () => D.facturas.filter((f) => cuenta(f) && !f.cobrada && !f.rectificativa).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const pendientes = () => D.facturas.filter((f) => cuenta(f) && !f.cobrada && !f.rectificativa && !anulada(f)).sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   // ── Inicio ────────────────────────────────────────────────────────────────
   let modoChart = "mes";
@@ -263,7 +265,7 @@
   const estadoDe = (p) => ESTADOS.find((e) => e[0] === (p.estado || "propuesta")) || ["perdido", "Perdido", "#7F95AB"];
   const pagador = (p) => { const c = cli(p.cliente); return c?.padre && cli(c.padre) ? cli(c.padre) : c; };
   function resumenProy(p) {
-    const fs = facturasDe(p.id), v = fs.filter(cuenta), pend = v.filter((f) => !f.cobrada && !f.rectificativa);
+    const fs = facturasDe(p.id), v = fs.filter(cuenta), pend = v.filter((f) => !f.cobrada && !f.rectificativa && !anulada(f));
     return { fs, base: suma(v.map((f) => ({ b: +f.base || 0 })), "b"), pend, pendTot: suma(pend.map((f) => ({ b: +f.total || 0 })), "b"), ult: fs[0]?.fecha || (p.creado || "").slice(0, 10), ks: contratosDe(p.id) };
   }
   function vProyectos() {
@@ -475,14 +477,14 @@
 
   // ── Facturas ──────────────────────────────────────────────────────────────
   function interruptor(f) {
-    if (!cuenta(f) || f.rectificativa) return `<span class="pill mut" title="${esc(f.nota || "")}">${cuenta(f) ? "Rectif." : "Anulada"}</span>`;
+    if (!cuenta(f) || f.rectificativa || anulada(f)) return `<span class="pill mut" title="${esc(f.nota || "")}">${cuenta(f) && f.rectificativa ? "Rectif." : "Anulada"}</span>`;
     const tarde = !f.cobrada && -dias(f.fecha) > 45;
     return `<button class="sw ${f.cobrada ? "on" : tarde ? "tarde" : ""}" role="switch" aria-checked="${!!f.cobrada}" aria-label="Factura ${esc(f.numero)} cobrada" data-cobro="${f.id}"><i></i><span>${f.cobrada ? "Sí" : "No"}</span></button>`;
   }
   function vFacturas() {
     const F = filtros.facturas, q = F.q.toLowerCase();
     const lista = D.facturas.filter((f) => anioDe(f.fecha) === anio)
-      .filter((f) => F.estado === "todas" || (cuenta(f) && !f.rectificativa && (F.estado === "pend" ? !f.cobrada : f.cobrada)))
+      .filter((f) => F.estado === "todas" || (cuenta(f) && !f.rectificativa && !anulada(f) && (F.estado === "pend" ? !f.cobrada : f.cobrada)))
       .filter((f) => !q || [f.numero, cliNombre(f.cliente), f.etiqueta, f.concepto, f.referencia].join(" ").toLowerCase().includes(q))
       .sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.numero).localeCompare(String(a.numero)));
     const t = (k) => lista.filter(cuenta).reduce((a, f) => a + (+f[k] || 0), 0);
@@ -775,7 +777,7 @@
     const ps = D.proyectos.filter((p) => ids.includes(p.cliente));
     const ks = D.contratos.filter((k) => ids.includes(k.cliente));
     const y = new Date().getFullYear();
-    const pend = fs.filter((f) => cuenta(f) && !f.rectificativa && !f.cobrada).reduce((a, f) => a + (+f.total || 0), 0);
+    const pend = fs.filter((f) => cuenta(f) && !f.rectificativa && !anulada(f) && !f.cobrada).reduce((a, f) => a + (+f.total || 0), 0);
     $("#fTitulo").textContent = c.nombre;
     $("#fCuerpo").innerHTML = `
       <div class="stats"><div><small>${y}</small><b class="num">${eur(totalCliente(id, y))}</b></div><div><small>${y - 1}</small><b class="num">${eur(totalCliente(id, y - 1))}</b></div><div><small>Pendiente</small><b class="num">${eur(pend)}</b></div></div>
